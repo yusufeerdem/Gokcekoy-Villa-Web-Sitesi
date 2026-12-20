@@ -1,28 +1,46 @@
 // Gökçekoy Villaları – villa kartları, satış durumu planı ve karşılaştırma tablosu
 // Tüm bilgiler js/veri.js'ten okunur; burada hiçbir rakam elle yazılmaz.
 
-// ---------- Villa tipi kartları (ana sayfa: kısa, villalar sayfası: ayrıntılı) ----------
+// ---------- Villa sunumu ----------
+// "kisa": ana sayfadaki üçlü sütun; "ayrintili": villalar sayfasındaki dergi düzeni (görsel + ölçü listesi)
+function doluluk(kod) {
+  return VILLALAR.filter((x) => x.tip === kod).map((x) => `<i class="${x.durum}" title="${x.no} – ${DURUM_ADLARI[x.durum]}"></i>`).join("");
+}
+
 function villaKartlariniCiz() {
   document.querySelectorAll("[data-villa-kartlari]").forEach((yer) => {
-    const ayrintili = yer.dataset.villaKartlari === "ayrintili";
-    yer.innerHTML = Object.entries(VILLA_TIPLERI).map(([kod, v]) => {
+    const tipler = Object.entries(VILLA_TIPLERI);
+    if (yer.dataset.villaKartlari === "kisa") {
+      yer.innerHTML = tipler.map(([kod, v]) => `
+        <a href="villalar.html#${kod}">
+          <img src="img/kucuk/${v.gorsel}.jpg" alt="${v.ad} villa dış görünüm" loading="lazy">
+          <h3>${v.ad}</h3>
+          <p>${v.oda}, ${v.kapali} m², ${v.ozellik.toLowerCase()}</p>
+          <p class="fiyat">${tl(v.fiyat)}’den başlayan</p>
+        </a>`).join("");
+      return;
+    }
+    yer.innerHTML = tipler.map(([kod, v], i) => {
       const bos = sayac("satista", kod), toplam = VILLALAR.filter((x) => x.tip === kod).length;
       return `
-      <article class="villa-karti">
-        <img src="img/kucuk/${v.gorsel}.jpg" alt="${v.ad} villa dış görünüm" loading="lazy">
-        <div class="villa-karti-ic">
-          <p class="ust-etiket">${v.konum}</p>
-          <h3>${v.ad}</h3>
-          <p class="villa-olcu">${v.oda} · ${v.kapali} m² kapalı · ${v.arsa} m² arsa</p>
-          ${ayrintili ? `<p class="villa-aciklama">${v.aciklama}</p>` : ""}
-          <p class="villa-ozellik">${v.ozellik}</p>
-          <p class="villa-fiyat"><small>başlayan fiyatlarla</small>${tl(v.fiyat)}</p>
-          <p class="villa-stok"><span class="rozet ${bos ? "satista" : "satildi"}">${bos ? bos + " / " + toplam + " villa satışta" : "Tükendi"}</span></p>
-          <div class="villa-dugmeler">
-            ${ayrintili
-              ? `<a class="dugme dugme-cizgi dugme-kucuk" href="#kat-planlari">Kat planı</a>
-                 <a class="dugme dugme-kiremit dugme-kucuk" href="iletisim.html?tip=${kod}#hesaplama">Taksit hesapla</a>`
-              : `<a class="dugme dugme-cizgi dugme-kucuk" href="villalar.html">İncele</a>`}
+      <article class="yayin${i % 2 ? " ters" : ""}" id="${kod}">
+        <img class="yayin-gorsel" src="img/buyuk/${v.gorsel}.jpg" alt="${v.ad} villa dış görünüm" loading="lazy">
+        <div>
+          <h2 class="villa-ad">${v.ad}</h2>
+          <p class="villa-konum">${v.konum}</p>
+          <div class="metin"><p>${v.aciklama}</p></div>
+          <dl class="olcu-listesi">
+            <dt>Oda</dt><dd>${v.oda}</dd>
+            <dt>Kapalı alan</dt><dd>${v.kapali} m²</dd>
+            <dt>Arsa</dt><dd>${v.arsa} m²</dd>
+            <dt>Öne çıkan</dt><dd>${v.ozellik}</dd>
+            <dt>Başlangıç fiyatı</dt><dd class="fiyat">${tl(v.fiyat)}</dd>
+          </dl>
+          <div class="villa-durum"><span class="doluluk">${doluluk(kod)}</span>
+            ${bos ? `${toplam} villadan ${bos} tanesi satışta` : "Bu tipte satışta villa kalmadı"}</div>
+          <div class="eylem">
+            <a class="dugme dugme-koyu" href="iletisim.html?tip=${kod}#hesaplama">Taksit hesapla</a>
+            <a class="yazi-bag" href="#plan-${kod}">Kat planını gör</a>
           </div>
         </div>
       </article>`;
@@ -39,14 +57,14 @@ function satisPlaniniCiz() {
   if (!yer) return;
   const W = 1000, H = 520;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gökçekoy Villaları satış durumu planı" xmlns="http://www.w3.org/2000/svg">
-    <rect width="${W}" height="${H}" fill="#E4E8DA"/>
-    <path d="M0 400 C 180 380, 300 440, 420 430 C 520 420, 560 470, 640 450 C 760 420, 860 380, 1000 395 L1000 520 L0 520 Z" fill="#9CC9D3"/>
-    <path d="M330 436 C 420 425, 520 440, 600 452 L 590 462 C 510 452, 420 440, 335 446 Z" fill="#EFE6D8"/>
+    <rect width="${W}" height="${H}" fill="#E6E7E1"/>
+    <path d="M0 400 C 180 380, 300 440, 420 430 C 520 420, 560 470, 640 450 C 760 420, 860 380, 1000 395 L1000 520 L0 520 Z" fill="#B9CDD4"/>
+    <path d="M330 436 C 420 425, 520 440, 600 452 L 590 462 C 510 452, 420 440, 335 446 Z" fill="#E9E2D3"/>
     <line x1="470" y1="440" x2="470" y2="500" stroke="#8A6A4A" stroke-width="6"/>
     <text x="490" y="498" class="plan-yer">İskele</text>
     <text x="40" y="490" class="plan-yer">EGE DENİZİ</text>
     <text x="370" y="472" class="plan-yer">Özel plaj</text>
-    <path d="M30 175 C 300 165, 700 165, 970 175 M30 285 C 300 275, 700 275, 970 285" stroke="#FBF8F3" stroke-width="10" fill="none" opacity=".8"/>`;
+    <path d="M30 175 C 300 165, 700 165, 970 175 M30 285 C 300 275, 700 275, 970 285" stroke="#F3F4F2" stroke-width="10" fill="none" opacity=".8"/>`;
 
   for (const [tip, sira] of Object.entries(PLAN_SIRALARI)) {
     const liste = VILLALAR.filter((v) => v.tip === tip);
@@ -64,7 +82,7 @@ function satisPlaniniCiz() {
 
   // Lejant ve sayaçlar
   document.getElementById("satisLejant").innerHTML = Object.entries(DURUM_ADLARI).map(([k, ad]) =>
-    `<span><i class="nokta ${k}"></i>${ad} <strong>${sayac(k)}</strong></span>`).join("");
+    `<span><i class="${k}"></i>${ad}: <strong>${sayac(k)}</strong></span>`).join("");
 
   // Parsele tıklayınca ayrıntı kutusu
   const kutu = document.getElementById("parselBilgi");
@@ -72,14 +90,18 @@ function satisPlaniniCiz() {
     const v = VILLALAR.find((x) => x.no === no), t = VILLA_TIPLERI[v.tip];
     yer.querySelectorAll(".parsel").forEach((p) => p.classList.toggle("secili", p.dataset.no === no));
     kutu.innerHTML = `
-      <p class="ust-etiket">${v.no} · ${t.konum}</p>
-      <h3>${t.ad} villa</h3>
-      <p>${t.oda} · ${t.kapali} m² kapalı · ${t.arsa} m² arsa</p>
-      <p><span class="rozet ${v.durum}">${DURUM_ADLARI[v.durum]}</span></p>
+      <p class="no">Villa ${v.no}, ${t.konum.toLowerCase()}</p>
+      <h3>${t.ad}</h3>
+      <span class="durum-etiket ${v.durum}">${DURUM_ADLARI[v.durum]}</span>
+      <dl class="olcu-listesi">
+        <dt>Oda</dt><dd>${t.oda}</dd>
+        <dt>Kapalı alan</dt><dd>${t.kapali} m²</dd>
+        <dt>Arsa</dt><dd>${t.arsa} m²</dd>
+        ${v.durum === "satildi" ? "" : `<dt>Başlangıç fiyatı</dt><dd class="fiyat">${tl(t.fiyat)}</dd>`}
+      </dl>
       ${v.durum === "satildi"
-        ? `<p class="not">Bu villa satıldı. Aynı tipte satıştaki villa sayısı: <strong>${sayac("satista", v.tip)}</strong></p>`
-        : `<p class="villa-fiyat"><small>başlayan fiyatlarla</small>${tl(t.fiyat)}</p>
-           <a class="dugme dugme-kiremit dugme-kucuk" href="iletisim.html?villa=${v.no}#form">Bu villa için bilgi al</a>`}`;
+        ? `<p class="not">Bu villa satıldı. Aynı tipte satışta ${sayac("satista", v.tip)} villa var.</p>`
+        : `<a class="dugme dugme-koyu" href="iletisim.html?villa=${v.no}#form">Bu villa için görüşme ayarla</a>`}`;
   };
   yer.querySelectorAll(".parsel").forEach((p) => {
     p.addEventListener("click", () => goster(p.dataset.no));

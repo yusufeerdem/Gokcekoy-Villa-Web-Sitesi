@@ -1,52 +1,76 @@
-// Gökçekoy Villaları – taksit hesaplama ve bilgi formu
+// Gökçekoy Villaları – taksit hesaplama ve görüşme formu
 // Fiyatlar veri.js'ten gelir. Adresteki ?tip=lodos veya ?villa=V09 seçimi otomatik uygulanır.
 
 const adres = new URLSearchParams(location.search);
-const secVilla = document.getElementById("hesapVilla");
+const tipSekmeleri = document.getElementById("tipSekmeleri");
+const villaCipleri = document.getElementById("villaCipleri");
+const vadeSekmeleri = document.getElementById("vadeSekmeleri");
 const pesinat = document.getElementById("pesinat");
-const vade = document.getElementById("vade");
 const faiz = document.getElementById("faiz");
 
-// Villa seçeneklerini yalnızca satıştaki villalardan oluştur (tip başlıklarıyla gruplu)
-secVilla.innerHTML = Object.entries(VILLA_TIPLERI).map(([kod, t]) => {
-  const bos = VILLALAR.filter((v) => v.tip === kod && v.durum === "satista");
-  return `<optgroup label="${t.ad} · ${t.oda} · ${tl(t.fiyat)}">
-    ${bos.map((v) => `<option value="${v.no}">${v.no} – ${t.ad} ${t.oda}</option>`).join("")}
-  </optgroup>`;
-}).join("");
+const durum = { tip: "gokce", villa: null, vade: 36 };   // hesaplayıcının o anki seçimleri
 
-function seciliTip() {
-  return VILLALAR.find((v) => v.no === secVilla.value).tip;
+// Aynı gruptaki düğmelerden yalnızca birini "basılı" gösterir
+function sec(grup, secili) {
+  grup.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === secili)));
 }
+
+// Villa tipi sekmeleri: yalnızca satışta villası olan tipler seçilebilir
+tipSekmeleri.innerHTML = Object.entries(VILLA_TIPLERI).map(([kod, t]) =>
+  `<button type="button" data-tip="${kod}" ${sayac("satista", kod) ? "" : "disabled"}>${t.ad}</button>`).join("");
+
+function villalariGoster(tip, istenenNo) {
+  durum.tip = tip;
+  sec(tipSekmeleri, tipSekmeleri.querySelector(`[data-tip="${tip}"]`));
+  const bos = VILLALAR.filter((v) => v.tip === tip && v.durum === "satista");
+  villaCipleri.innerHTML = bos.map((v) => `<button type="button" data-no="${v.no}">${v.no}</button>`).join("");
+  const ilk = villaCipleri.querySelector(`[data-no="${istenenNo}"]`) || villaCipleri.querySelector("button");
+  durum.villa = ilk.dataset.no;
+  sec(villaCipleri, ilk);
+  hesapla();
+}
+
+tipSekmeleri.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && !b.disabled) villalariGoster(b.dataset.tip); });
+villaCipleri.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  durum.villa = b.dataset.no; sec(villaCipleri, b); hesapla();
+});
+vadeSekmeleri.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  durum.vade = Number(b.dataset.vade); sec(vadeSekmeleri, b); hesapla();
+});
+[pesinat, faiz].forEach((g) => g.addEventListener("input", hesapla));
 
 function hesapla() {
-  const fiyat = VILLA_TIPLERI[seciliTip()].fiyat;
-  const p = Number(pesinat.value), n = Number(vade.value);
-  const r = Math.max(Number(faiz.value) || 0, 0) / 100;          // aylık faiz oranı
-  const kredi = fiyat * (1 - p / 100);
+  const t = VILLA_TIPLERI[durum.tip], fiyat = t.fiyat;
+  const p = Number(pesinat.value), n = durum.vade;
+  const r = Math.max(Number(String(faiz.value).replace(",", ".")) || 0, 0) / 100;   // aylık faiz oranı
+  const pesin = fiyat * p / 100, kredi = fiyat - pesin;
   // Eşit taksitli kredi formülü; faiz 0 ise kredi vadeye bölünür
   const taksit = r === 0 ? kredi / n : (kredi * r) / (1 - Math.pow(1 + r, -n));
-  document.getElementById("pesinatYazi").textContent = `%${p} · ${tl(fiyat * p / 100)}`;
-  document.getElementById("sonucFiyat").textContent = tl(fiyat);
-  document.getElementById("sonucKredi").textContent = tl(kredi);
+
+  document.getElementById("pesinatYuzde").textContent = `%${p}`;
+  document.getElementById("pesinatTutar").textContent = tl(pesin);
   document.getElementById("sonucTaksit").textContent = tl(taksit);
-  document.getElementById("sonucToplam").textContent = tl(taksit * n + fiyat * p / 100);
+  document.getElementById("sonucAlt").textContent = `${n} ay boyunca, villa ${durum.villa} (${t.ad} ${t.oda}) için`;
+  document.getElementById("sonucFiyat").textContent = tl(fiyat);
+  document.getElementById("sonucPesin").textContent = tl(pesin);
+  document.getElementById("sonucKredi").textContent = tl(kredi);
+  document.getElementById("sonucToplam").textContent = tl(taksit * n + pesin);
 }
 
-// Adresten gelen seçim: ?villa=V09 (o villa satıştaysa) veya ?tip=lodos (o tipin ilk boş villası)
-const istenen = VILLALAR.find((v) => v.no === adres.get("villa") && v.durum === "satista")
-  || VILLALAR.find((v) => v.tip === adres.get("tip") && v.durum === "satista");
-if (istenen) secVilla.value = istenen.no;
+// Adresten gelen seçim: ?villa=V09 (satıştaysa) veya ?tip=lodos
+const istenen = VILLALAR.find((v) => v.no === adres.get("villa") && v.durum === "satista");
+const istenenTip = istenen ? istenen.tip : (VILLA_TIPLERI[adres.get("tip")] && sayac("satista", adres.get("tip")) ? adres.get("tip") : "gokce");
+sec(vadeSekmeleri, vadeSekmeleri.querySelector('[data-vade="36"]'));
+villalariGoster(istenenTip, istenen && istenen.no);
 
-[secVilla, pesinat, vade, faiz].forEach((g) => g.addEventListener("input", hesapla));
-hesapla();
-
-// ---------- Bilgi formu (veri hiçbir yere gönderilmez) ----------
+// ---------- Görüşme formu (veri hiçbir yere gönderilmez) ----------
 const form = document.getElementById("bilgiFormu");
 const formVilla = document.getElementById("formVilla");
 formVilla.innerHTML = `<option value="">Henüz karar vermedim</option>` +
   VILLALAR.filter((v) => v.durum !== "satildi").map((v) =>
-    `<option value="${v.no}">${v.no} – ${VILLA_TIPLERI[v.tip].ad}${v.durum === "rezerve" ? " (rezerve, sıraya girin)" : ""}</option>`).join("");
+    `<option value="${v.no}">Villa ${v.no}, ${VILLA_TIPLERI[v.tip].ad}${v.durum === "rezerve" ? " (rezerve, sıraya girin)" : ""}</option>`).join("");
 const adrestekiVilla = VILLALAR.find((v) => v.no === adres.get("villa") && v.durum !== "satildi");
 if (adrestekiVilla) formVilla.value = adrestekiVilla.no;
 
@@ -58,8 +82,12 @@ form.addEventListener("submit", (e) => {
   zorunlu.forEach((a) => a.classList.toggle("hatali", !a.checkValidity()));
   form.telefon.classList.toggle("hatali", !telefonGecerli);
   if (zorunlu.some((a) => !a.checkValidity()) || !telefonGecerli) {
-    hata.textContent = "Lütfen adınızı, geçerli bir telefon numarası ve e-posta adresi girin.";
+    hata.textContent = "Adınızı, 10 haneli telefon numaranızı ve e-posta adresinizi kontrol edin.";
     hata.hidden = false; basari.hidden = true; return;
   }
   hata.hidden = true; basari.hidden = false; form.reset();
+  basari.focus();
 });
+
+// Hesaplayıcıdaki "görüşme ayarla" bağlantısı, seçili villayı forma taşır
+document.getElementById("hesapGorusme").addEventListener("click", () => { formVilla.value = durum.villa; });

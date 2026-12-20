@@ -19,7 +19,9 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ## Klasör yapısı
 ```
 ├── index.html, proje.html, villalar.html, galeri.html, konum.html, iletisim.html
+├── css/fontlar.css      # Bodoni Moda ve Jost yazı tipleri (fonts/ klasöründen)
 ├── css/ortak.css        # tüm sayfaların ortak tasarımı
+├── fonts/               # yazı tipi dosyaları (woff2), Google'a bağlantı gerekmez
 ├── js/veri.js           # villa tipleri ve 24 villanın satış durumu (tek veri kaynağı)
 ├── js/ortak.js          # menü ve alt bilgi (tek yerden), ortak davranışlar
 ├── js/katplani.js      # kodla çizilen kat planları (SVG); oda alanlarının toplamı veri.js'teki kapalı alana eşit olmalı
@@ -35,13 +37,15 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Üst menü ve alt bilgi **yalnızca** `js/ortak.js` içinde tanımlanır; sayfalara oradan eklenir.
   Bir menü bağlantısı değişirse tek yerde değiştirilir.
 - Aktif sayfanın menü bağlantısı vurgulanır.
-- Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, yazı tipleri, `css/ortak.css`.
+- Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, `css/fontlar.css`, `css/ortak.css`.
+- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=7`). Bu dosyalardan biri değişince
+  numara tüm sayfalarda bir artırılır; böylece ziyaretçilerin tarayıcısı eski kopyayı kullanmaz.
 
 ## Veri ve satış durumu
 - Villa tipleri, fiyatlar ve 24 villanın satış durumu **yalnızca** `js/veri.js` içinde tutulur
   (`satista` / `rezerve` / `satildi`). Sayfalarda rakam elle yazılmaz, bu dosyadan hesaplanır.
 - `js/veri.js` ile `gokcekoy-marka` skill'indeki tablo her zaman aynı olmalıdır.
-- Durum renkleri: satışta = derin deniz, rezerve = kiremit, satıldı = gri (#A9AFB1).
+- Durum renkleri: satışta = Ege (#1F4E66), rezerve = zeytin (#6E6F4C), satıldı = taş (#CFCAC0).
 
 ## Performans
 - Listelerde ve galeride `img/kucuk/`, büyük görünümde `img/buyuk/` kullanılır.
@@ -51,8 +55,10 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 
 ## Tasarım kuralları
 - Renk, yazı tipi ve üslup `gokcekoy-marka` skill'indedir; başka renk ekleme.
-- Önce mobil tasarla; 760 px ve 1100 px kırılma noktaları.
-- Bol boşluk, büyük görseller, ince çizgiler; köşeler 4–8 px (lüks ve sade).
+- Tasarım dili **mimari dergi**: büyük fotoğraflar, görsel ve metin yan yana (`.yayin`), ince çizgiler,
+  keskin köşeler. Gölgeli kart, yuvarlak köşe, emoji ve büyük harfli etiket kullanılmaz.
+- Metin hiçbir zaman iki görselin arasına sıkışmaz; her metnin kendi alanı ve boşluğu olur.
+- Önce mobil tasarla; 760 px ve 1100 px kırılma noktaları. Klavye odağı görünür, hareket azaltma tercihi uygulanır.
 
 ## Taksit hesaplama
 - Girdiler: villa (seçmeli, fiyatı otomatik gelir), peşinat (%), vade (ay), aylık faiz (%)

@@ -23,9 +23,9 @@ function menuyuOlustur() {
   yer.className = "ust-menu";
   yer.innerHTML = `
     <div class="kapsayici ust-menu-ic">
-      <a href="index.html" class="logo">Gökçekoy<span>Villaları</span></a>
+      <a href="index.html" class="logo">Gökçekoy<span>villaları</span></a>
       <button class="menu-dugme" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="menu">${baglantilar}<a href="iletisim.html#form" class="dugme dugme-kiremit dugme-kucuk">Bilgi Al</a></nav>
+      <nav class="menu">${baglantilar}<a href="iletisim.html#form" class="dugme">Görüşme ayarla</a></nav>
     </div>`;
 
   // Mobil menü aç/kapa
@@ -49,14 +49,14 @@ function altBilgiyiOlustur() {
   yer.innerHTML = `
     <div class="kapsayici alt-izgara">
       <div>
-        <a href="index.html" class="logo">Gökçekoy<span>Villaları</span></a>
+        <a href="index.html" class="logo">Gökçekoy<span>villaları</span></a>
         <p>Denizin en sakin hâli.</p>
       </div>
-      <nav>${MENU.map((m) => `<a href="${m.dosya}">${m.ad}</a>`).join("")}</nav>
+      <nav aria-label="Alt menü">${MENU.map((m) => `<a href="${m.dosya}">${m.ad}</a>`).join("")}</nav>
       <div>
-        <p class="alt-etiket">SATIŞ DURUMU</p>
-        <p><strong>${VILLALAR.length - satilan}</strong> villa satışta / rezervede,
-           <strong>${satilan}</strong> villa satıldı.</p>
+        <p class="alt-baslik">Satış durumu</p>
+        <p>${VILLALAR.length} villanın <strong>${VILLALAR.length - satilan}</strong> tanesi satışta veya rezerve, <strong>${satilan}</strong> tanesi satıldı.</p>
+        <p style="margin-top:14px">Satış ofisi her gün 10.00–19.00</p>
       </div>
     </div>
     <p class="kapsayici alt-not">Hayali bir projedir. Görseller yapay zekâ ile üretilmiştir; fiyatlar ve bilgiler gerçek değildir.</p>`;

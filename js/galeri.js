@@ -32,9 +32,10 @@ let sira = 0;
 
 function galeriyiCiz(kategori) {
   gorunen = kategori === "hepsi" ? GORSELLER : GORSELLER.filter((g) => g[1] === kategori);
+  // Her 5 görselden ilki iki sütun genişliğinde: dergi düzeni gibi ritim oluşturur
   izgara.innerHTML = gorunen.map(([ad, , alt], i) =>
-    `<button class="galeri-oge" data-sira="${i}" aria-label="${alt} – büyüt">
-       <img src="img/kucuk/${ad}.jpg" alt="${alt}" loading="lazy" width="640" height="360">
+    `<button class="galeri-oge${i % 5 === 0 ? " genis" : ""}" data-sira="${i}" aria-label="${alt} – büyüt">
+       <img src="img/${i % 5 === 0 ? "buyuk" : "kucuk"}/${ad}.jpg" alt="${alt}" loading="lazy">
      </button>`).join("");
   izgara.querySelectorAll(".galeri-oge").forEach((b) => b.addEventListener("click", () => ac(Number(b.dataset.sira))));
   filtreler.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kat === kategori)));
@@ -42,7 +43,7 @@ function galeriyiCiz(kategori) {
 
 filtreler.innerHTML = Object.entries(KATEGORILER).map(([k, ad]) => {
   const adet = k === "hepsi" ? GORSELLER.length : GORSELLER.filter((g) => g[1] === k).length;
-  return `<button data-kat="${k}">${ad} <span>${adet}</span></button>`;
+  return `<button data-kat="${k}">${ad}<span>${adet}</span></button>`;
 }).join("");
 filtreler.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => galeriyiCiz(b.dataset.kat)));
 

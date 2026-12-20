@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Denizin en sakin hâli – Gökçekoy Villaları</title>
   <meta name="description" content="Ege kıyısında 24 villadan oluşan hayali Gökçekoy Villaları projesi.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ortak.css">
+  <meta name="theme-color" content="#10212B">
+  <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fontlar.css?v=7">
+  <link rel="stylesheet" href="css/ortak.css?v=7">
 </head>
 <body>
 <header data-ortak="menu"></header>
+<main>
 
 <section class="sayfa-basi ana-giris">
   <video src="video/arkaplan.mp4" poster="img/arkaplan-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
   <div class="kapsayici">
-    <p class="ust-etiket">EGE KIYISINDA 24 VİLLA · 2028 TESLİM</p>
+    <p class="basi-ust">Ege kıyısında 24 villa, 2028 teslim</p>
     <h1>Denizin en sakin hâli.</h1>
-    <p class="basi-alt">Zeytin ağaçları, begonviller ve turkuaz bir koy. Her villada özel havuz, denize 150 metre.</p>
     <div class="basi-dugmeler">
-      <a href="villalar.html" class="dugme dugme-kiremit">Villaları İncele</a>
-      <a href="iletisim.html#video" class="dugme dugme-cizgi">▶ Tanıtım Filmi</a>
+      <a href="villalar.html" class="dugme dugme-acik">Villaları inceleyin</a>
+      <a href="iletisim.html#film" class="dugme dugme-cizgi">Tanıtım filmini izleyin</a>
     </div>
   </div>
 </section>
@@ -29,64 +29,62 @@
 <!-- Satış durumu: rakamlar js/veri.js dosyasından otomatik hesaplanır -->
 <section class="satis-seridi">
   <div class="kapsayici satis-seridi-ic">
-    <div><p class="ust-etiket">SATIŞ DURUMU</p><h2 id="satisBaslik">24 villadan – tanesi satıldı</h2></div>
-    <div class="satis-cubugu" id="satisCubugu" aria-hidden="true"></div>
-    <a href="villalar.html#satis-durumu" class="dugme dugme-cizgi dugme-kucuk">Satış planını gör</a>
-  </div>
-</section>
-
-<section class="bolum">
-  <div class="kapsayici">
-    <p class="ust-etiket">VİLLALAR</p>
-    <h2>Üç tip, tek huzur</h2>
-    <div class="ince-cizgi"></div>
-    <div class="villa-izgara" data-villa-kartlari="kisa"></div>
-  </div>
-</section>
-
-<section class="bolum bolum-kum">
-  <div class="kapsayici iki-sutun">
     <div>
-      <p class="ust-etiket">PROJE</p>
-      <h2>Ege'nin ışığıyla tasarlandı</h2>
-      <div class="ince-cizgi"></div>
-      <p>Beyaz badanalı taş duvarlar, meşe pergolalar ve çerçevesiz camlar. Gökçekoy'da her villa, yamacın doğal eğimine yerleştirildi; böylece hiçbir villa diğerinin manzarasını kapatmıyor.</p>
-      <p><a href="proje.html" class="dugme dugme-cizgi dugme-kucuk">Projeyi keşfedin</a></p>
+      <h2 id="satisBaslik">24 villanın – tanesi satıldı</h2>
+      <p id="satisAlt"></p>
     </div>
-    <img src="img/kucuk/ic-01.jpg" alt="Deniz manzaralı salon" loading="lazy" class="yuvarlak">
+    <div>
+      <div class="satis-kareleri" id="satisKareleri" aria-hidden="true"></div>
+      <p><a class="yazi-bag" href="villalar.html#satis-durumu">Satış planına bakın</a></p>
+    </div>
   </div>
 </section>
 
 <section class="bolum">
   <div class="kapsayici">
-    <p class="ust-etiket">GALERİ</p>
-    <h2>Bir günün tüm ışıkları</h2>
-    <div class="ince-cizgi"></div>
+    <div class="bolum-baslik"><h2>Üç villa, tek bir koy</h2><p>Yamacın üç kademesine yerleşen üç farklı yaşam. Her birinde özel havuz, her odada doğal ışık.</p></div>
+    <div class="uc-villa" data-villa-kartlari="kisa"></div>
+  </div>
+</section>
+
+<section class="bolum bolum-beyaz">
+  <div class="kapsayici yayin">
+    <img class="yayin-gorsel" src="img/buyuk/ic-01.jpg" alt="Deniz manzaralı salon" loading="lazy">
+    <div>
+      <h2>Ege'nin ışığıyla tasarlandı</h2>
+      <div class="metin">
+        <p>Beyaz badanalı taş duvarlar, meşe pergolalar ve çerçevesiz camlar. Villalar yamacın doğal eğimine yerleştirildi; hiçbiri diğerinin manzarasını kapatmıyor.</p>
+      </div>
+      <p style="margin-top:30px"><a class="yazi-bag" href="proje.html">Projenin mimarisini okuyun</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="bolum">
+  <div class="kapsayici">
+    <div class="bolum-baslik"><h2>Bir günün bütün ışıkları</h2><p>Sabahın ilk ışığından gece yıldızlarına; 20 fotoğraflık galeri.</p></div>
     <div class="vitrin">
-      <a href="galeri.html"><img src="img/kucuk/havuz-01.jpg" alt="Gün batımında sonsuzluk havuzu" loading="lazy"></a>
+      <a href="galeri.html"><img src="img/buyuk/havuz-01.jpg" alt="Gün batımında sonsuzluk havuzu" loading="lazy"></a>
       <a href="galeri.html"><img src="img/kucuk/ic-03.jpg" alt="Gün doğumunda yatak odası" loading="lazy"></a>
       <a href="galeri.html"><img src="img/kucuk/sahil-02.jpg" alt="Koydaki ahşap iskele" loading="lazy"></a>
-      <a href="galeri.html"><img src="img/kucuk/gece-01.jpg" alt="Mavi saatte villa" loading="lazy"></a>
+      <a href="galeri.html"><img src="img/buyuk/gece-01.jpg" alt="Mavi saatte villa" loading="lazy"></a>
     </div>
-    <p class="ortala"><a href="galeri.html" class="dugme dugme-cizgi">Tüm galeriyi gör (20 fotoğraf)</a></p>
+    <p style="margin-top:34px"><a class="yazi-bag" href="galeri.html">Galerinin tamamını görün</a></p>
   </div>
 </section>
 
 <script>
-  // Sayfa ve veri.js tamamen yüklendikten sonra çalışsın
-  document.addEventListener("DOMContentLoaded", () => {
   // Ana sayfa satış özeti: veri.js'teki listeden sayılır
-  const satildi = sayac("satildi");
-  document.getElementById("satisBaslik").textContent = `${VILLALAR.length} villadan ${satildi} tanesi satıldı`;
-  // Her villa için küçük bir kare: satıldı / rezerve / satışta
-  document.getElementById("satisCubugu").innerHTML =
-    VILLALAR.map((v) => `<i class="nokta ${v.durum}" title="${v.no} – ${DURUM_ADLARI[v.durum]}"></i>`).join("");
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("satisBaslik").textContent = `${VILLALAR.length} villanın ${sayac("satildi")} tanesi satıldı`;
+    document.getElementById("satisAlt").textContent = `${sayac("satista")} villa satışta, ${sayac("rezerve")} villa rezerve.`;
+    document.getElementById("satisKareleri").innerHTML = VILLALAR.map((v) => `<i class="${v.durum}"></i>`).join("");
   });
 </script>
-
+</main>
 <footer data-ortak="alt"></footer>
-<script src="js/veri.js"></script>
-<script src="js/ortak.js"></script>
-<script src="js/villalar.js"></script>
+<script src="js/veri.js?v=7"></script>
+<script src="js/ortak.js?v=7"></script>
+<script src="js/villalar.js?v=7"></script>
 </body>
 </html>

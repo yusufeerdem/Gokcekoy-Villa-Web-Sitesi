@@ -25,19 +25,23 @@ Villa villa güncel liste web sitesindeki `js/veri.js` dosyasındadır; satış 
 
 Bu tablolar dışında rakam uydurma; yeni bilgi gerekirse kullanıcıya sor.
 
-## 2. Renkler
+## 2. Renkler (Aralık 2026'da yenilendi)
 | Ad | Kod | Kullanım |
 |---|---|---|
-| Derin deniz | `#12384A` | Ana renk: menü, başlıklar, koyu bölümler |
-| Kum | `#EFE6D8` | Açık zeminler |
-| Kireç beyazı | `#FBF8F3` | Sayfa zemini |
-| Kiremit | `#C8734F` | Vurgu: butonlar, etiketler (az kullan) |
-| Metin | `#1D2A30` | Gövde metni |
-| Gri | `#A9AFB1` | Yalnızca "satıldı" durumu |
+| Kireç | `#F3F4F2` | Sayfa zemini (soğuk kireç beyazı) |
+| Beyaz | `#FFFFFF` | Bölüm ayrımı, kat planı zemini |
+| Mürekkep | `#10212B` | Metin, koyu bölümler, ana buton |
+| Ege | `#1F4E66` | İkincil koyu, "satışta" durumu |
+| Zeytin | `#6E6F4C` | Tek vurgu rengi, "rezerve" durumu; az kullan |
+| Taş | `#CFCAC0` | İnce çizgiler, "satıldı" durumu |
+
+Kullanma: krem zemin + kiremit vurgu (şablon görünümü verir), gölgeli yuvarlak kartlar, emojiler.
 
 ## 3. Yazı tipleri
-- Başlıklar: **Cormorant Garamond** (zarif, tırnaklı; lüks hissi)
-- Gövde ve menü: **Inter**
+- Başlıklar: **Bodoni Moda** 400 (yüksek kontrastlı, dergi hissi; büyük ve sıkı satır aralığıyla)
+- Gövde, menü, formlar: **Jost** 300/400
+- Dosyalar sitenin kendi `fonts/` klasöründen yüklenir.
+- Büyük harfle yazılmış küçük etiketler ve "A · B · C" gibi noktalı diziler kullanılmaz; düz cümle yazılır.
 
 ## 4. Üslup
 - Sakin, zarif, abartısız lüks. "Siz" diye hitap et.

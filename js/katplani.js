@@ -57,7 +57,7 @@ const KAT_PLANLARI = {
 };
 
 const OLCEK = 34;           // 1 metre = 34 piksel (SVG içinde; ekrana göre otomatik küçülür)
-const DIS_RENK = { teras: "#EFE6D8", havuz: "#9CC9D3", bahce: "#D6DEC4" };
+const DIS_RENK = { teras: "#ECEBE6", havuz: "#B9CDD4", bahce: "#D9DACB" };
 
 function katAlani(kat) {
   return kat.odalar.reduce((t, [, , , w, d]) => t + w * d, 0);
@@ -87,19 +87,19 @@ function katSvg(kat) {
 
   for (const [ad, dx, dy, w, d, tur] of kat.dis) {
     s += `<rect x="${x(dx)}" y="${yc(dy, d)}" width="${w * OLCEK}" height="${d * OLCEK}" fill="${DIS_RENK[tur]}"
-           stroke="#12384A" stroke-width="1" stroke-dasharray="5 4"/>
+           stroke="#10212B" stroke-width="1" stroke-dasharray="5 4"/>
           <text x="${x(dx + w / 2)}" y="${yc(dy, d) + d * OLCEK / 2 + 5}" class="plan-dis">${ad}</text>`;
   }
   for (const [ad, rx, ry, w, d] of kat.odalar) {
     const kx = x(rx), ky = yc(ry, d), alan = (w * d).toLocaleString("tr-TR");
-    s += `<rect x="${kx}" y="${ky}" width="${w * OLCEK}" height="${d * OLCEK}" fill="#FBF8F3" stroke="#12384A" stroke-width="2"/>
+    s += `<rect x="${kx}" y="${ky}" width="${w * OLCEK}" height="${d * OLCEK}" fill="#FFFFFF" stroke="#10212B" stroke-width="2"/>
           ${odaYazisi(ad, alan, kx + w * OLCEK / 2, ky + d * OLCEK / 2, w * OLCEK)}`;
   }
   // Dış duvar (kalın çizgi) ve 5 metrelik ölçek çubuğu
   s += `<rect x="${x(0)}" y="${yc(0, kat.derinlik)}" width="${kat.genislik * OLCEK}" height="${kat.derinlik * OLCEK}"
-         fill="none" stroke="#12384A" stroke-width="5"/>`;
+         fill="none" stroke="#10212B" stroke-width="5"/>`;
   const oy = H - 0.7 * OLCEK;
-  s += `<line x1="${x(0)}" y1="${oy}" x2="${x(5)}" y2="${oy}" stroke="#12384A" stroke-width="3"/>
+  s += `<line x1="${x(0)}" y1="${oy}" x2="${x(5)}" y2="${oy}" stroke="#10212B" stroke-width="3"/>
         <text x="${x(5) + 8}" y="${oy + 5}" class="plan-olcek">5 m</text>`;
   return s + "</svg>";
 }

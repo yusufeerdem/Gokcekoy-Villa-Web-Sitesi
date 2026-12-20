@@ -4,87 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>İletişim – Gökçekoy Villaları</title>
-  <meta name="description" content="Gökçekoy Villaları tanıtım filmi, taksit hesaplama ve bilgi formu.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ortak.css">
+  <meta name="description" content="Gökçekoy Villaları tanıtım filmi, taksit hesaplama ve görüşme formu.">
+  <meta name="theme-color" content="#10212B">
+  <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fontlar.css?v=7">
+  <link rel="stylesheet" href="css/ortak.css?v=7">
 </head>
 <body>
 <header data-ortak="menu"></header>
+<main>
 
 <section class="sayfa-basi">
   <img src="img/buyuk/gece-02.jpg" alt="Terasta akşam yemeği">
   <div class="kapsayici">
-    <p class="ust-etiket">İLETİŞİM</p>
-    <h1>Sizi koyda ağırlayalım</h1><p class="basi-alt">Satış ofisimiz her gün 10.00–19.00 arası açıktır.</p>
+    <p class="basi-ust">İletişim</p>
+    <h1>Sizi koyda<br>ağırlayalım</h1>
+    <p class="basi-alt">Satış ofisimiz her gün 10.00–19.00 arası açıktır.</p>
   </div>
 </section>
 
-<section class="bolum bolum-deniz" id="video">
-  <div class="kapsayici dar">
-    <p class="ust-etiket">TANITIM FİLMİ</p>
-    <h2>Gökçekoy'da bir gün</h2>
-    <video src="video/gokcekoy-tanitim.mp4" poster="img/video-kapak.jpg" controls playsinline preload="none"></video>
+<section class="bolum" id="film">
+  <div class="kapsayici">
+    <div class="bolum-baslik"><h2>Gökçekoy'da bir gün</h2><p>Altmış dört saniyelik tanıtım filmi; sesi açarak izleyin.</p></div>
+    <div class="film"><video src="video/gokcekoy-tanitim.mp4" poster="img/video-kapak.jpg" controls playsinline preload="none"></video></div>
   </div>
 </section>
 
-<section class="bolum bolum-kum" id="hesaplama">
-  <div class="kapsayici iki-sutun hizala-ust">
-    <div>
-      <p class="ust-etiket">TAKSİT HESAPLAMA</p>
-      <h2>Aylık ödemenizi görün</h2>
-      <div class="ince-cizgi"></div>
-      <p>Satıştaki villalardan birini seçin; peşinat, vade ve faiz oranını değiştirdikçe sonuç anında güncellenir.</p>
-      <p class="not">Sonuçlar yalnızca bilgi amaçlıdır; kesin teklif için satış ofisimizle görüşün.</p>
+<section class="bolum bolum-koyu" id="hesaplama">
+  <div class="kapsayici">
+    <div class="bolum-baslik"><h2>Aylık ödemenizi hesaplayın</h2><p>Satıştaki bir villayı seçin; peşinatı ve vadeyi değiştirdikçe sonuç anında güncellenir.</p></div>
+    <div class="hesap">
+      <div>
+        <fieldset class="secim-grubu"><legend>Villa tipi</legend><div class="sekme-grubu" id="tipSekmeleri"></div></fieldset>
+        <fieldset class="secim-grubu"><legend>Satıştaki villalar</legend><div class="villa-cipleri" id="villaCipleri"></div></fieldset>
+        <div class="secim-grubu">
+          <label for="pesinat" class="kaydirici-ust"><span>Peşinat</span><strong id="pesinatYuzde"></strong></label>
+          <input type="range" id="pesinat" min="20" max="90" step="5" value="40">
+          <p class="not" style="color:inherit;opacity:.65" id="pesinatTutar"></p>
+        </div>
+        <fieldset class="secim-grubu"><legend>Vade</legend>
+          <div class="sekme-grubu" id="vadeSekmeleri">
+            <button type="button" data-vade="12">12 ay</button><button type="button" data-vade="24">24 ay</button>
+            <button type="button" data-vade="36">36 ay</button><button type="button" data-vade="60">60 ay</button>
+          </div>
+        </fieldset>
+        <label class="faiz-alani"><span class="alan-adi">Aylık faiz oranı (%)</span><input type="text" inputmode="decimal" id="faiz" value="1,99"></label>
+      </div>
+      <div class="sonuc" aria-live="polite">
+        <p class="sonuc-etiket">Aylık taksit</p>
+        <p class="sonuc-rakam" id="sonucTaksit"></p>
+        <p class="sonuc-alt" id="sonucAlt"></p>
+        <dl class="sonuc-listesi">
+          <dt>Villa fiyatı</dt><dd id="sonucFiyat"></dd>
+          <dt>Peşinat</dt><dd id="sonucPesin"></dd>
+          <dt>Kredi tutarı</dt><dd id="sonucKredi"></dd>
+          <dt>Toplam ödeme</dt><dd id="sonucToplam"></dd>
+        </dl>
+        <a href="#form" class="dugme dugme-acik" id="hesapGorusme">Bu villa için görüşme ayarla</a>
+        <p class="not">Sonuçlar yalnızca bilgi amaçlıdır; kesin teklif için satış ofisimizle görüşün.</p>
+      </div>
     </div>
-    <form class="kart-form" onsubmit="return false">
-      <label>Villa<select id="hesapVilla"></select></label>
-      <label>Peşinat: <b id="pesinatYazi"></b><input type="range" id="pesinat" min="20" max="90" step="5" value="40"></label>
-      <div class="yan-yana">
-        <label>Vade<select id="vade"><option value="12">12 ay</option><option value="24">24 ay</option><option value="36" selected>36 ay</option><option value="60">60 ay</option></select></label>
-        <label>Aylık faiz (%)<input type="number" id="faiz" value="1.99" min="0" max="10" step="0.01"></label>
+  </div>
+</section>
+
+<section class="bolum bolum-beyaz" id="form">
+  <div class="kapsayici form-alani">
+    <div>
+      <h2>Görüşme ayarlayalım</h2>
+      <div class="metin" style="margin-top:22px"><p>Bilgilerinizi bırakın; satış danışmanımız sizi arayıp örnek villa ziyareti için uygun bir gün belirlesin.</p></div>
+      <dl class="iletisim-bilgi">
+        <div><dt>Satış ofisi</dt><dd>Her gün 10.00–19.00</dd></div>
+        <div><dt>Örnek villa</dt><dd>Randevu ile ziyaret</dd></div>
+      </dl>
+    </div>
+    <form class="zarif-form" id="bilgiFormu" novalidate>
+      <label class="alan tam"><input type="text" name="ad" required autocomplete="name" placeholder=" "><span>Ad soyad</span></label>
+      <label class="alan"><input type="tel" name="telefon" required autocomplete="tel" placeholder=" "><span>Telefon</span></label>
+      <label class="alan"><input type="email" name="eposta" required autocomplete="email" placeholder=" "><span>E-posta</span></label>
+      <label class="alan sabit tam"><select name="villa" id="formVilla"></select><span>İlgilendiğiniz villa</span></label>
+      <label class="alan tam"><textarea name="mesaj" rows="3" placeholder=" "></textarea><span>Mesajınız (isteğe bağlı)</span></label>
+      <div class="tam form-alt">
+        <p class="form-hata" id="formHata" hidden></p>
+        <button type="submit" class="dugme dugme-koyu">Görüşme talebi gönder</button>
       </div>
-      <div class="sonuclar">
-        <div class="ana-sonuc"><span>Aylık taksit</span><strong id="sonucTaksit"></strong></div>
-        <div><span>Villa fiyatı</span><strong id="sonucFiyat"></strong></div>
-        <div><span>Kredi tutarı</span><strong id="sonucKredi"></strong></div>
-        <div class="tam"><span>Toplam ödeme (peşinat dahil)</span><strong id="sonucToplam"></strong></div>
-      </div>
+      <p class="tam form-basari" id="formBasari" tabindex="-1" hidden>Talebiniz alındı. Satış danışmanımız sizi en geç bir iş günü içinde arayacak.</p>
     </form>
   </div>
 </section>
-
-<section class="bolum" id="form">
-  <div class="kapsayici iki-sutun hizala-ust">
-    <div>
-      <p class="ust-etiket">BİLGİ FORMU</p>
-      <h2>Size özel bilgi alın</h2>
-      <div class="ince-cizgi"></div>
-      <p>Formu doldurun; satış danışmanımız sizi arasın. Örnek villayı ziyaret etmek için randevu da oluşturabilirsiniz.</p>
-      <ul class="mesafe-listesi">
-        <li><span>Satış ofisi</span><strong>Her gün 10.00–19.00</strong></li>
-        <li><span>Örnek villa ziyareti</span><strong>Randevu ile</strong></li>
-      </ul>
-    </div>
-    <form class="kart-form" id="bilgiFormu" novalidate>
-      <label>Ad Soyad<input type="text" name="ad" required autocomplete="name"></label>
-      <div class="yan-yana">
-        <label>Telefon<input type="tel" name="telefon" required placeholder="05xx xxx xx xx" autocomplete="tel"></label>
-        <label>E-posta<input type="email" name="eposta" required autocomplete="email"></label>
-      </div>
-      <label>İlgilendiğiniz villa<select name="villa" id="formVilla"></select></label>
-      <label>Mesajınız<textarea name="mesaj" rows="4"></textarea></label>
-      <p class="form-hata" id="formHata" hidden></p>
-      <button type="submit" class="dugme dugme-kiremit">Gönder</button>
-      <p class="form-basari" id="formBasari" hidden>✓ Talebiniz alındı. Satış danışmanımız en kısa sürede sizi arayacak.</p>
-    </form>
-  </div>
-</section>
-
+</main>
 <footer data-ortak="alt"></footer>
-<script src="js/veri.js"></script>
-<script src="js/ortak.js"></script>
-<script src="js/hesaplama.js"></script>
+<script src="js/veri.js?v=7"></script>
+<script src="js/ortak.js?v=7"></script>
+<script src="js/hesaplama.js?v=7"></script>
 </body>
 </html>

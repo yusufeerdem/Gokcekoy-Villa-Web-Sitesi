@@ -5,50 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Villalar – Gökçekoy Villaları</title>
   <meta name="description" content="Gökçe, Lodos ve Poyraz villa tipleri, kat planları ve satış durumu.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ortak.css">
+  <meta name="theme-color" content="#10212B">
+  <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fontlar.css?v=7">
+  <link rel="stylesheet" href="css/ortak.css?v=7">
 </head>
 <body>
 <header data-ortak="menu"></header>
+<main>
 
 <section class="sayfa-basi">
   <img src="img/buyuk/dis-03.jpg" alt="Poyraz villa ve sonsuzluk havuzu">
   <div class="kapsayici">
-    <p class="ust-etiket">VİLLALAR</p>
-    <h1>Üç tip, tek huzur</h1><p class="basi-alt">Her villada özel havuz, her odada doğal ışık.</p>
+    <p class="basi-ust">Villalar</p>
+    <h1>Üç tip,<br>tek huzur</h1>
+    <p class="basi-alt">Her villada özel havuz. Her odada doğal ışık.</p>
   </div>
 </section>
 
 <section class="bolum">
-  <div class="kapsayici">
-    <p class="ust-etiket">VİLLA TİPLERİ</p>
-    <h2>Size uygun olanı seçin</h2>
-    <div class="ince-cizgi"></div>
-    <div class="villa-izgara" data-villa-kartlari="ayrintili"></div>
-  </div>
+  <div class="kapsayici" data-villa-kartlari="ayrintili"></div>
 </section>
-<!-- Kat planları: js/katplani.js tarafından SVG olarak çizilir -->
-<section class="bolum bolum-kum" id="kat-planlari">
+
+<section class="bolum bolum-beyaz" id="kat-planlari">
   <div class="kapsayici">
-    <p class="ust-etiket">KAT PLANLARI</p>
-    <h2>Her metrekare düşünüldü</h2>
+    <div class="bolum-baslik"><h2>Kat planları</h2><p>Oda ölçüleri metre cinsindendir; katların toplamı villanın kapalı alanını verir.</p></div>
     <div class="plan-izgara">
-      <div><h3>Gökçe <small>3+1 · tek katlı</small></h3><div class="kat-plani" data-tip="gokce"></div></div>
-      <div><h3>Lodos <small>4+1 · iki katlı</small></h3><div class="kat-plani" data-tip="lodos"></div></div>
-      <div><h3>Poyraz <small>5+1 · iki katlı</small></h3><div class="kat-plani" data-tip="poyraz"></div></div>
+      <div id="plan-gokce"><div class="plan-baslik"><h3>Gökçe</h3><span>3+1, tek katlı</span></div><div class="kat-plani" data-tip="gokce"></div></div>
+      <div id="plan-lodos"><div class="plan-baslik"><h3>Lodos</h3><span>4+1, iki katlı</span></div><div class="kat-plani" data-tip="lodos"></div></div>
+      <div id="plan-poyraz"><div class="plan-baslik"><h3>Poyraz</h3><span>5+1, iki katlı</span></div><div class="kat-plani" data-tip="poyraz"></div></div>
     </div>
   </div>
 </section>
 
 <section class="bolum" id="satis-durumu">
   <div class="kapsayici">
-    <p class="ust-etiket">SATIŞ DURUMU</p>
-    <h2>Koyun güncel satış planı</h2>
-    <div class="ince-cizgi"></div>
-    <p>Bir villanın üzerine dokunarak bilgilerini görün. Plan, satış ofisindeki güncel listeyle eşzamanlıdır.</p>
-    <div class="satis-lejant" id="satisLejant"></div>
+    <div class="bolum-baslik"><h2>Satış planı</h2><p>Bir villaya dokunarak bilgilerini görün. Plan, satış ofisinin güncel listesinden oluşturulur.</p></div>
+    <div class="lejant" id="satisLejant"></div>
     <div class="satis-alani">
       <div class="satis-plani" id="satisPlani"></div>
       <aside class="parsel-bilgi" id="parselBilgi" aria-live="polite"></aside>
@@ -56,19 +49,17 @@
   </div>
 </section>
 
-<section class="bolum bolum-kum">
+<section class="bolum bolum-beyaz">
   <div class="kapsayici">
-    <p class="ust-etiket">KARŞILAŞTIRMA</p>
-    <h2>Üç villa, yan yana</h2>
-    <div class="ince-cizgi"></div>
+    <div class="bolum-baslik"><h2>Yan yana</h2><span></span></div>
     <div class="tablo-kutu" id="karsilastirma"></div>
   </div>
 </section>
-
+</main>
 <footer data-ortak="alt"></footer>
-<script src="js/veri.js"></script>
-<script src="js/ortak.js"></script>
-<script src="js/katplani.js"></script>
-<script src="js/villalar.js"></script>
+<script src="js/veri.js?v=7"></script>
+<script src="js/ortak.js?v=7"></script>
+<script src="js/katplani.js?v=7"></script>
+<script src="js/villalar.js?v=7"></script>
 </body>
 </html>
