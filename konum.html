@@ -7,8 +7,12 @@
   <meta name="description" content="Gökçekoy Villaları'nın konumu ve çevresindeki yerlere uzaklıklar.">
   <meta name="theme-color" content="#10212B">
   <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fontlar.css?v=17">
-  <link rel="stylesheet" href="css/ortak.css?v=17">
+  <script>
+    // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
+    document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
+  </script>
+  <link rel="stylesheet" href="css/fontlar.css?v=18">
+  <link rel="stylesheet" href="css/ortak.css?v=18">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -78,9 +82,10 @@
 </section>
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/supabase.js?v=17"></script>
-<script src="js/veri.js?v=17"></script>
-<script src="js/ortak.js?v=17"></script>
-<script src="js/canli.js?v=17"></script>
+<script src="js/supabase.js?v=18"></script>
+<script src="js/veri.js?v=18"></script>
+<script src="js/ortak.js?v=18"></script>
+<script src="js/hareket.js?v=18"></script>
+<script src="js/canli.js?v=18"></script>
 </body>
 </html>

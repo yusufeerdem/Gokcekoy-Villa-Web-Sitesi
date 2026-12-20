@@ -431,7 +431,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 
 /* ---------- Manifesto: kelime kelime aydınlanan metin ---------- */
 .manifesto-bolum { padding: clamp(96px, 16vh, 180px) 0; background: var(--kirec); }
-.manifesto { font-family: var(--baslik); font-size: clamp(30px, 4.6vw, 64px); line-height: 1.18; letter-spacing: -.015em; max-width: 22ch; }
+.manifesto { font-family: var(--baslik); font-size: clamp(26px, 2.5vw, 38px); line-height: 1.28; letter-spacing: -.01em; max-width: 26ch; }
 .hareketli .manifesto span { color: rgba(16, 33, 43, .16); transition: color .35s; }
 .hareketli .manifesto span.yandi { color: var(--murekkep); }
 
@@ -520,3 +520,36 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .hareketli.sinema-hazir .sinema h1 .satir-kap:nth-child(1) .satir { transition-delay: .7s; }
 .hareketli.sinema-hazir .sinema h1 .satir-kap:nth-child(2) .satir { transition-delay: .85s; }
 .hareketli.sinema-hazir .sinema .kaydir-ipucu { opacity: .75; transform: none; transition-delay: 1.4s; }
+
+/* ---------- Tanıtım filmi + manifesto ---------- */
+.manifesto-izgara { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 1100px) { .manifesto-izgara { grid-template-columns: 7fr 5fr; gap: 80px; } }
+.manifesto-bag { margin-top: 32px; }
+.film-karti { margin: 0; }
+.film-cerceve { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--murekkep); }
+.film-cerceve video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-cerceve video[hidden] { display: none; }
+.film-onizleme { transition: transform 1.2s cubic-bezier(.2,.7,.1,1); }
+.film-karti:hover .film-onizleme { transform: scale(1.03); }
+.film-cerceve::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(16,33,43,0) 45%, rgba(16,33,43,.55) 100%); transition: opacity .4s; }
+.film-cerceve.oynuyor::after { opacity: 0; }
+.film-oynat { position: absolute; left: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 28px); z-index: 2; display: inline-flex; align-items: center; gap: 16px;
+  background: none; border: 0; color: var(--kirec); font: inherit; font-size: 17px; cursor: pointer; padding: 0; }
+.film-oynat-daire { width: 64px; height: 64px; border: 1px solid rgba(243,244,242,.7); display: grid; place-items: center; transition: background .3s, transform .4s cubic-bezier(.2,.7,.1,1); }
+.film-oynat-daire svg { width: 20px; height: 20px; fill: currentColor; margin-left: 3px; }
+.film-oynat:hover .film-oynat-daire, .film-oynat:focus-visible .film-oynat-daire { background: var(--kirec); color: var(--murekkep); transform: scale(1.08); }
+.film-oynat:focus-visible { outline-color: var(--kirec); outline-offset: 6px; }
+.film-karti figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: var(--cizgi); font-size: 15px; color: var(--gri); flex-wrap: wrap; }
+.film-karti figcaption strong { font-weight: 400; color: var(--murekkep); }
+
+/* ---------- İç sayfa başları: açılış ---------- */
+.hareketli .sayfa-basi > img { will-change: transform; }
+.hareketli .sayfa-basi h1 .satir-kap { display: block; overflow: hidden; padding-bottom: .06em; }
+.hareketli .sayfa-basi h1 .satir { display: block; transform: translateY(105%); transition: transform 1.2s cubic-bezier(.2,.7,.1,1); }
+.hareketli .sayfa-basi.acik h1 .satir { transform: none; }
+.hareketli .sayfa-basi.acik h1 .satir-kap:nth-child(2) .satir { transition-delay: .12s; }
+.hareketli .sayfa-basi.acik h1 .satir-kap:nth-child(3) .satir { transition-delay: .24s; }
+.hareketli .sayfa-basi .basi-ust, .hareketli .sayfa-basi .basi-alt, .hareketli .sayfa-basi .basi-dugmeler { opacity: 0; transform: translateY(20px); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.1,1); }
+.hareketli .sayfa-basi.acik .basi-ust { opacity: .85; transform: none; }
+.hareketli .sayfa-basi.acik .basi-alt { opacity: .9; transform: none; transition-delay: .45s; }
+.hareketli .sayfa-basi.acik .basi-dugmeler { opacity: 1; transform: none; transition-delay: .6s; }

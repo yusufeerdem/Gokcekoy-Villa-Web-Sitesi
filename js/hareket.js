@@ -5,7 +5,8 @@
 // 4. [data-paralaks] görseller ve [data-paralaks-sutun] sütunlar sayfadan farklı hızda kayar (derinlik hissi).
 // 5. Yatay şerit (#villaTipleri): sayfa aşağı kaydırıldıkça villa panoları yana kayar.
 // 6. "Gökçekoy'da bir gün" (#gunluk): solda sabit görsel, sağdaki saat adımlarına göre değişir.
-// Hareket azaltma tercihi açıksa yalnızca 6. çalışır (görsel değişimi), başka hiçbir şey hareket etmez.
+// 7. Tanıtım filmi kartı: ekrandayken sessiz önizleme, düğmeyle sesli tam film.
+// Hareket azaltma tercihi açıksa yalnızca 6. ve 7. çalışır (önizleme kendiliğinden oynamaz), başka hiçbir şey hareket etmez.
 
 (function () {
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,7 +33,58 @@
     goster(0);
   }
 
+  // ---------- 7. Tanıtım filmi kartı ----------
+  // Sessiz önizleme yalnızca ekrandayken oynar; "Filmi izleyin" tam filmi sesli başlatır.
+  const filmKarti = document.getElementById("filmKarti");
+  if (filmKarti) {
+    const onizleme = filmKarti.querySelector(".film-onizleme");
+    const tam = filmKarti.querySelector(".film-tam");
+    const dugme = document.getElementById("filmOynat");
+    const cerceve = filmKarti.querySelector(".film-cerceve");
+    // Önizleme döngüsüz: göründüğünde bir kez (10 sn) oynar, son karede durur (WCAG 2.2.2)
+    let onizlemeBitti = false;
+    onizleme.addEventListener("ended", () => { onizlemeBitti = true; });
+    if (!azHareket) {
+      new IntersectionObserver(([k]) => {
+        if (!tam.hidden || onizlemeBitti) return;
+        if (k.isIntersecting) { onizleme.preload = "auto"; onizleme.play().catch(() => {}); } else onizleme.pause();
+      }, { threshold: 0.3 }).observe(filmKarti);
+    }
+    dugme.addEventListener("click", () => {
+      onizleme.pause(); onizleme.hidden = true;
+      tam.hidden = false; dugme.hidden = true; cerceve.classList.add("oynuyor");
+      tam.play().catch(() => {});
+      tam.focus();
+    });
+    tam.addEventListener("ended", () => {
+      tam.hidden = true; onizleme.hidden = false; dugme.hidden = false; cerceve.classList.remove("oynuyor");
+      dugme.focus();
+    });
+  }
+
   if (azHareket) return;
+
+  // ---------- 0. Bütün sayfalar için otomatik işaretleme ----------
+  // Sayfa başı: fotoğraf derinlikle kayar, başlık satır satır yükselir, alt yazılar sırayla belirir
+  const basi = document.querySelector(".sayfa-basi");
+  if (basi) {
+    const foto = basi.querySelector(":scope > img");
+    if (foto) foto.setAttribute("data-paralaks", "0.12");
+    const h1 = basi.querySelector("h1");
+    if (h1) h1.innerHTML = h1.innerHTML.split(/<br\s*\/?>/i)
+      .map((satir) => `<span class="satir-kap"><span class="satir">${satir.trim()}</span></span>`).join(" ");
+    requestAnimationFrame(() => setTimeout(() => basi.classList.add("acik"), 60));
+  }
+  // Bölüm başlıkları maskeden yükselir (canlı değişen ve özel bölümlerdekiler hariç)
+  document.querySelectorAll("main h2:not([data-satir])").forEach((h) => {
+    if (h.id === "satisBaslik" || h.closest(".sinema, .yatay, .film-karti, .isik-kutusu")) return;
+    h.setAttribute("data-satir", "");
+  });
+  // Bölümlerdeki fotoğraflar perde gibi açılır (kendi hareketi olan alanlar hariç)
+  document.querySelectorAll("main section img").forEach((img) => {
+    if (img.closest(".sayfa-basi, .sinema, .yatay, .gunluk, .mozaik, .malzeme, .film-karti, .villa-galeri, .kapanis, .isik-kutusu, .galeri-izgara")) return;
+    if (!img.hasAttribute("data-paralaks")) img.setAttribute("data-acilis", "");
+  });
 
   // ---------- 1. Görsel açılımları ----------
   document.querySelectorAll("[data-acilis-grup]").forEach((g) =>

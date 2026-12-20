@@ -11,8 +11,8 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
-  <link rel="stylesheet" href="css/fontlar.css?v=17">
-  <link rel="stylesheet" href="css/ortak.css?v=17">
+  <link rel="stylesheet" href="css/fontlar.css?v=18">
+  <link rel="stylesheet" href="css/ortak.css?v=18">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -42,7 +42,7 @@
         <p class="sinema-kucuk">Özel plaj, ahşap iskele ve <span data-proje="toplamAlan">60000</span> m² zeytinlik.</p>
         <div class="basi-dugmeler">
           <a href="villalar.html" class="dugme dugme-acik">Villaları inceleyin</a>
-          <a href="iletisim.html#film" class="dugme dugme-cizgi">Tanıtım filmini izleyin</a>
+          <a href="#filmKarti" class="dugme dugme-cizgi">Tanıtım filmini izleyin</a>
         </div>
       </div>
     </div>
@@ -50,10 +50,24 @@
   </div>
 </section>
 
-<!-- Manifesto: kaydırdıkça kelimeler sırayla aydınlanır (js/hareket.js) -->
-<section class="manifesto-bolum" aria-label="Proje hakkında">
-  <div class="kapsayici">
-    <p class="manifesto" data-kelime>Gökçekoy, Ege'nin rüzgâr almayan bir koyunda, yamaca üç sıra hâlinde yerleşmiş yirmi dört villadan oluşur. Her villa denizi görür; hiçbiri diğerinin manzarasını kapatmaz. Burada zamanı saat değil, güneşin taşlara düşen ışığı söyler.</p>
+<!-- Tanıtım filmi ve manifesto: solda sessiz önizleme (tıklayınca sesli film), sağda kaydırdıkça aydınlanan metin -->
+<section class="manifesto-bolum" aria-label="Proje hakkında ve tanıtım filmi">
+  <div class="kapsayici manifesto-izgara">
+    <figure class="film-karti" id="filmKarti">
+      <div class="film-cerceve">
+        <video class="film-onizleme" src="video/onizleme.mp4" poster="img/video-kapak.jpg" muted playsinline preload="none" aria-hidden="true"></video>
+        <video class="film-tam" src="video/gokcekoy-tanitim.mp4" poster="img/video-kapak.jpg" controls playsinline preload="none" hidden aria-label="Gökçekoy tanıtım filmi"></video>
+        <button type="button" class="film-oynat" id="filmOynat" aria-label="Filmi izleyin: tanıtım filmi, 64 saniye, sesli">
+          <span class="film-oynat-daire" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="film-oynat-yazi">Filmi izleyin</span>
+        </button>
+      </div>
+      <figcaption><strong>Tanıtım filmi</strong><span>64 saniye, sesi açarak izleyin</span></figcaption>
+    </figure>
+    <div class="manifesto-metin">
+      <p class="manifesto" data-kelime>Gökçekoy, Ege'nin rüzgâr almayan bir koyunda, yamaca üç sıra hâlinde yerleşmiş yirmi dört villadan oluşur. Her villa denizi görür; hiçbiri diğerinin manzarasını kapatmaz. Burada zamanı saat değil, güneşin taşlara düşen ışığı söyler.</p>
+      <p class="manifesto-bag"><a class="yazi-bag" href="proje.html">Projenin hikâyesini okuyun</a></p>
+    </div>
   </div>
 </section>
 
@@ -168,12 +182,12 @@
 </script>
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/supabase.js?v=17"></script>
-<script src="js/veri.js?v=17"></script>
-<script src="js/ortak.js?v=17"></script>
-<script src="js/villalar.js?v=17"></script>
-<script src="js/sinema.js?v=17"></script>
-<script src="js/hareket.js?v=17"></script>
-<script src="js/canli.js?v=17"></script>
+<script src="js/supabase.js?v=18"></script>
+<script src="js/veri.js?v=18"></script>
+<script src="js/ortak.js?v=18"></script>
+<script src="js/villalar.js?v=18"></script>
+<script src="js/sinema.js?v=18"></script>
+<script src="js/hareket.js?v=18"></script>
+<script src="js/canli.js?v=18"></script>
 </body>
 </html>
