@@ -16,15 +16,28 @@ function sec(grup, secili) {
 }
 
 // Villa tipi sekmeleri: yalnızca satışta villası olan tipler seçilebilir
-tipSekmeleri.innerHTML = Object.entries(VILLA_TIPLERI).map(([kod, t]) =>
-  `<button type="button" data-tip="${kod}" ${sayac("satista", kod) ? "" : "disabled"}>${t.ad}</button>`).join("");
+function tipSekmeleriniCiz() {
+  tipSekmeleri.innerHTML = Object.entries(VILLA_TIPLERI).map(([kod, t]) =>
+    `<button type="button" data-tip="${kod}" ${sayac("satista", kod) ? "" : "disabled"}>${t.ad}</button>`).join("");
+}
+tipSekmeleriniCiz();
 
 function villalariGoster(tip, istenenNo) {
+  // Bu tipte satışta villa kalmadıysa satışta villası olan ilk tipe geç
+  if (!sayac("satista", tip)) tip = Object.keys(VILLA_TIPLERI).find((k) => sayac("satista", k)) || tip;
   durum.tip = tip;
   sec(tipSekmeleri, tipSekmeleri.querySelector(`[data-tip="${tip}"]`));
   const bos = VILLALAR.filter((v) => v.tip === tip && v.durum === "satista");
   villaCipleri.innerHTML = bos.map((v) => `<button type="button" data-no="${v.no}">${v.no}</button>`).join("");
   const ilk = villaCipleri.querySelector(`[data-no="${istenenNo}"]`) || villaCipleri.querySelector("button");
+  if (!ilk) {   // projede satışta villa kalmadı: eski fiyat ve taksit ekranda kalmasın
+    durum.villa = null;
+    villaCipleri.innerHTML = "";
+    sec(tipSekmeleri, null);
+    document.querySelectorAll("[id^='sonuc']").forEach((e) => (e.textContent = "–"));
+    document.getElementById("hesapUyari").textContent = "Şu an satışta villa bulunmuyor.";
+    return;
+  }
   durum.villa = ilk.dataset.no;
   sec(villaCipleri, ilk);
   hesapla();
@@ -83,16 +96,33 @@ if (adrestekiNo && !istenen) {
 sec(vadeSekmeleri, vadeSekmeleri.querySelector('[data-vade="36"]'));
 villalariGoster(istenenTip, istenen && istenen.no);
 
-// ---------- Görüşme formu (veri hiçbir yere gönderilmez) ----------
+// ---------- Görüşme formu: talep Pafta Satış Paneli'ne düşer ----------
 const form = document.getElementById("bilgiFormu");
 const formVilla = document.getElementById("formVilla");
-formVilla.innerHTML = `<option value="">Henüz karar vermedim</option>` +
-  VILLALAR.filter((v) => v.durum !== "satildi").map((v) =>
-    `<option value="${v.no}">Villa ${v.no}, ${VILLA_TIPLERI[v.tip].ad}${v.durum === "rezerve" ? " (rezerve, sıraya girin)" : ""}</option>`).join("");
+function formVillalariniDoldur() {
+  const secili = formVilla.value;
+  formVilla.innerHTML = `<option value="">Henüz karar vermedim</option>` +
+    VILLALAR.filter((v) => v.durum !== "satildi").map((v) =>
+      `<option value="${v.no}">Villa ${v.no}, ${VILLA_TIPLERI[v.tip].ad}${v.durum === "rezerve" ? " (rezerve, sıraya girin)" : ""}</option>`).join("");
+  formVilla.value = [...formVilla.options].some((o) => o.value === secili) ? secili : "";
+}
+formVillalariniDoldur();
+
+// Canlı güncellemede hesaplayıcı ve form yeni satış durumuna göre yeniden kurulur
+function hesapDurumlariniYenile() {
+  const onceki = durum.villa;
+  tipSekmeleriniCiz();
+  villalariGoster(durum.tip, onceki);
+  formVillalariniDoldur();
+  if (onceki && durum.villa && onceki !== durum.villa) {
+    document.getElementById("hesapUyari").textContent =
+      `Villa ${onceki} az önce satıldı; hesaplama Villa ${durum.villa} için yapıldı.`;
+  }
+}
 const adrestekiVilla = VILLALAR.find((v) => v.no === adres.get("villa") && v.durum !== "satildi");
 if (adrestekiVilla) formVilla.value = adrestekiVilla.no;
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const hata = document.getElementById("formHata"), basari = document.getElementById("formBasari");
   const zorunlu = [...form.querySelectorAll("[required]")];
@@ -102,6 +132,20 @@ form.addEventListener("submit", (e) => {
   form.telefon.setAttribute("aria-invalid", String(!telefonGecerli));
   if (zorunlu.some((a) => !a.checkValidity()) || !telefonGecerli) {
     hata.textContent = "Adınızı, 10 haneli telefon numaranızı ve e-posta adresinizi kontrol edin.";
+    hata.hidden = false; basari.hidden = true; return;
+  }
+  // Talebi veritabanına yaz; panel açıksa danışman aynı saniyede görür
+  const dugme = form.querySelector('button[type="submit"]');
+  dugme.disabled = true;
+  const zamanAsimi = new Promise((tamam) => setTimeout(() => tamam({ error: new Error("zaman aşımı") }), 8000));
+  const sonuc = typeof canliTalepGonder === "function"
+    ? await Promise.race([zamanAsimi, canliTalepGonder({
+        ad: form.ad.value.trim(), telefon: form.telefon.value.replace(/\D/g, ""), eposta: form.eposta.value.trim(),
+        villa_no: formVilla.value || null, mesaj: form.mesaj.value.trim() || null })])
+    : { error: null };
+  dugme.disabled = false;
+  if (sonuc.error) {
+    hata.textContent = "Talebiniz şu an iletilemedi. Lütfen birazdan tekrar deneyin.";
     hata.hidden = false; basari.hidden = true; return;
   }
   hata.hidden = true; basari.hidden = false; form.reset();

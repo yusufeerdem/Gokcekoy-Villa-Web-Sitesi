@@ -7,8 +7,8 @@
   <meta name="description" content="Gökçekoy Villaları tanıtım filmi, taksit hesaplama ve görüşme formu.">
   <meta name="theme-color" content="#10212B">
   <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fontlar.css?v=9">
-  <link rel="stylesheet" href="css/ortak.css?v=9">
+  <link rel="stylesheet" href="css/fontlar.css?v=10">
+  <link rel="stylesheet" href="css/ortak.css?v=10">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -79,23 +79,26 @@
       </dl>
     </div>
     <form class="zarif-form" id="bilgiFormu" novalidate>
-      <label class="alan tam"><input type="text" name="ad" required autocomplete="name" placeholder=" "><span>Ad soyad</span></label>
-      <label class="alan"><input type="tel" name="telefon" required autocomplete="tel" placeholder=" "><span>Telefon</span></label>
-      <label class="alan"><input type="email" name="eposta" required autocomplete="email" placeholder=" "><span>E-posta</span></label>
+      <label class="alan tam"><input type="text" name="ad" required minlength="2" maxlength="80" autocomplete="name" placeholder=" "><span>Ad soyad</span></label>
+      <label class="alan"><input type="tel" name="telefon" required maxlength="20" autocomplete="tel" placeholder=" "><span>Telefon</span></label>
+      <label class="alan"><input type="email" name="eposta" required maxlength="120" autocomplete="email" placeholder=" "><span>E-posta</span></label>
       <label class="alan sabit tam"><select name="villa" id="formVilla"></select><span>İlgilendiğiniz villa</span></label>
-      <label class="alan tam"><textarea name="mesaj" rows="3" placeholder=" "></textarea><span>Mesajınız (isteğe bağlı)</span></label>
+      <label class="alan tam"><textarea name="mesaj" rows="3" maxlength="500" placeholder=" "></textarea><span>Mesajınız (isteğe bağlı)</span></label>
       <div class="tam form-alt">
         <p class="form-hata" id="formHata" role="alert" hidden></p>
         <button type="submit" class="dugme dugme-koyu">Görüşme talebi gönder</button>
       </div>
+      <p class="tam form-demo-not">Bu site bir portföy çalışmasıdır; lütfen gerçek ad ve telefon bilgisi girmeyin. Gönderilen talep yalnızca deneme satış panelinde görünür.</p>
       <p class="tam form-basari" id="formBasari" tabindex="-1" hidden>Talebiniz alındı. Satış danışmanımız sizi en geç bir iş günü içinde arayacak.</p>
     </form>
   </div>
 </section>
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/veri.js?v=9"></script>
-<script src="js/ortak.js?v=9"></script>
-<script src="js/hesaplama.js?v=9"></script>
+<script src="js/supabase.js?v=10"></script>
+<script src="js/veri.js?v=10"></script>
+<script src="js/ortak.js?v=10"></script>
+<script src="js/hesaplama.js?v=10"></script>
+<script src="js/canli.js?v=10"></script>
 </body>
 </html>

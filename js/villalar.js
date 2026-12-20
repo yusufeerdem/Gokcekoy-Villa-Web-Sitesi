@@ -7,6 +7,16 @@ function doluluk(kod) {
   return VILLALAR.filter((x) => x.tip === kod).map((x) => `<i class="${x.durum}" title="${x.no} – ${DURUM_ADLARI[x.durum]}"></i>`).join("");
 }
 
+// Kartlardaki "kaç villa satışta" satırı. Canlı güncellemede yalnızca bu satır yeniden yazılır,
+// böylece kullanıcının kaydırdığı fotoğraf galerisi sıfırlanmaz.
+function villaDurumlariniYaz() {
+  document.querySelectorAll("[data-durum-tip]").forEach((e) => {
+    const kod = e.dataset.durumTip, bos = sayac("satista", kod), toplam = VILLALAR.filter((x) => x.tip === kod).length;
+    e.innerHTML = `<span class="doluluk">${doluluk(kod)}</span>
+      ${bos ? `${toplam} villadan ${bos} tanesi satışta` : "Bu tipte satışta villa kalmadı"}`;
+  });
+}
+
 // Villa inceleme galerisi: telefonda parmakla, bilgisayarda oklarla kaydırılır (CSS scroll-snap)
 function kaydirmaliGaleri(kod, ad) {
   const liste = VILLA_GORSELLERI[kod];
@@ -67,7 +77,6 @@ function villaKartlariniCiz() {
       return;
     }
     yer.innerHTML = tipler.map(([kod, v], i) => {
-      const bos = sayac("satista", kod), toplam = VILLALAR.filter((x) => x.tip === kod).length;
       return `
       <article class="yayin${i % 2 ? " ters" : ""}" id="${kod}">
         ${kaydirmaliGaleri(kod, v.ad)}
@@ -82,8 +91,7 @@ function villaKartlariniCiz() {
             <dt>Öne çıkan</dt><dd>${v.ozellik}</dd>
             <dt>Başlangıç fiyatı</dt><dd class="fiyat">${tl(v.fiyat)}</dd>
           </dl>
-          <div class="villa-durum"><span class="doluluk">${doluluk(kod)}</span>
-            ${bos ? `${toplam} villadan ${bos} tanesi satışta` : "Bu tipte satışta villa kalmadı"}</div>
+          <div class="villa-durum" data-durum-tip="${kod}"></div>
           <div class="eylem">
             <a class="dugme dugme-koyu" href="iletisim.html?tip=${kod}#hesaplama">Taksit hesapla</a>
             <a class="yazi-bag" href="#plan-${kod}">Kat planını gör</a>
@@ -92,13 +100,14 @@ function villaKartlariniCiz() {
       </article>`;
     }).join("");
   });
+  villaDurumlariniYaz();
 }
 
 // ---------- Satış durumu: koyun kuşbakışı planı (SVG) ----------
 // Her villa parseli yamaçtaki sırasına göre yerleştirilir: Poyraz üstte, Lodos ortada, Gökçe sahile yakın.
 const PLAN_SIRALARI = { poyraz: { y: 70, w: 120, h: 74 }, lodos: { y: 190, w: 96, h: 66 }, gokce: { y: 300, w: 78, h: 58 } };
 
-function satisPlaniniCiz() {
+function satisPlaniniCiz(seciliNo) {
   const yer = document.getElementById("satisPlani");
   if (!yer) return;
   const W = 1000, H = 520;
@@ -153,7 +162,8 @@ function satisPlaniniCiz() {
     p.addEventListener("click", () => goster(p.dataset.no));
     p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goster(p.dataset.no); } });
   });
-  goster(VILLALAR.find((v) => v.durum === "satista").no);   // ilk satıştaki villayı seçili göster
+  // Önceden seçili villa varsa onu, yoksa ilk satıştaki villayı göster
+  goster(seciliNo || (VILLALAR.find((v) => v.durum === "satista") || VILLALAR[0]).no);
 }
 
 // ---------- Karşılaştırma tablosu ----------

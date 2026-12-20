@@ -28,6 +28,8 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/villalar.js       # villa kartları, satış durumu planı (SVG), karşılaştırma tablosu
 ├── js/galeri.js         # galeri filtresi ve büyük görsel penceresi
 ├── js/hesaplama.js      # taksit hesabı ve bilgi formu (?villa=V09 / ?tip=lodos adres seçimi)
+├── js/canli.js          # Pafta Satış Paneli bağlantısı: canlı satış durumu ve form talepleri
+├── js/supabase.js       # Supabase istemci kütüphanesi (npm'den alınmış sabit kopya)
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
 ├── video/               # tanıtım videosu ve ana sayfa arka plan videosu
@@ -40,12 +42,16 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   Bir menü bağlantısı değişirse tek yerde değiştirilir.
 - Aktif sayfanın menü bağlantısı vurgulanır.
 - Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, `css/fontlar.css`, `css/ortak.css`.
-- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=9`). Bu dosyalardan biri değişince
+- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=10`). Bu dosyalardan biri değişince
   numara tüm sayfalarda bir artırılır; böylece ziyaretçilerin tarayıcısı eski kopyayı kullanmaz.
 
 ## Veri ve satış durumu
-- Villa tipleri, fiyatlar ve 24 villanın satış durumu **yalnızca** `js/veri.js` içinde tutulur
+- Villa tipleri, fiyatlar ve 24 villanın satış durumu `js/veri.js` içinde tutulur
   (`satista` / `rezerve` / `satildi`). Sayfalarda rakam elle yazılmaz, bu dosyadan hesaplanır.
+- **Canlı durum:** Satış durumunun asıl kaynağı Pafta Satış Paneli'nin veritabanıdır (Supabase,
+  `villalar` tablosu). `js/canli.js` sayfa açılınca güncel durumu okuyup `VILLALAR` listesini günceller
+  ve değişiklikleri canlı dinler. `veri.js`'teki durumlar bağlantı kurulamazsa kullanılan yedektir.
+- Villa durumuna bağlı her çizim fonksiyonu yeniden çağrılabilir olmalı (`canliSayfayiYenile` bunları çağırır).
 - `js/veri.js` ile `gokcekoy-marka` skill'indeki tablo her zaman aynı olmalıdır.
 - Durum renkleri: satışta = Ege (#1F4E66), rezerve = zeytin (#6E6F4C), satıldı = taş (#CFCAC0).
 
@@ -69,7 +75,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - "Sonuçlar yalnızca bilgi amaçlıdır" notu bulunur
 
 ## Kod kuralları
-- Saf HTML, CSS, JavaScript; framework ve kütüphane yok
+- Saf HTML, CSS, JavaScript; framework yok. Tek kütüphane `js/supabase.js` (veritabanı bağlantısı); başka kütüphane eklenmez
 - Kod içi yorumlar ve sınıf adları Türkçe (ör. `.villa-karti`)
 - Proje rakamları HTML'de `data-proje="villaSayisi"` gibi alanlarla yazılır; `ortak.js` bunları `PROJE`'den doldurur
 - Her değişiklikten sonra `gokcekoy-denetci` ajanıyla denetim yapılır; ❌ maddeler düzeltilmeden yayınlanmaz
@@ -78,5 +84,6 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 
 ## Yapma
 - Gerçek kişi, şirket, marka veya yer adı kullanma
-- Formdan gelen veriyi bir yere gönderme
+- Formdan gelen veriyi Pafta veritabanındaki `talepler` tablosu dışında bir yere gönderme;
+  formun altında "portföy çalışması, gerçek bilgi girmeyin" notu her zaman bulunur
 - Kullanıcı onaylamadan bir sonraki adıma geçme

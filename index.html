@@ -7,8 +7,8 @@
   <meta name="description" content="Ege kıyısında 24 villadan oluşan hayali Gökçekoy Villaları projesi.">
   <meta name="theme-color" content="#10212B">
   <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fontlar.css?v=9">
-  <link rel="stylesheet" href="css/ortak.css?v=9">
+  <link rel="stylesheet" href="css/fontlar.css?v=10">
+  <link rel="stylesheet" href="css/ortak.css?v=10">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -75,17 +75,20 @@
 </section>
 
 <script>
-  // Ana sayfa satış özeti: veri.js'teki listeden sayılır
-  document.addEventListener("DOMContentLoaded", () => {
+  // Ana sayfa satış özeti: villa listesinden sayılır (canlı güncellemede yeniden çağrılır)
+  function anaSayfaOzeti() {
     document.getElementById("satisBaslik").textContent = `${VILLALAR.length} villanın ${sayac("satildi")} tanesi satıldı`;
     document.getElementById("satisAlt").textContent = `${sayac("satista")} villa satışta, ${sayac("rezerve")} villa rezerve.`;
-    document.getElementById("satisKareleri").innerHTML = VILLALAR.map((v) => `<i class="${v.durum}"></i>`).join("");
-  });
+    document.getElementById("satisKareleri").innerHTML = VILLALAR.map((v) => `<i class="${v.durum}" title="${v.no}"></i>`).join("");
+  }
+  document.addEventListener("DOMContentLoaded", anaSayfaOzeti);
 </script>
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/veri.js?v=9"></script>
-<script src="js/ortak.js?v=9"></script>
-<script src="js/villalar.js?v=9"></script>
+<script src="js/supabase.js?v=10"></script>
+<script src="js/veri.js?v=10"></script>
+<script src="js/ortak.js?v=10"></script>
+<script src="js/villalar.js?v=10"></script>
+<script src="js/canli.js?v=10"></script>
 </body>
 </html>
