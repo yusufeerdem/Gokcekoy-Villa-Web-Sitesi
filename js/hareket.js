@@ -24,7 +24,10 @@
     };
     const gozcu = new IntersectionObserver((kayitlar) => {
       kayitlar.forEach((k) => { if (k.isIntersecting) goster(adimlar.indexOf(k.target)); });
-    }, { rootMargin: "-45% 0px -45% 0px" });
+    }, {
+      // Telefonda fotoğraf üst yarıda sabit; adım, ekranın alt yarısının ortasına gelince etkinleşir
+      rootMargin: window.innerWidth >= 1100 ? "-45% 0px -45% 0px" : "-72% 0px -24% 0px",
+    });
     adimlar.forEach((a) => gozcu.observe(a));
     goster(0);
   }

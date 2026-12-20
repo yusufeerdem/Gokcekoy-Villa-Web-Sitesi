@@ -440,27 +440,33 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .gunluk-ust { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
 .gunluk-ust h2 { font-size: clamp(40px, 6vw, 88px); }
 .gunluk-ust p { color: var(--gri); max-width: 34ch; }
-.gunluk-izgara { display: grid; gap: 48px; }
-.gunluk-gorseller { display: none; }
-.gunluk-adimlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 56px; counter-reset: none; }
-.gunluk-adimlar li { display: grid; gap: 10px; }
-.gunluk-adimlar li img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 8px; }
-.gunluk-adimlar li::before { content: attr(data-saat); font-family: var(--baslik); font-size: 40px; line-height: 1; color: var(--ege); }
+.gunluk-izgara { display: grid; gap: 0; }
+/* Telefon: fotoğraf ekranın üst yarısında sabit, saat adımları altında akar */
+.gunluk-gorseller { display: block; position: sticky; top: 64px; height: 46vh; height: 46svh; overflow: hidden; background: var(--murekkep); z-index: 1; }
+.gunluk-gorseller img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .8s ease, transform 6s ease-out; }
+.gunluk-gorseller img.aktif { opacity: 1; transform: scale(1); }
+.gunluk-gorseller::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,33,43,0) 55%, rgba(16,33,43,.65) 100%); pointer-events: none; }
+.gunluk-saat { position: absolute; left: 20px; bottom: 14px; z-index: 1; color: var(--kirec); font-family: var(--baslik); font-size: clamp(48px, 12vw, 96px); line-height: 1; }
+.gunluk-adimlar { list-style: none; margin: 0; padding: 0; }
+.gunluk-adimlar li { display: grid; gap: 10px; align-content: center; min-height: 48vh; min-height: 48svh; opacity: .35; transition: opacity .5s; }
+.gunluk-adimlar li.aktif { opacity: 1; }
+.gunluk-adimlar li:last-child { min-height: 64svh; align-content: start; padding-top: 8svh; }
+@media (min-width: 1100px) { .gunluk-adimlar li:last-child { min-height: 70vh; align-content: center; padding-top: 0; } }
+.gunluk-adimlar li img { display: none; }
+.gunluk-adimlar li::before { content: attr(data-saat); font-size: 16px; color: var(--gri); }
 .gunluk-adimlar h3 { font-size: clamp(28px, 3vw, 40px); }
 .gunluk-adimlar p { color: var(--gri); max-width: 38ch; }
 @media (min-width: 1100px) {
   .gunluk-izgara { grid-template-columns: 7fr 5fr; gap: 72px; align-items: start; }
-  .gunluk-gorseller { display: block; position: sticky; top: 15vh; height: 70vh; overflow: hidden; background: var(--murekkep); }
-  .gunluk-gorseller img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 6s ease-out; }
-  .gunluk-gorseller img.aktif { opacity: 1; transform: scale(1); }
-  .gunluk-saat { position: absolute; left: 28px; bottom: 20px; z-index: 1; color: var(--kirec); font-family: var(--baslik); font-size: clamp(56px, 6vw, 96px); line-height: 1; }
-  .gunluk-gorseller::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,33,43,0) 60%, rgba(16,33,43,.6) 100%); pointer-events: none; }
-  .gunluk-adimlar { gap: 0; }
-  .gunluk-adimlar li { min-height: 70vh; align-content: center; opacity: .45; transition: opacity .5s; }
-  .gunluk-adimlar li.aktif { opacity: 1; }
-  .gunluk-adimlar li img { display: none; }
-  .gunluk-adimlar li::before { font-size: 22px; font-family: var(--govde); color: var(--gri); }
+  .gunluk-gorseller { top: 15vh; height: 70vh; }
+  .gunluk-saat { left: 28px; bottom: 20px; font-size: clamp(56px, 6vw, 96px); }
+  .gunluk-adimlar li { min-height: 70vh; opacity: .45; }
+  .gunluk-adimlar li::before { font-size: 22px; font-family: var(--govde); }
 }
+/* Hareket azaltma: görsel sabit kalmaz, adımlar tam görünür ve kendi fotoğraflarıyla alt alta */
+.hareketsiz .gunluk-gorseller { display: none; }
+.hareketsiz .gunluk-adimlar li { opacity: 1; min-height: 0; margin-bottom: 48px; }
+.hareketsiz .gunluk-adimlar li img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* ---------- Malzemeler (paralaks) ---------- */
 .malzeme-bolum { background: var(--kirec); }

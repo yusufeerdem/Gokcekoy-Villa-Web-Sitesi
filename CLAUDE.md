@@ -45,7 +45,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   Bir menü bağlantısı değişirse tek yerde değiştirilir.
 - Aktif sayfanın menü bağlantısı vurgulanır.
 - Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, `css/fontlar.css`, `css/ortak.css`.
-- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=16`). Bu dosyalardan biri değişince
+- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=17`). Bu dosyalardan biri değişince
   numara tüm sayfalarda bir artırılır; böylece ziyaretçilerin tarayıcısı eski kopyayı kullanmaz.
 
 ## Veri ve satış durumu
