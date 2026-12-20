@@ -23,7 +23,7 @@ Her maddeyi "sanırım uygundur" diye geçme: dosyayı aç, komutu çalıştır,
 - HTML, CSS ve JS'te geçen her yerel dosya yolu (`img/…`, `video/…`, `fonts/…`, `css/…`, `js/…`) gerçekten var mı?
 - Sayfa içi bağlantıların (`#form`, `#hesaplama`, `#kat-planlari`, `#satis-durumu`, `#plan-gokce` …) hedef `id`'si var mı?
 - Tüm sayfalarda CSS/JS sürüm numarası (`?v=`) **aynı** mı?
-- Sitede dış sunucuya istek var mı? (Yalnızca Pafta'nın Supabase adresi izinli; Google Fonts vb. olmamalı, yazı tipleri `fonts/` klasöründen gelmeli.)
+- Sitede dış sunucuya istek var mı? (Yalnızca Vaziyet'in Supabase adresi izinli; Google Fonts vb. olmamalı, yazı tipleri `fonts/` klasöründen gelmeli.)
 
 ## 3. Tarayıcı testi
 `/usr/bin/google-chrome` ve Python `playwright` kullanarak her sayfayı 1440×900 ve 390×844 boyutunda aç:
@@ -50,7 +50,7 @@ Her maddeyi "sanırım uygundur" diye geçme: dosyayı aç, komutu çalıştır,
 ## 6. Tasarım kuralları
 - `css/ortak.css`'te skill'deki palet dışında renk var mı? (Form hata kırmızısı ve şeffaflık tonları hariç.)
 - Gölge (`box-shadow`), yuvarlak kart köşesi, emoji, büyük harfli küçük etiket (`text-transform: uppercase`) kullanılmış mı?
-- Gizlilik: form verisi yalnızca Pafta veritabanındaki `talepler` tablosuna mı gidiyor? (Supabase dışında `fetch`, `XMLHttpRequest`, `action=` olmamalı; formda "gerçek bilgi girmeyin" notu bulunmalı.)
+- Gizlilik: form verisi yalnızca Vaziyet veritabanındaki `talepler` tablosuna mı gidiyor? (Supabase dışında `fetch`, `XMLHttpRequest`, `action=` olmamalı; formda "gerçek bilgi girmeyin" notu bulunmalı.)
 - Her sayfanın alt bilgisinde "Hayali bir projedir" notu çıkıyor mu?
 
 ## Rapor biçimi

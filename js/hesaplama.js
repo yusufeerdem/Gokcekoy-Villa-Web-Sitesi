@@ -96,7 +96,7 @@ if (adrestekiNo && !istenen) {
 sec(vadeSekmeleri, vadeSekmeleri.querySelector('[data-vade="36"]'));
 villalariGoster(istenenTip, istenen && istenen.no);
 
-// ---------- Görüşme formu: talep Pafta Satış Paneli'ne düşer ----------
+// ---------- Görüşme formu: talep Vaziyet Satış Paneli'ne düşer ----------
 const form = document.getElementById("bilgiFormu");
 const formVilla = document.getElementById("formVilla");
 function formVillalariniDoldur() {

@@ -28,7 +28,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/villalar.js       # villa kartları, satış durumu planı (SVG), karşılaştırma tablosu
 ├── js/galeri.js         # galeri filtresi ve büyük görsel penceresi
 ├── js/hesaplama.js      # taksit hesabı ve bilgi formu (?villa=V09 / ?tip=lodos adres seçimi)
-├── js/canli.js          # Pafta Satış Paneli bağlantısı: canlı satış durumu ve form talepleri
+├── js/canli.js          # Vaziyet Satış Paneli bağlantısı: canlı satış durumu ve form talepleri
 ├── js/supabase.js       # Supabase istemci kütüphanesi (npm'den alınmış sabit kopya)
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
@@ -48,7 +48,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ## Veri ve satış durumu
 - Villa tipleri, fiyatlar ve 24 villanın satış durumu `js/veri.js` içinde tutulur
   (`satista` / `rezerve` / `satildi`). Sayfalarda rakam elle yazılmaz, bu dosyadan hesaplanır.
-- **Canlı durum:** Satış durumunun asıl kaynağı Pafta Satış Paneli'nin veritabanıdır (Supabase,
+- **Canlı durum:** Satış durumunun asıl kaynağı Vaziyet Satış Paneli'nin veritabanıdır (Supabase,
   `villalar` tablosu). `js/canli.js` sayfa açılınca güncel durumu okuyup `VILLALAR` listesini günceller
   ve değişiklikleri canlı dinler. `veri.js`'teki durumlar bağlantı kurulamazsa kullanılan yedektir.
 - Villa durumuna bağlı her çizim fonksiyonu yeniden çağrılabilir olmalı (`canliSayfayiYenile` bunları çağırır).
@@ -84,6 +84,6 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 
 ## Yapma
 - Gerçek kişi, şirket, marka veya yer adı kullanma
-- Formdan gelen veriyi Pafta veritabanındaki `talepler` tablosu dışında bir yere gönderme;
+- Formdan gelen veriyi Vaziyet veritabanındaki `talepler` tablosu dışında bir yere gönderme;
   formun altında "portföy çalışması, gerçek bilgi girmeyin" notu her zaman bulunur
 - Kullanıcı onaylamadan bir sonraki adıma geçme

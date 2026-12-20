@@ -1,4 +1,4 @@
-// Gökçekoy Villaları – canlı satış durumu (Pafta Satış Paneli bağlantısı)
+// Gökçekoy Villaları – canlı satış durumu (Vaziyet Satış Paneli bağlantısı)
 // Sayfa açılınca villaların güncel durumu veritabanından okunur ve veri.js'teki liste güncellenir.
 // Panelde bir villa "satıldı" yapılınca aynı saniyede bu sayfa da yenilenmeden değişir.
 // Bağlantı kurulamazsa site veri.js'teki bilgilerle çalışmaya devam eder.
