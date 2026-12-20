@@ -34,7 +34,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/supabase.js       # Supabase istemci kütüphanesi (npm'den alınmış sabit kopya)
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
-├── img/sinema/          # sinematik giriş kareleri (b/ 1280 px, k/ 720 px, WebP; 118 kare)
+├── img/sinema/          # sinematik giriş kareleri: y/ yatay 1600 px, d/ dikey 780 px (telefon); WebP, 97'şer kare
 ├── video/               # tanıtım videosu (arkaplan.mp4 eski giriş videosu, artık kullanılmıyor)
 ├── video-uretim/        # tanıtım filmi montaj kodu (ham kaynaklar depoda yok)
 └── docs/                # README görselleri; tasarım değişince yeniden çekilir
@@ -45,7 +45,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   Bir menü bağlantısı değişirse tek yerde değiştirilir.
 - Aktif sayfanın menü bağlantısı vurgulanır.
 - Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, `css/fontlar.css`, `css/ortak.css`.
-- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=13`). Bu dosyalardan biri değişince
+- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=14`). Bu dosyalardan biri değişince
   numara tüm sayfalarda bir artırılır; böylece ziyaretçilerin tarayıcısı eski kopyayı kullanmaz.
 
 ## Veri ve satış durumu
@@ -63,7 +63,9 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   geniş görünen karolarda (ana sayfa vitrinindeki büyük karolar, galerideki geniş kareler) `img/buyuk/` kullanılabilir.
 - Görseller JPEG, ilk ekrandaki görsel hariç hepsinde `loading="lazy"`.
 - Sinematik giriş kareleri önce ilk kare, sonra her 6. kare, sonra aradakiler sırasıyla yüklenir;
-  telefonda küçük (k/) kareler kullanılır. Toplam boyut telefonda 4 MB'ı geçmez.
+  dikey ekranda (telefon) dikey çekim d/, yatay ekranda y/ kullanılır; kare sayıları index.html'deki
+  data-yatay-kare / data-dikey-kare alanlarındadır. Telefonda toplam boyut 5 MB'ı geçmez.
+- Kaynak çekimler: Higgsfield Seedance 2.6, 1080p, 8 sn, gündüzden geceye tek çekim (16:9 ve 9:16).
 - Hareket azaltma tercihi açıksa sinematik giriş ve yatay şerit hareket etmez, içerik normal akışta görünür.
 
 ## Tasarım kuralları

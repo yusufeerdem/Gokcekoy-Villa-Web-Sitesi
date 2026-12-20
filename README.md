@@ -66,14 +66,14 @@ Proje 8 adımda, her adım onaylandıktan sonra bir sonrakine geçilerek yapıld
 ## Teknik notlar
 
 - **Saf HTML, CSS ve JavaScript.** Framework ve derleme adımı yok; tek kütüphane veritabanı bağlantısı için Supabase istemcisi.
-- **Sinematik giriş:** Ana sayfada aşağı kaydırdıkça koyun drone çekimi kare kare ilerler ve gündüzden geceye döner (118 WebP kare, tuvale çizilir; Apple ürün sayfalarındaki teknik). Villa tipleri yatay kayan bir şeritte gelir, görseller perde gibi açılır. Hareket azaltma tercihi olanlar için hareketsiz sürüm gösterilir.
+- **Sinematik giriş:** Ana sayfada aşağı kaydırdıkça koyun drone çekimi kare kare ilerler ve gündüzden geceye döner (Higgsfield ile üretilen 1080p tek çekim; telefonda dikey, bilgisayarda yatay sürüm; WebP kareler tuvale çizilir, Apple ürün sayfalarındaki teknik). Villa tipleri yatay kayan bir şeritte gelir, görseller perde gibi açılır. Hareket azaltma tercihi olanlar için hareketsiz sürüm gösterilir.
 - **Canlı satış durumu:** Villaların satış durumu [Vaziyet Satış Paneli](https://yusufeerdem.github.io/vaziyet/)'nin veritabanından (Supabase) okunur ve canlı dinlenir. Panelde bir villa satıldı yapılınca bu site sayfa yenilenmeden güncellenir. Bağlantı kurulamazsa [`js/veri.js`](js/veri.js)'teki bilgiler kullanılır.
 - **Görüşme formu:** Gönderilen talepler panele düşer (portföy çalışmasıdır; gerçek bilgi girilmemesi formda belirtilir).
 - **Kat planları** SVG olarak kodla çizilir; sayfa, odaların toplamını villanın kapalı alanıyla karşılaştırarak kendini doğrular.
 - **Sayfalar arası seçim:** `iletisim.html?villa=V09` adresi hesaplayıcıyı ve formu o villayla açar.
 - **Performans:** Listelerde 640 px, büyük görünümde 1600 px görsel; görseller tembel yüklenir; telefonda arka plan videosu yerine kapak görseli gösterilir.
 - **Yazı tipleri** (Bodoni Moda, Jost) sitenin kendi `fonts/` klasöründen yüklenir; dış sunucuya istek yoktur.
-- **Önbellek:** CSS ve JS bağlantılarında sürüm numarası (`?v=13`) vardır; dosya değişince artırılır, ziyaretçi eski kopyayı görmez.
+- **Önbellek:** CSS ve JS bağlantılarında sürüm numarası (`?v=14`) vardır; dosya değişince artırılır, ziyaretçi eski kopyayı görmez.
 - **Erişilebilirlik:** Klavye ile gezinme, görünür odak, ekran okuyucu etiketleri, hareket azaltma tercihi.
 
 ## Bir villa satıldığında

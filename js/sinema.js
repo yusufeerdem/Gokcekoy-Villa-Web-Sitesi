@@ -1,6 +1,7 @@
 // Gökçekoy Villaları – ana sayfa sinematik girişi
 // Sayfa kaydırıldıkça koyun drone çekimi kare kare ilerler ve gündüzden geceye geçer.
-// Kareler img/sinema/ klasöründedir (telefonda k/ 720 px, bilgisayarda b/ 1280 px, WebP).
+// Kareler img/sinema/ klasöründedir: yatay ekranlarda y/ (16:9), dikey ekranlarda (telefon) d/ (9:16). WebP.
+// İki klasör iki ayrı çekimdir; dikey çekim telefonu kırpmadan doldurur, böylece görüntü büyütülmez ve keskin kalır.
 // Hareket azaltma tercihi açıksa ilk kare sabit görüntü olarak kalır, yazılar alt alta gösterilir.
 
 (function () {
@@ -10,9 +11,9 @@
   const ctx = tuval.getContext("2d");
   const sahneler = [...bolum.querySelectorAll("[data-bas]")];
   const cubuk = bolum.querySelector(".sinema-ilerleme span");
-  const KARE_SAYISI = 118;
-  // Yüksek yoğunluklu ekranlarda (telefonların çoğu) büyük kareler; yalnızca düşük çözünürlüklü küçük ekranlarda küçük kareler
-  const klasor = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 900 ? "b" : "k";
+  const dikey = window.innerHeight > window.innerWidth;
+  const klasor = dikey ? "d" : "y";
+  const KARE_SAYISI = +bolum.dataset[dikey ? "dikeyKare" : "yatayKare"];
   const kareler = new Array(KARE_SAYISI);
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
