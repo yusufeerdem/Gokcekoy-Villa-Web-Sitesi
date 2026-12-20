@@ -14,6 +14,7 @@ function canliSayfayiYenile(degisenNo) {
   if (typeof villaDurumlariniYaz === "function") villaDurumlariniYaz();
   if (typeof karsilastirmaTablosu === "function" && document.getElementById("karsilastirma")) karsilastirmaTablosu();
   if (typeof hesapDurumlariniYenile === "function") hesapDurumlariniYenile();
+  if (typeof canliPlanCiz === "function") canliPlanCiz(degisenNo);
   if (typeof satisPlaniniCiz === "function" && document.getElementById("satisPlani")) {
     const secili = document.querySelector("#satisPlani .parsel.secili");
     const odaktaki = document.activeElement?.closest?.("#satisPlani .parsel")?.dataset.no;
@@ -78,8 +79,10 @@ async function canliBaslat() {
       canliDuyuru(`Villa ${v.no} az önce ${DURUM_CUMLELERI[v.durum]}.`);
     })
     .subscribe((s) => {
-      if (s === "SUBSCRIBED") canliIsaretiKoy();
+      const bagli = s === "SUBSCRIBED";
+      if (bagli) canliIsaretiKoy();
       else if (["CHANNEL_ERROR", "TIMED_OUT", "CLOSED"].includes(s)) document.querySelector(".canli-isaret")?.remove();
+      if (typeof canliPlanBaglanti === "function" && (bagli || ["CHANNEL_ERROR", "TIMED_OUT", "CLOSED"].includes(s))) canliPlanBaglanti(bagli);
     });
 }
 

@@ -128,15 +128,7 @@ strong, b { font-weight: 500; }
 .uc-villa .fiyat { font-family: var(--baslik); font-size: 24px; color: var(--murekkep); margin-top: 10px; }
 
 /* ---------- Satış durumu ---------- */
-.satis-seridi { background: var(--murekkep); color: var(--kirec); padding: 64px 0; }
-.satis-seridi-ic { display: grid; grid-template-columns: 1fr auto; gap: 40px 64px; align-items: end; }
-.satis-seridi h2 { font-size: clamp(34px, 4.4vw, 60px); }
-.satis-seridi p { opacity: .8; margin-top: 12px; }
-.kare-lejant { font-size: 14px; }
-.satis-kareleri { display: grid; grid-template-columns: repeat(12, 22px); gap: 6px; }
-.satis-kareleri i { aspect-ratio: 1; background: rgba(243, 244, 242, .16); }
 /* Koyu zeminde: satışta = Kireç, rezerve = Zeytin'in açık tonu, satıldı = soluk (lejant hemen altında) */
-.satis-kareleri i.satista { background: var(--kirec); } .satis-kareleri i.rezerve { background: var(--zeytin-acik); }
 .lejant { display: flex; gap: 26px; flex-wrap: wrap; font-size: 15px; margin-bottom: 26px; }
 .lejant span { display: inline-flex; align-items: center; gap: 10px; }
 .lejant i { width: 12px; height: 12px; }
@@ -337,8 +329,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .yayin.ters > :first-child { order: 0; }
   .yayin + .yayin { margin-top: 88px; }
   .uc-villa { gap: 56px; }
-  .satis-seridi-ic { grid-template-columns: 1fr; }
-  .satis-kareleri { grid-template-columns: repeat(12, 1fr); width: 100%; }
   .rakamlar { grid-template-columns: 1fr 1fr; row-gap: 36px; }
   .rakamlar div:nth-child(3) { border-left: 0; padding-left: 0; }
   .vitrin { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 160px 160px; gap: 10px; }
@@ -553,3 +543,74 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .hareketli .sayfa-basi.acik .basi-ust { opacity: .85; transform: none; }
 .hareketli .sayfa-basi.acik .basi-alt { opacity: .9; transform: none; transition-delay: .45s; }
 .hareketli .sayfa-basi.acik .basi-dugmeler { opacity: 1; transform: none; transition-delay: .6s; }
+
+/* ---------- Ana sayfa: canlı satış planı ---------- */
+.canli-plan-bolum { padding: clamp(88px, 12vh, 150px) 0 clamp(72px, 10vh, 120px); }
+.plan-ust { display: grid; gap: 40px; align-items: end; margin-bottom: 40px; }
+.plan-ust h2 { max-width: 13ch; }
+.plan-alt { margin-top: 18px; max-width: 46ch; color: var(--gri); }
+.plan-baglanti { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--gri); margin-bottom: 20px; }
+.plan-baglanti b { width: 9px; height: 9px; background: var(--tas); }
+.plan-baglanti.bagli { color: var(--ege); }
+.plan-baglanti.bagli b { background: var(--ege); animation: canli-nabiz 2s infinite; }
+.plan-sayaclar { display: grid; grid-template-columns: repeat(3, auto); gap: 0; border-top: var(--cizgi); }
+.plan-sayaclar div { padding: 18px 28px 0 0; }
+.plan-sayaclar div + div { padding-left: 28px; border-left: var(--cizgi); }
+.plan-sayaclar dt { font-size: 14px; color: var(--gri); display: flex; align-items: center; gap: 8px; }
+.plan-sayaclar dt::before { content: ""; width: 10px; height: 10px; background: var(--satista); }
+.plan-sayaclar .rezerve dt::before { background: var(--rezerve); }
+.plan-sayaclar .satildi dt::before { background: var(--satildi); }
+.plan-sayaclar dd { font: 400 clamp(52px, 6vw, 88px)/1 var(--baslik); letter-spacing: -.03em; margin-top: 6px; }
+.sayi-degisti { animation: sayi-degisti 1.4s cubic-bezier(.2,.7,.1,1); }
+@keyframes sayi-degisti { 0% { transform: translateY(40%); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; } }
+
+.plan-sahne { position: relative; }
+.plan-kaydir { overflow-x: auto; scrollbar-width: thin; }
+.plan-tuval { position: relative; width: 980px; aspect-ratio: 16 / 9; }
+.plan-tuval img { width: 100%; height: 100%; object-fit: cover; }
+.plan-isaretler { position: absolute; inset: 0; }
+/* Numara: villanın üstünde küçük bir kare, ince bir çizgiyle eve bağlanır */
+.plan-isaret { position: absolute; transform: translate(-50%, calc(-100% - 14px)); min-width: 30px; height: 26px; padding: 0 6px;
+  font: 500 13px/26px var(--govde); letter-spacing: .02em; color: var(--kirec); background: var(--satista);
+  border: 1px solid rgba(243, 244, 242, .9); cursor: pointer; scroll-margin-top: 300px; transition: transform .25s cubic-bezier(.2,.7,.1,1), background .4s; }
+.plan-isaret::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 14px; background: rgba(243, 244, 242, .9); }
+.plan-isaret.rezerve { background: var(--rezerve); }
+.plan-isaret.satildi { background: var(--satildi); color: var(--murekkep); border-color: var(--murekkep); }
+.plan-isaret.satildi::after { background: var(--murekkep); }
+.plan-isaret:hover, .plan-isaret.secili, .plan-isaret:focus-visible { transform: translate(-50%, calc(-100% - 20px)); z-index: 2; }
+.plan-isaret:focus-visible { outline: 2px solid var(--kirec); outline-offset: 2px; box-shadow: none; }
+.plan-isaret.secili { outline: 2px solid var(--murekkep); outline-offset: 2px; }
+/* Panelden değişiklik gelince numaranın çevresinde iki halka yayılır */
+.plan-isaret.degisti::before { content: ""; position: absolute; inset: -6px; border: 2px solid var(--kirec); animation: plan-dalga 1.2s ease-out 3; pointer-events: none; }
+@keyframes plan-dalga { 0% { inset: -2px; opacity: 1; } 100% { inset: -26px; opacity: 0; } }
+
+.plan-kart { background: var(--beyaz); border: var(--cizgi); margin-top: 16px; display: grid; grid-template-columns: 140px 1fr; }
+.plan-kart[hidden] { display: none; }
+.plan-kart img { width: 100%; height: 100%; object-fit: cover; }
+.plan-kart-ic { padding: 18px 20px 20px; }
+.plan-kart-ust { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--gri); }
+.plan-kart h3 { font-size: 34px; margin: 6px 0 6px; }
+.plan-kart-olcu { font-size: 15px; color: var(--gri); }
+.plan-kart-fiyat { font: 400 26px var(--baslik); margin: 10px 0 12px; }
+.plan-kart-not { font-size: 15px; margin: 10px 0 12px; }
+.plan-alt-satir { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 22px; font-size: 15px; color: var(--gri); }
+.plan-son b { font-weight: 500; color: var(--murekkep); }
+
+@media (min-width: 760px) {
+  .plan-ust { grid-template-columns: 1fr auto; }
+  .plan-tuval { width: 100%; }
+}
+@media (min-width: 1100px) {
+  .plan-isaret { min-width: 34px; height: 28px; line-height: 28px; font-size: 14px; }
+  .plan-kart { position: absolute; z-index: 5; width: 300px; margin: 0; grid-template-columns: 1fr; }
+  .plan-kart img { height: 150px; }
+}
+
+/* ---------- Ana sayfa: kaydırdıkça sabahtan geceye ----------
+   Açık bölümlerin zemini tek bir renkten gelir; hareket.js bu rengi kaydırmaya göre
+   kireç beyazından (sabah) taşın sıcak tonlarına (ikindi) taşır. Günlük bölümünün
+   ardından alacakaranlık şeridi Ege mavisinden gece mürekkebine iner. */
+.gun-bolum { background: var(--gun-zemin, var(--kirec)); }
+.alacakaranlik { position: relative; height: 90vh; height: 90svh; display: flex; align-items: flex-end;
+  background: linear-gradient(to bottom, var(--gun-zemin, var(--kirec)) 0%, var(--tas) 22%, color-mix(in srgb, var(--tas) 45%, var(--ege)) 42%, var(--ege) 64%, var(--murekkep) 100%); }
+.alacakaranlik p { font: 400 clamp(32px, 4.6vw, 64px)/1.1 var(--baslik); letter-spacing: -.02em; color: var(--kirec); padding-bottom: clamp(48px, 8vh, 96px); max-width: 16ch; }

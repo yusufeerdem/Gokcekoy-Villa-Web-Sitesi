@@ -62,6 +62,37 @@
     });
   }
 
+  // ---------- Kaydırdıkça sabahtan geceye (ana sayfa) ----------
+  // Açık bölümlerin ortak zemin rengi, ekranın ortasındaki bölüme göre duraklar arasında yumuşakça değişir.
+  // Renk değişimi hareket sayılmadığı için hareket azaltma tercihinde de çalışır.
+  const gunDuraklari = [
+    ["manifesto-bolum", [243, 244, 242]],   // sabah: kireç beyazı
+    ["canli-plan-bolum", [255, 255, 255]],  // öğle: en parlak beyaz
+    ["malzeme-bolum", [238, 236, 231]],     // ikindi: kireç ile taşın karışımı
+    ["gunluk", [229, 226, 219]],            // akşamüstü: taşa yakın sıcak ton
+  ].map(([sinif, renk]) => [document.querySelector("." + sinif), renk]).filter(([el]) => el);
+  if (gunDuraklari.length > 1) {
+    const kok = document.documentElement;
+    let gunBekliyor = false;
+    const gunCiz = () => {
+      gunBekliyor = false;
+      const orta = innerHeight / 2;
+      // Her durağın ekran ortasına göre konumu: bölümün üstü ortaya gelince o durağın rengi tamamlanır
+      const konumlar = gunDuraklari.map(([el]) => el.getBoundingClientRect().top - orta);
+      let i = 0;
+      while (i < konumlar.length - 1 && konumlar[i + 1] <= 0) i++;
+      let renk = gunDuraklari[i][1];
+      if (i < konumlar.length - 1 && konumlar[i] <= 0) {
+        const t = Math.min(1, -konumlar[i] / (konumlar[i + 1] - konumlar[i]));
+        renk = renk.map((c, k) => Math.round(c + (gunDuraklari[i + 1][1][k] - c) * t));
+      }
+      kok.style.setProperty("--gun-zemin", `rgb(${renk.join(",")})`);
+    };
+    addEventListener("scroll", () => { if (!gunBekliyor) { gunBekliyor = true; requestAnimationFrame(gunCiz); } }, { passive: true });
+    addEventListener("resize", gunCiz);
+    gunCiz();
+  }
+
   if (azHareket) return;
 
   // ---------- 0. Bütün sayfalar için otomatik işaretleme ----------
@@ -82,7 +113,7 @@
   });
   // Bölümlerdeki fotoğraflar perde gibi açılır (kendi hareketi olan alanlar hariç)
   document.querySelectorAll("main section img").forEach((img) => {
-    if (img.closest(".sayfa-basi, .sinema, .yatay, .gunluk, .mozaik, .malzeme, .film-karti, .villa-galeri, .kapanis, .isik-kutusu, .galeri-izgara")) return;
+    if (img.closest(".sayfa-basi, .sinema, .yatay, .gunluk, .mozaik, .malzeme, .film-karti, .villa-galeri, .kapanis, .isik-kutusu, .galeri-izgara, .plan-tuval, .plan-kart")) return;
     if (!img.hasAttribute("data-paralaks")) img.setAttribute("data-acilis", "");
   });
 

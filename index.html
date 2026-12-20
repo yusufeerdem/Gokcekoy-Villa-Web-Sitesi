@@ -11,8 +11,8 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
-  <link rel="stylesheet" href="css/fontlar.css?v=18">
-  <link rel="stylesheet" href="css/ortak.css?v=18">
+  <link rel="stylesheet" href="css/fontlar.css?v=19">
+  <link rel="stylesheet" href="css/ortak.css?v=19">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -51,7 +51,7 @@
 </section>
 
 <!-- Tanıtım filmi ve manifesto: solda sessiz önizleme (tıklayınca sesli film), sağda kaydırdıkça aydınlanan metin -->
-<section class="manifesto-bolum" aria-label="Proje hakkında ve tanıtım filmi">
+<section class="manifesto-bolum gun-bolum" aria-label="Proje hakkında ve tanıtım filmi">
   <div class="kapsayici manifesto-izgara">
     <figure class="film-karti" id="filmKarti">
       <div class="film-cerceve">
@@ -71,34 +71,52 @@
   </div>
 </section>
 
-<!-- Satış durumu: rakamlar js/veri.js dosyasından otomatik hesaplanır -->
-<section class="satis-seridi">
-  <div class="kapsayici satis-seridi-ic">
-    <div>
-      <h2 id="satisBaslik">Satış durumu</h2>
-      <p id="satisAlt"></p>
+<!-- Canlı satış planı: koyun kuşbakışı fotoğrafı üzerinde 24 villa; durumlar Vaziyet panelinden canlı gelir (js/canliplan.js) -->
+<section class="canli-plan-bolum gun-bolum" id="canliPlan" aria-labelledby="planBaslik">
+  <div class="kapsayici">
+    <div class="plan-ust">
+      <div>
+        <p class="plan-baglanti" id="planBaglanti"><b aria-hidden="true"></b><span>Satış ofisinin listesi</span></p>
+        <h2 id="planBaslik" data-satir>Hangi villa hâlâ sizin olabilir?</h2>
+        <p class="plan-alt">Koya yukarıdan bakın ve bir villanın numarasına gelin. Satış ofisi bir villayı sattığında bu plan, sayfa yenilenmeden aynı anda değişir.</p>
+      </div>
+      <dl class="plan-sayaclar">
+        <div class="satista"><dt>Satışta</dt><dd id="sayiSatista">0</dd></div>
+        <div class="rezerve"><dt>Rezerve</dt><dd id="sayiRezerve">0</dd></div>
+        <div class="satildi"><dt>Satıldı</dt><dd id="sayiSatildi">0</dd></div>
+      </dl>
     </div>
-    <div>
-      <div class="satis-kareleri" id="satisKareleri" aria-hidden="true"></div>
-      <p class="kare-lejant">Açık kare satışta, yeşil kare rezerve, soluk kare satıldı.</p>
-      <p><a class="yazi-bag" href="villalar.html#satis-durumu">Satış planına bakın</a></p>
+    <div class="plan-sahne">
+      <div class="plan-kaydir" id="planKaydir" tabindex="0" role="region" aria-label="Satış planı; telefonda yana kaydırılabilir">
+        <div class="plan-tuval" id="planTuval">
+          <img src="img/buyuk/dis-04.jpg" alt="Gökçekoy koyuna kuşbakışı: yamaçta üç kademe hâlinde 24 villa, önde özel plaj" loading="lazy">
+          <div class="plan-isaretler" id="planIsaretler"></div>
+        </div>
+      </div>
+      <div class="plan-kart" id="planKart" hidden></div>
+    </div>
+    <div class="plan-alt-satir">
+      <p class="plan-son" id="planSon">Numaraların rengi villanın durumunu gösterir: koyu mavi satışta, zeytin rezerve, açık taş satıldı.</p>
+      <a class="yazi-bag" href="villalar.html#satis-durumu">Villaları karşılaştırın</a>
     </div>
   </div>
 </section>
 
-<!-- Üç villa tipi: dikey kaydırdıkça yatay ilerler (js/hareket.js) -->
-<section class="yatay" id="villaTipleri" aria-labelledby="yatayBaslik">
-  <div class="yatay-sahne">
-    <div class="kapsayici yatay-ust">
-      <h2 id="yatayBaslik">Üç villa, tek bir koy</h2>
-      <p>Yamacın üç kademesine yerleşen üç farklı yaşam.</p>
+<!-- Malzemeler: görseller farklı hızlarda kayar (paralaks) -->
+<section class="bolum malzeme-bolum gun-bolum" aria-labelledby="malzemeBaslik">
+  <div class="kapsayici">
+    <div class="bolum-baslik"><h2 id="malzemeBaslik" data-satir>Ege'nin ışığıyla tasarlandı</h2><p>Beyaz badanalı taş, meşe ve keten. Yerel malzeme, sade çizgiler, büyük cam açılımlar.</p></div>
+    <div class="malzemeler-izgara">
+      <figure class="malzeme m1"><div class="cerceve"><img src="img/buyuk/dis-05.jpg" alt="Begonvilli giriş avlusu ve badanalı taş duvar" loading="lazy" data-paralaks="0.12"></div><figcaption><strong>Badanalı taş</strong>Yazın serin, kışın ılık kalan kalın duvarlar.</figcaption></figure>
+      <figure class="malzeme m2"><div class="cerceve"><img src="img/buyuk/ic-01.jpg" alt="Çerçevesiz camlı salon" loading="lazy" data-paralaks="0.18"></div><figcaption><strong>Meşe ve keten</strong>Doğal dokular, gün ışığını yumuşatan perdeler.</figcaption></figure>
+      <figure class="malzeme m3"><div class="cerceve"><img src="img/buyuk/ic-04.jpg" alt="Taş küvetli ebeveyn banyosu" loading="lazy" data-paralaks="0.1"></div><figcaption><strong>Traverten</strong>Tek parça taş küvet, denize açılan banyo.</figcaption></figure>
     </div>
-    <div class="yatay-serit" data-villa-kartlari="yatay"></div>
+    <p class="malzeme-bag"><a class="yazi-bag" href="proje.html">Projenin mimarisini okuyun</a></p>
   </div>
 </section>
 
 <!-- Gökçekoy'da bir gün: soldaki görsel sabit kalır ve saate göre değişir, sağdaki metinler akar (js/hareket.js) -->
-<section class="gunluk" id="gunluk" aria-labelledby="gunlukBaslik">
+<section class="gunluk gun-bolum" id="gunluk" aria-labelledby="gunlukBaslik">
   <div class="kapsayici gunluk-ust">
     <h2 id="gunlukBaslik" data-satir>Gökçekoy'da bir gün</h2>
     <p>Sabahın ilk ışığından gece yıldızlarına, koyda bir günün akışı.</p>
@@ -123,19 +141,22 @@
     </ol>
   </div>
 </section>
+<!-- Alacakaranlık: açık zemin Ege mavisinden gece mürekkebine iner -->
+<section class="alacakaranlik" aria-label="Akşam">
+  <div class="kapsayici"><p data-satir>Güneş batar, koy ışıklarını yakar.</p></div>
+</section>
 
-<!-- Malzemeler: görseller farklı hızlarda kayar (paralaks) -->
-<section class="bolum malzeme-bolum" aria-labelledby="malzemeBaslik">
-  <div class="kapsayici">
-    <div class="bolum-baslik"><h2 id="malzemeBaslik" data-satir>Ege'nin ışığıyla tasarlandı</h2><p>Beyaz badanalı taş, meşe ve keten. Yerel malzeme, sade çizgiler, büyük cam açılımlar.</p></div>
-    <div class="malzemeler-izgara">
-      <figure class="malzeme m1"><div class="cerceve"><img src="img/buyuk/dis-05.jpg" alt="Begonvilli giriş avlusu ve badanalı taş duvar" loading="lazy" data-paralaks="0.12"></div><figcaption><strong>Badanalı taş</strong>Yazın serin, kışın ılık kalan kalın duvarlar.</figcaption></figure>
-      <figure class="malzeme m2"><div class="cerceve"><img src="img/buyuk/ic-01.jpg" alt="Çerçevesiz camlı salon" loading="lazy" data-paralaks="0.18"></div><figcaption><strong>Meşe ve keten</strong>Doğal dokular, gün ışığını yumuşatan perdeler.</figcaption></figure>
-      <figure class="malzeme m3"><div class="cerceve"><img src="img/buyuk/ic-04.jpg" alt="Taş küvetli ebeveyn banyosu" loading="lazy" data-paralaks="0.1"></div><figcaption><strong>Traverten</strong>Tek parça taş küvet, denize açılan banyo.</figcaption></figure>
+<!-- Üç villa tipi: dikey kaydırdıkça yatay ilerler (js/hareket.js) -->
+<section class="yatay" id="villaTipleri" aria-labelledby="yatayBaslik">
+  <div class="yatay-sahne">
+    <div class="kapsayici yatay-ust">
+      <h2 id="yatayBaslik">Üç villa, tek bir koy</h2>
+      <p>Yamacın üç kademesine yerleşen üç farklı yaşam.</p>
     </div>
-    <p class="malzeme-bag"><a class="yazi-bag" href="proje.html">Projenin mimarisini okuyun</a></p>
+    <div class="yatay-serit" data-villa-kartlari="yatay"></div>
   </div>
 </section>
+
 
 <!-- Galeri mozaiği: sütunlar farklı hızlarda kayar -->
 <section class="bolum bolum-koyu mozaik-bolum" aria-labelledby="mozaikBaslik">
@@ -171,23 +192,15 @@
     </div>
   </div>
 </section>
-<script>
-  // Ana sayfa satış özeti: villa listesinden sayılır (canlı güncellemede yeniden çağrılır)
-  function anaSayfaOzeti() {
-    document.getElementById("satisBaslik").textContent = `${VILLALAR.length} villanın ${sayac("satildi")} tanesi satıldı`;
-    document.getElementById("satisAlt").textContent = `${sayac("satista")} villa satışta, ${sayac("rezerve")} villa rezerve.`;
-    document.getElementById("satisKareleri").innerHTML = VILLALAR.map((v) => `<i class="${v.durum}" title="${v.no}"></i>`).join("");
-  }
-  document.addEventListener("DOMContentLoaded", anaSayfaOzeti);
-</script>
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/supabase.js?v=18"></script>
-<script src="js/veri.js?v=18"></script>
-<script src="js/ortak.js?v=18"></script>
-<script src="js/villalar.js?v=18"></script>
-<script src="js/sinema.js?v=18"></script>
-<script src="js/hareket.js?v=18"></script>
-<script src="js/canli.js?v=18"></script>
+<script src="js/supabase.js?v=19"></script>
+<script src="js/veri.js?v=19"></script>
+<script src="js/ortak.js?v=19"></script>
+<script src="js/villalar.js?v=19"></script>
+<script src="js/canliplan.js?v=19"></script>
+<script src="js/sinema.js?v=19"></script>
+<script src="js/hareket.js?v=19"></script>
+<script src="js/canli.js?v=19"></script>
 </body>
 </html>
