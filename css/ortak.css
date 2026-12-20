@@ -112,3 +112,22 @@ h1, h2, h3 { font-family: var(--baslik-yazi); font-weight: 600; line-height: 1.1
   .ana-giris video { display: none; }            /* telefonda video yerine poster görseli */
   .ana-giris { background: url("../img/arkaplan-poster.jpg") center / cover; }
 }
+
+/* ---------- Kat planları ---------- */
+.plan-izgara { display: grid; gap: 36px; margin-top: 30px; }
+.plan-izgara h3 { font-size: 34px; margin-bottom: 10px; color: var(--deniz); }
+.plan-izgara h3 small { font-family: var(--govde-yazi); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gri); margin-left: 10px; }
+.kat-plani { background: #fff; border-radius: var(--kose); padding: 18px; box-shadow: 0 10px 30px rgba(18, 56, 74, .08); }
+.kat-sekmeler { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.kat-sekmeler button { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 99px; cursor: pointer;
+  border: 1.5px solid var(--deniz); background: transparent; color: var(--deniz); }
+.kat-sekmeler button[aria-selected="true"] { background: var(--deniz); color: var(--kirec); }
+.kat-cizim { overflow-x: auto; }
+.kat-cizim svg { max-width: 100%; height: auto; }
+@media (max-width: 760px) { .kat-cizim svg { max-width: none; width: 640px; } }   /* telefonda okunaklı boyut, yana kaydırılır */
+.plan-oda { font: 600 19px var(--govde-yazi); fill: var(--deniz); text-anchor: middle; }
+.plan-alan { font: 400 17px var(--govde-yazi); fill: var(--gri); text-anchor: middle; }
+.plan-dis { font: italic 600 18px var(--govde-yazi); fill: var(--deniz); text-anchor: middle; opacity: .8; }
+.plan-olcek { font: 600 17px var(--govde-yazi); fill: var(--deniz); }
+.kat-toplam { margin-top: 10px; font-size: 14px; }
+.plan-izgara > div { max-width: 980px; }

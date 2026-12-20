@@ -22,6 +22,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── css/ortak.css        # tüm sayfaların ortak tasarımı
 ├── js/veri.js           # villa tipleri ve 24 villanın satış durumu (tek veri kaynağı)
 ├── js/ortak.js          # menü ve alt bilgi (tek yerden), ortak davranışlar
+├── js/katplani.js      # kodla çizilen kat planları (SVG); oda alanlarının toplamı veri.js'teki kapalı alana eşit olmalı
 ├── js/galeri.js         # galeri filtresi ve büyük görsel penceresi
 ├── js/hesaplama.js      # taksit hesabı
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
