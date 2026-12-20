@@ -30,7 +30,9 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/hesaplama.js      # taksit hesabı ve bilgi formu (?villa=V09 / ?tip=lodos adres seçimi)
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
-└── video/               # tanıtım videosu ve ana sayfa arka plan videosu
+├── video/               # tanıtım videosu ve ana sayfa arka plan videosu
+├── video-uretim/        # tanıtım filmi montaj kodu (ham kaynaklar depoda yok)
+└── docs/                # README görselleri; tasarım değişince yeniden çekilir
 ```
 
 ## Ortak parçalar
