@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Denizin en sakin hâli – Gökçekoy Villaları</title>
+  <meta name="description" content="Ege kıyısında 24 villadan oluşan hayali Gökçekoy Villaları projesi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ortak.css">
+</head>
+<body>
+<header data-ortak="menu"></header>
+
+<section class="sayfa-basi ana-giris">
+  <video src="video/arkaplan.mp4" poster="img/arkaplan-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="kapsayici">
+    <p class="ust-etiket">EGE KIYISINDA 24 VİLLA · 2028 TESLİM</p>
+    <h1>Denizin en sakin hâli.</h1>
+  </div>
+</section>
+
+<!-- Satış durumu: rakamlar js/veri.js dosyasından otomatik hesaplanır -->
+<section class="bolum bolum-deniz">
+  <div class="kapsayici">
+    <p class="ust-etiket">SATIŞ DURUMU</p>
+    <h2 id="satisBaslik">24 villadan – tanesi satıldı</h2>
+    <p id="satisAlt"></p>
+  </div>
+</section>
+
+<section class="bolum">
+  <div class="kapsayici">
+    <h2>Villa tipleri</h2>
+    <div class="iskelet">6. adımda dolacak: Gökçe, Lodos ve Poyraz kısa tanıtım kartları</div>
+  </div>
+</section>
+
+<section class="bolum bolum-kum">
+  <div class="kapsayici">
+    <h2>Öne çıkan görseller</h2>
+    <div class="iskelet">6. adımda dolacak: galeriden seçilmiş 4 görsel</div>
+  </div>
+</section>
+
+<script>
+  // Ana sayfa satış özeti: veri.js'teki listeden sayılır
+  document.addEventListener("DOMContentLoaded", () => {
+    const satildi = sayac("satildi"), rezerve = sayac("rezerve"), satista = sayac("satista");
+    document.getElementById("satisBaslik").textContent = `${VILLALAR.length} villadan ${satildi} tanesi satıldı`;
+    document.getElementById("satisAlt").textContent =
+      `${satista} villa satışta, ${rezerve} villa rezerve. Son Poyraz villaları için satış ofisimizle görüşün.`;
+  });
+</script>
+
+<footer data-ortak="alt"></footer>
+<script src="js/veri.js"></script>
+<script src="js/ortak.js"></script>
+</body>
+</html>

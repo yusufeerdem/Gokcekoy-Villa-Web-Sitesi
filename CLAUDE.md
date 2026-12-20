@@ -20,6 +20,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ```
 ├── index.html, proje.html, villalar.html, galeri.html, konum.html, iletisim.html
 ├── css/ortak.css        # tüm sayfaların ortak tasarımı
+├── js/veri.js           # villa tipleri ve 24 villanın satış durumu (tek veri kaynağı)
 ├── js/ortak.js          # menü ve alt bilgi (tek yerden), ortak davranışlar
 ├── js/galeri.js         # galeri filtresi ve büyük görsel penceresi
 ├── js/hesaplama.js      # taksit hesabı
@@ -33,6 +34,12 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   Bir menü bağlantısı değişirse tek yerde değiştirilir.
 - Aktif sayfanın menü bağlantısı vurgulanır.
 - Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, yazı tipleri, `css/ortak.css`.
+
+## Veri ve satış durumu
+- Villa tipleri, fiyatlar ve 24 villanın satış durumu **yalnızca** `js/veri.js` içinde tutulur
+  (`satista` / `rezerve` / `satildi`). Sayfalarda rakam elle yazılmaz, bu dosyadan hesaplanır.
+- `js/veri.js` ile `gokcekoy-marka` skill'indeki tablo her zaman aynı olmalıdır.
+- Durum renkleri: satışta = derin deniz, rezerve = kiremit, satıldı = gri (#A9AFB1).
 
 ## Performans
 - Listelerde ve galeride `img/kucuk/`, büyük görünümde `img/buyuk/` kullanılır.

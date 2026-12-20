@@ -20,6 +20,9 @@ description: Gökçekoy Villaları için her türlü içerik (web sayfası, gör
 | **Lodos** | 4+1 | 300 m² | 600 m² | Havuz + meyve bahçesi | ₺44.000.000 |
 | **Poyraz** | 5+1 | 420 m² | 900 m² | Sonsuzluk havuzu, tam deniz manzarası | ₺68.000.000 |
 
+**Satış durumu (Aralık 2026):** 24 villadan 9'u satıldı, 3'ü rezerve, 12'si satışta.
+Villa villa güncel liste web sitesindeki `js/veri.js` dosyasındadır; satış durumu değişince önce orası güncellenir.
+
 Bu tablolar dışında rakam uydurma; yeni bilgi gerekirse kullanıcıya sor.
 
 ## 2. Renkler
@@ -30,6 +33,7 @@ Bu tablolar dışında rakam uydurma; yeni bilgi gerekirse kullanıcıya sor.
 | Kireç beyazı | `#FBF8F3` | Sayfa zemini |
 | Kiremit | `#C8734F` | Vurgu: butonlar, etiketler (az kullan) |
 | Metin | `#1D2A30` | Gövde metni |
+| Gri | `#A9AFB1` | Yalnızca "satıldı" durumu |
 
 ## 3. Yazı tipleri
 - Başlıklar: **Cormorant Garamond** (zarif, tırnaklı; lüks hissi)
