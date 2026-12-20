@@ -68,8 +68,6 @@ strong, b { font-weight: 500; }
 .basi-ust { font-size: 15px; font-weight: 400; opacity: .85; margin-bottom: 18px; letter-spacing: .02em; }
 .basi-alt { max-width: 520px; margin-top: 22px; font-size: 19px; opacity: .9; }
 .basi-dugmeler { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
-.ana-giris { min-height: 100svh; }
-.ana-giris h1 { font-size: clamp(56px, 11vw, 168px); max-width: 11ch; }
 
 /* ---------- Bölümler ---------- */
 .bolum { padding: 128px 0; }
@@ -334,8 +332,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .menu-acik .menu-dugme span:nth-child(2) { opacity: 0; }
   .menu-acik .menu-dugme span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
   .sayfa-basi { min-height: 72vh; }
-  .ana-giris video { display: none; }
-  .ana-giris { background: url("../img/arkaplan-poster.jpg") center / cover; }
   .bolum-baslik, .yayin, .uc-villa, .malzemeler, .ilkeler, .zarif-form, .alt-izgara { grid-template-columns: 1fr; gap: 28px; }
   .bolum-baslik { margin-bottom: 48px; }
   .yayin.ters > :first-child { order: 0; }
@@ -372,3 +368,57 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 }
 .canli-duyuru.gorunur { transform: translate(-50%, 0); opacity: 1; }
 .form-demo-not { font-size: 13px; opacity: .75; }
+
+/* ---------- Sinematik giriş (ana sayfa) ---------- */
+.sinema { position: relative; height: 420vh; background: var(--murekkep); color: var(--kirec); }
+.sinema-sahne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.sinema canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sinema-karartma { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(16,33,43,.55) 0%, rgba(16,33,43,0) 25%, rgba(16,33,43,.1) 40%, rgba(16,33,43,.88) 100%); }
+.sinema-yazilar { position: absolute; left: 0; right: 0; bottom: 0; top: 0; margin: 0 auto; }
+.sinema-yazi { position: absolute; left: 0; right: 0; bottom: clamp(56px, 11vh, 120px); opacity: 0; will-change: opacity, transform; }
+.sinema-yazi h1 { font-size: clamp(56px, 11vw, 168px); max-width: 11ch; }
+.sinema-buyuk { font-family: var(--baslik); font-size: clamp(40px, 7vw, 104px); line-height: 1.02; letter-spacing: -.02em; max-width: 13ch; }
+.sinema-kucuk { font-size: clamp(16px, 1.5vw, 19px); max-width: 42ch; margin-top: 18px; opacity: .88; }
+.kaydir-ipucu { margin-top: 28px; font-size: 14px; opacity: .75; display: flex; align-items: center; gap: 12px; }
+.kaydir-ipucu::before { content: ""; width: 1px; height: 36px; background: currentColor; animation: ipucu 2s ease-in-out infinite; transform-origin: top; }
+@keyframes ipucu { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.sinema-ilerleme { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(243,244,242,.15); }
+.sinema-ilerleme span { display: block; height: 100%; background: var(--kirec); transform-origin: left; transform: scaleX(0); }
+/* Hareket azaltma: bölüm tek ekran, yazılar alt alta ve görünür */
+.sinema.sabit { height: auto; }
+.sinema.sabit .sinema-sahne { position: relative; height: auto; min-height: 100svh; }
+.sinema.sabit .sinema-yazilar { position: relative; padding: 160px 0 72px; }
+.sinema.sabit .sinema-yazi { position: relative; bottom: auto; opacity: 1 !important; transform: none !important; margin-bottom: 48px; }
+.sinema.sabit .kaydir-ipucu, .sinema.sabit .sinema-ilerleme { display: none; }
+
+/* ---------- Yatay kaydırmalı villa şeridi ---------- */
+.yatay { position: relative; background: var(--murekkep); color: var(--kirec); height: 300vh; }
+.yatay-sahne { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; display: flex; flex-direction: column; justify-content: center; gap: 32px; padding: 96px 0 40px; }
+.yatay-ust { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.yatay-ust h2 { font-size: clamp(36px, 5vw, 72px); }
+.yatay-ust p { opacity: .75; max-width: 36ch; }
+.yatay-serit { display: flex; gap: clamp(16px, 3vw, 40px); padding: 0 max(24px, calc((100vw - 1240px) / 2)); will-change: transform; width: max-content; }
+.yatay-pano { position: relative; width: min(82vw, 980px); height: min(62vh, 620px); flex: none; overflow: hidden; }
+.yatay-pano img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yatay-pano::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,33,43,0) 20%, rgba(16,33,43,.55) 50%, rgba(16,33,43,.9) 100%); }
+.yatay-pano-yazi { position: absolute; left: clamp(20px, 3vw, 40px); right: clamp(20px, 3vw, 40px); bottom: clamp(20px, 3vw, 40px); z-index: 1; display: grid; gap: 8px; justify-items: start; }
+.yatay-pano h3 { font-size: clamp(44px, 6vw, 88px); }
+.yatay-sira { font-size: 14px; opacity: .9; }
+.yatay-pano .fiyat { font-family: var(--baslik); font-size: clamp(20px, 2vw, 26px); }
+.yatay-pano .dugme { margin-top: 12px; }
+.hareketsiz .yatay { height: auto; }
+.hareketsiz .yatay-sahne { position: relative; height: auto; }
+.hareketsiz .yatay-serit { overflow-x: auto; width: auto; scroll-snap-type: x mandatory; }
+.hareketsiz .yatay-pano { scroll-snap-align: start; }
+
+/* ---------- Görsel açılımı (perde) ---------- */
+.hareketli [data-acilis] { clip-path: inset(0 0 100% 0); transform: scale(1.06); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1), transform 1.6s cubic-bezier(.2,.6,.2,1); }
+.hareketli [data-acilis].acildi { clip-path: inset(0 0 0 0); transform: scale(1); }
+
+/* Hareket azaltma modunda sahneler alt alta: bütün görüntüye düz örtü, metin okunur kalsın */
+.sinema.sabit .sinema-karartma { background: rgba(16, 33, 43, .62); }
+/* İlk sahne kare beklenmeden görünsün (JS çalışmasa bile başlık okunur) */
+.sinema-yazi:first-child { opacity: 1; }
+/* Koyu bölümlerde odak çerçevesi açık renk */
+.sinema :focus-visible, .yatay :focus-visible, .bolum-koyu :focus-visible { outline-color: var(--kirec); }

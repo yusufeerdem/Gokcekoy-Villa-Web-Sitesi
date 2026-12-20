@@ -7,22 +7,42 @@
   <meta name="description" content="Ege kıyısında 24 villadan oluşan hayali Gökçekoy Villaları projesi.">
   <meta name="theme-color" content="#10212B">
   <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fontlar.css?v=10">
-  <link rel="stylesheet" href="css/ortak.css?v=10">
+  <link rel="stylesheet" href="css/fontlar.css?v=12">
+  <link rel="stylesheet" href="css/ortak.css?v=12">
 </head>
 <body>
 <header data-ortak="menu"></header>
 <main>
 
-<section class="sayfa-basi ana-giris">
-  <video src="video/arkaplan.mp4" poster="img/arkaplan-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-  <div class="kapsayici">
-    <p class="basi-ust">Ege kıyısında <span data-proje="villaSayisi">24</span> villa, <span data-proje="teslim">2028</span> teslim</p>
-    <h1>Denizin en sakin hâli.</h1>
-    <div class="basi-dugmeler">
-      <a href="villalar.html" class="dugme dugme-acik">Villaları inceleyin</a>
-      <a href="iletisim.html#film" class="dugme dugme-cizgi">Tanıtım filmini izleyin</a>
+<!-- Sinematik giriş: kaydırdıkça koyun drone çekimi ilerler, gündüz geceye döner (js/sinema.js) -->
+<section class="sinema" id="sinema" aria-label="Gökçekoy koyuna kuşbakışı">
+  <div class="sinema-sahne">
+    <canvas aria-hidden="true"></canvas>
+    <div class="sinema-karartma" aria-hidden="true"></div>
+    <div class="kapsayici sinema-yazilar">
+      <div class="sinema-yazi" data-bas="-1" data-son="0.2">
+        <p class="basi-ust">Ege kıyısında <span data-proje="villaSayisi">24</span> villa, <span data-proje="teslim">2028</span> teslim</p>
+        <h1>Denizin en sakin hâli.</h1>
+        <p class="kaydir-ipucu" aria-hidden="true">Koyu keşfetmek için kaydırın</p>
+      </div>
+      <div class="sinema-yazi" data-bas="0.24" data-son="0.44">
+        <p class="sinema-buyuk">Yamaçta üç sıra, <span data-proje="villaSayisi">24</span> villa.</p>
+        <p class="sinema-kucuk">Villalar yamacın eğimine yerleşti; hiçbiri diğerinin manzarasını kapatmıyor.</p>
+      </div>
+      <div class="sinema-yazi" data-bas="0.5" data-son="0.7">
+        <p class="sinema-buyuk">Gün batınca koy kendi ışığıyla yanar.</p>
+        <p class="sinema-kucuk">Sıcak, alçak aydınlatma; yıldızları kapatmayan bir gece.</p>
+      </div>
+      <div class="sinema-yazi" data-bas="0.76" data-son="2">
+        <p class="sinema-buyuk">Denize <span data-proje="denizeUzaklik">150</span> metre.</p>
+        <p class="sinema-kucuk">Özel plaj, ahşap iskele ve <span data-proje="toplamAlan">60000</span> m² zeytinlik.</p>
+        <div class="basi-dugmeler">
+          <a href="villalar.html" class="dugme dugme-acik">Villaları inceleyin</a>
+          <a href="iletisim.html#film" class="dugme dugme-cizgi">Tanıtım filmini izleyin</a>
+        </div>
+      </div>
     </div>
+    <div class="sinema-ilerleme" aria-hidden="true"><span></span></div>
   </div>
 </section>
 
@@ -41,16 +61,20 @@
   </div>
 </section>
 
-<section class="bolum">
-  <div class="kapsayici">
-    <div class="bolum-baslik"><h2>Üç villa, tek bir koy</h2><p>Yamacın üç kademesine yerleşen üç farklı yaşam. Her birinde özel havuz, her odada doğal ışık.</p></div>
-    <div class="uc-villa" data-villa-kartlari="kisa"></div>
+<!-- Üç villa tipi: dikey kaydırdıkça yatay ilerler (js/hareket.js) -->
+<section class="yatay" id="villaTipleri" aria-labelledby="yatayBaslik">
+  <div class="yatay-sahne">
+    <div class="kapsayici yatay-ust">
+      <h2 id="yatayBaslik">Üç villa, tek bir koy</h2>
+      <p>Yamacın üç kademesine yerleşen üç farklı yaşam.</p>
+    </div>
+    <div class="yatay-serit" data-villa-kartlari="yatay"></div>
   </div>
 </section>
 
 <section class="bolum bolum-beyaz">
   <div class="kapsayici yayin">
-    <img class="yayin-gorsel" src="img/buyuk/ic-01.jpg" alt="Deniz manzaralı salon" loading="lazy">
+    <img class="yayin-gorsel" data-acilis src="img/buyuk/ic-01.jpg" alt="Deniz manzaralı salon" loading="lazy">
     <div>
       <h2>Ege'nin ışığıyla tasarlandı</h2>
       <div class="metin">
@@ -64,7 +88,7 @@
 <section class="bolum">
   <div class="kapsayici">
     <div class="bolum-baslik"><h2>Bir günün bütün ışıkları</h2><p>Sabahın ilk ışığından gece yıldızlarına; 20 fotoğraflık galeri.</p></div>
-    <div class="vitrin">
+    <div class="vitrin" data-acilis-grup>
       <a href="galeri.html"><img src="img/buyuk/havuz-01.jpg" alt="Gün batımında sonsuzluk havuzu" loading="lazy"></a>
       <a href="galeri.html"><img src="img/kucuk/ic-03.jpg" alt="Gün doğumunda yatak odası" loading="lazy"></a>
       <a href="galeri.html"><img src="img/kucuk/sahil-02.jpg" alt="Koydaki ahşap iskele" loading="lazy"></a>
@@ -85,10 +109,12 @@
 </script>
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/supabase.js?v=10"></script>
-<script src="js/veri.js?v=10"></script>
-<script src="js/ortak.js?v=10"></script>
-<script src="js/villalar.js?v=10"></script>
-<script src="js/canli.js?v=10"></script>
+<script src="js/supabase.js?v=12"></script>
+<script src="js/veri.js?v=12"></script>
+<script src="js/ortak.js?v=12"></script>
+<script src="js/villalar.js?v=12"></script>
+<script src="js/sinema.js?v=12"></script>
+<script src="js/hareket.js?v=12"></script>
+<script src="js/canli.js?v=12"></script>
 </body>
 </html>

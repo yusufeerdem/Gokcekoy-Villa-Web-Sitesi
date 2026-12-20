@@ -9,7 +9,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ## Sayfalar
 | Dosya | Sayfa | İçerik |
 |---|---|---|
-| `index.html` | Ana sayfa | Arka planda sessiz video, slogan, 3 villa tipine kısa bakış, öne çıkan görseller |
+| `index.html` | Ana sayfa | Sinematik giriş (kaydırdıkça drone çekimi gündüzden geceye ilerler), yatay kaydırmalı 3 villa tipi, satış durumu, öne çıkan görseller |
 | `proje.html` | Proje | Mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
 | `villalar.html` | Villalar | 3 villa tipi: 6'şar fotoğraflık kaydırmalı galeri (`VILLA_GORSELLERI`), kat planları, satış planı, fiyat |
 | `galeri.html` | Galeri | ~20 görsel, kategoriye göre filtre (dış cephe, iç mekân, havuz, sahil, gece) |
@@ -28,11 +28,14 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/villalar.js       # villa kartları, satış durumu planı (SVG), karşılaştırma tablosu
 ├── js/galeri.js         # galeri filtresi ve büyük görsel penceresi
 ├── js/hesaplama.js      # taksit hesabı ve bilgi formu (?villa=V09 / ?tip=lodos adres seçimi)
+├── js/sinema.js         # ana sayfa sinematik girişi: img/sinema/ karelerini kaydırmaya göre tuvale çizer
+├── js/hareket.js        # kaydırmaya bağlı hareketler: görsel açılımları, yatay villa şeridi
 ├── js/canli.js          # Vaziyet Satış Paneli bağlantısı: canlı satış durumu ve form talepleri
 ├── js/supabase.js       # Supabase istemci kütüphanesi (npm'den alınmış sabit kopya)
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
-├── video/               # tanıtım videosu ve ana sayfa arka plan videosu
+├── img/sinema/          # sinematik giriş kareleri (b/ 1280 px, k/ 720 px, WebP; 118 kare)
+├── video/               # tanıtım videosu (arkaplan.mp4 eski giriş videosu, artık kullanılmıyor)
 ├── video-uretim/        # tanıtım filmi montaj kodu (ham kaynaklar depoda yok)
 └── docs/                # README görselleri; tasarım değişince yeniden çekilir
 ```
@@ -42,7 +45,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   Bir menü bağlantısı değişirse tek yerde değiştirilir.
 - Aktif sayfanın menü bağlantısı vurgulanır.
 - Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, `css/fontlar.css`, `css/ortak.css`.
-- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=10`). Bu dosyalardan biri değişince
+- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=12`). Bu dosyalardan biri değişince
   numara tüm sayfalarda bir artırılır; böylece ziyaretçilerin tarayıcısı eski kopyayı kullanmaz.
 
 ## Veri ve satış durumu
@@ -59,8 +62,9 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Listelerde ve galeride `img/kucuk/`, büyük görünümde `img/buyuk/` kullanılır. Ekranın yarısından
   geniş görünen karolarda (ana sayfa vitrinindeki büyük karolar, galerideki geniş kareler) `img/buyuk/` kullanılabilir.
 - Görseller JPEG, ilk ekrandaki görsel hariç hepsinde `loading="lazy"`.
-- Ana sayfa arka plan videosu sessiz, döngülü, 10 sn'yi geçmez ve 4 MB'tan küçüktür;
-  telefonda `poster` görseli gösterilir.
+- Sinematik giriş kareleri önce ilk kare, sonra her 6. kare, sonra aradakiler sırasıyla yüklenir;
+  telefonda küçük (k/) kareler kullanılır. Toplam boyut telefonda 4 MB'ı geçmez.
+- Hareket azaltma tercihi açıksa sinematik giriş ve yatay şerit hareket etmez, içerik normal akışta görünür.
 
 ## Tasarım kuralları
 - Renk, yazı tipi ve üslup `gokcekoy-marka` skill'indedir; başka renk ekleme.

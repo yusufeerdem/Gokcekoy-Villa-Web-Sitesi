@@ -64,7 +64,11 @@ function altBilgiyiOlustur() {
 
 // Sayfalardaki data-proje="…" alanlarını veri.js'teki PROJE nesnesinden doldurur (elle yazılmış rakam kalmasın)
 function projeBilgileriniDoldur() {
-  document.querySelectorAll("[data-proje]").forEach((e) => { e.textContent = PROJE[e.dataset.proje]; });
+  // 10.000 ve üstü sayılar binlik ayraçla yazılır (60.000); yıl gibi küçük sayılar olduğu gibi kalır
+  document.querySelectorAll("[data-proje]").forEach((e) => {
+    const v = PROJE[e.dataset.proje];
+    e.textContent = typeof v === "number" && v >= 10000 ? v.toLocaleString("tr-TR") : v;
+  });
 }
 
 menuyuOlustur();

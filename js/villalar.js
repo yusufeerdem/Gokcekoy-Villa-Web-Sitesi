@@ -66,6 +66,21 @@ function galerileriHazirla() {
 function villaKartlariniCiz() {
   document.querySelectorAll("[data-villa-kartlari]").forEach((yer) => {
     const tipler = Object.entries(VILLA_TIPLERI);
+    if (yer.dataset.villaKartlari === "yatay") {
+      // Ana sayfadaki yatay kaydırmalı şerit: her villa tipi ekran boyunda bir pano
+      yer.innerHTML = tipler.map(([kod, v], i) => `
+        <article class="yatay-pano">
+          <img src="img/buyuk/${v.gorsel}.jpg" alt="${v.ad} villa dış görünüm" loading="lazy">
+          <div class="yatay-pano-yazi">
+            <p class="yatay-sira">${i + 1} / ${tipler.length}, ${v.konum.toLowerCase()}</p>
+            <h3>${v.ad}</h3>
+            <p>${v.oda}, ${v.kapali} m² kapalı alan, ${v.ozellik.toLowerCase()}</p>
+            <p class="fiyat">${tl(v.fiyat)}’den başlayan fiyatlarla</p>
+            <a class="dugme dugme-acik" href="villalar.html#${kod}">${v.ad} villayı inceleyin</a>
+          </div>
+        </article>`).join("");
+      return;
+    }
     if (yer.dataset.villaKartlari === "kisa") {
       yer.innerHTML = tipler.map(([kod, v]) => `
         <a href="villalar.html#${kod}">
