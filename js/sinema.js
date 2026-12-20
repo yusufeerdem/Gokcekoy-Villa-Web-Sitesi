@@ -11,7 +11,8 @@
   const sahneler = [...bolum.querySelectorAll("[data-bas]")];
   const cubuk = bolum.querySelector(".sinema-ilerleme span");
   const KARE_SAYISI = 118;
-  const klasor = window.innerWidth > 900 ? "b" : "k";
+  // Yüksek yoğunluklu ekranlarda (telefonların çoğu) büyük kareler; yalnızca düşük çözünürlüklü küçük ekranlarda küçük kareler
+  const klasor = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 900 ? "b" : "k";
   const kareler = new Array(KARE_SAYISI);
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -22,23 +23,31 @@
     const oran = Math.min(window.devicePixelRatio || 1, 2);
     tuval.width = Math.round(tuval.clientWidth * oran);
     tuval.height = Math.round(tuval.clientHeight * oran);
-    ciz(sonCizilen, true);
+    ciz(Math.max(0, sonCizilen), true);
   }
 
-  // Kareyi "cover" mantığıyla çiz: ekranı doldurur, taşan kısım kırpılır
-  let sonCizilen = 0;
-  function ciz(i, zorla) {
-    // İstenen kare henüz yüklenmediyse en yakın yüklenmiş kareyi kullan
-    let k = i;
-    while (k > 0 && !(kareler[k] && kareler[k].complete && kareler[k].naturalWidth)) k--;
-    const img = kareler[k];
-    if (!img || !img.naturalWidth) return;
-    if (k === sonCizilen && !zorla) return;
-    sonCizilen = k;
+  // Kareyi "cover" mantığıyla çiz: ekranı doldurur, taşan kısım kırpılır.
+  // f kesirli bir kare numarasıdır (ör. 41.6): 41. kare çizilir, üstüne 42. kare %60 saydamlıkla bindirilir.
+  // Böylece kare atlaması hissedilmez, geçiş yumuşak olur.
+  const hazir = (i) => kareler[i] && kareler[i].complete && kareler[i].naturalWidth;
+  function kareCiz(img, alfa) {
     const W = tuval.width, H = tuval.height;
     const olcek = Math.max(W / img.naturalWidth, H / img.naturalHeight);
     const w = img.naturalWidth * olcek, h = img.naturalHeight * olcek;
+    ctx.globalAlpha = alfa;
     ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    ctx.globalAlpha = 1;
+  }
+  let sonCizilen = -1;
+  function ciz(f, zorla) {
+    if (!zorla && Math.abs(f - sonCizilen) < 0.01) return;
+    let alt = Math.floor(f), ust = Math.min(KARE_SAYISI - 1, alt + 1);
+    const oran = f - alt;
+    while (alt > 0 && !hazir(alt)) alt--;   // henüz yüklenmemişse en yakın yüklenmiş kare
+    if (!hazir(alt)) return;
+    sonCizilen = f;
+    kareCiz(kareler[alt], 1);
+    if (oran > 0.02 && hazir(ust) && ust !== alt) kareCiz(kareler[ust], oran);
   }
 
   // Bölüm içinde ne kadar ilerlendiği (0–1)
@@ -48,12 +57,9 @@
     return Math.min(1, Math.max(0, -r.top / mesafe));
   }
 
-  let bekleyen = false;
-  function guncelle() {
-    bekleyen = false;
-    if (azHareket) return;
-    const p = ilerleme();
-    ciz(Math.round(p * (KARE_SAYISI - 1)));
+  // Kaydırma hedefi ile ekrandaki kare arasında yumuşak yaklaşma: görüntü parmağı akışkan biçimde izler
+  let hedef = 0, simdiki = 0, calisiyor = false;
+  function yazilariGuncelle(p) {
     if (cubuk) cubuk.style.transform = `scaleX(${p})`;
     // Her yazı kendi aralığında belirir ve kaybolur
     sahneler.forEach((s) => {
@@ -66,9 +72,20 @@
       s.setAttribute("aria-hidden", String(gizli));
       s.inert = gizli;   // görünmeyen sahnedeki düğmeler klavye odağı almaz
     });
-    bolum.classList.toggle("gece", p > 0.5);
   }
-  function kaydirildi() { if (!bekleyen) { bekleyen = true; requestAnimationFrame(guncelle); } }
+  function dongu() {
+    simdiki += (hedef - simdiki) * 0.14;
+    if (Math.abs(hedef - simdiki) < 0.0005) simdiki = hedef;
+    ciz(simdiki * (KARE_SAYISI - 1));
+    yazilariGuncelle(simdiki);
+    if (simdiki !== hedef) requestAnimationFrame(dongu); else calisiyor = false;
+  }
+  function guncelle() {
+    if (azHareket) return;
+    hedef = ilerleme();
+    if (!calisiyor) { calisiyor = true; requestAnimationFrame(dongu); }
+  }
+  function kaydirildi() { guncelle(); }
 
   // İlk kareyi hemen, kalanları sırayla yükle (önce her 6. kare, sonra aradakiler: kaba-ince)
   function yukle(i) {
@@ -76,11 +93,11 @@
     const img = new Image();
     img.decoding = "async";
     img.src = yol(i);
-    img.onload = () => { if (Math.abs(Math.round(ilerleme() * (KARE_SAYISI - 1)) - i) < 6) kaydirildi(); };
+    img.onload = () => { if (Math.abs(simdiki * (KARE_SAYISI - 1) - i) < 6) ciz(simdiki * (KARE_SAYISI - 1), true); };
     kareler[i] = img;
   }
   yukle(0);
-  kareler[0].onload = () => { boyutla(); guncelle(); };
+  kareler[0].onload = () => { boyutla(); ciz(simdiki * (KARE_SAYISI - 1), true); };
   kareler[0].onerror = guncelle;   // kare gelmese de yazılar görünsün
 
   if (azHareket) {
@@ -88,7 +105,8 @@
     sahneler.forEach((sh) => { sh.removeAttribute("aria-hidden"); sh.inert = false; });
     return;
   }
-  guncelle();   // ilk sahneyi hemen göster, diğerlerini gizle (kare beklenmeden)
+  hedef = simdiki = ilerleme();
+  yazilariGuncelle(simdiki);   // ilk sahneyi hemen göster, diğerlerini gizle (kare beklenmeden)
   const sira = [];
   for (let i = 6; i < KARE_SAYISI; i += 6) sira.push(i);
   for (let i = 1; i < KARE_SAYISI; i++) if (i % 6) sira.push(i);

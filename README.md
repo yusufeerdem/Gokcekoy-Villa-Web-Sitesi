@@ -73,7 +73,7 @@ Proje 8 adımda, her adım onaylandıktan sonra bir sonrakine geçilerek yapıld
 - **Sayfalar arası seçim:** `iletisim.html?villa=V09` adresi hesaplayıcıyı ve formu o villayla açar.
 - **Performans:** Listelerde 640 px, büyük görünümde 1600 px görsel; görseller tembel yüklenir; telefonda arka plan videosu yerine kapak görseli gösterilir.
 - **Yazı tipleri** (Bodoni Moda, Jost) sitenin kendi `fonts/` klasöründen yüklenir; dış sunucuya istek yoktur.
-- **Önbellek:** CSS ve JS bağlantılarında sürüm numarası (`?v=12`) vardır; dosya değişince artırılır, ziyaretçi eski kopyayı görmez.
+- **Önbellek:** CSS ve JS bağlantılarında sürüm numarası (`?v=13`) vardır; dosya değişince artırılır, ziyaretçi eski kopyayı görmez.
 - **Erişilebilirlik:** Klavye ile gezinme, görünür odak, ekran okuyucu etiketleri, hareket azaltma tercihi.
 
 ## Bir villa satıldığında
