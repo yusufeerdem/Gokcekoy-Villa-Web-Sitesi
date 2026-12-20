@@ -422,3 +422,82 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .sinema-yazi:first-child { opacity: 1; }
 /* Koyu bölümlerde odak çerçevesi açık renk */
 .sinema :focus-visible, .yatay :focus-visible, .bolum-koyu :focus-visible { outline-color: var(--kirec); }
+
+/* ---------- Başlık açılımı (maskeden yukarı) ---------- */
+.satir-maske { display: block; overflow: hidden; padding-bottom: .08em; }
+.satir-ic { display: block; }
+.hareketli [data-satir] .satir-ic { transform: translateY(105%); transition: transform 1.1s cubic-bezier(.2,.7,.1,1); }
+.hareketli [data-satir].acildi .satir-ic { transform: none; }
+
+/* ---------- Manifesto: kelime kelime aydınlanan metin ---------- */
+.manifesto-bolum { padding: clamp(96px, 16vh, 180px) 0; background: var(--kirec); }
+.manifesto { font-family: var(--baslik); font-size: clamp(30px, 4.6vw, 64px); line-height: 1.18; letter-spacing: -.015em; max-width: 22ch; }
+.hareketli .manifesto span { color: rgba(16, 33, 43, .16); transition: color .35s; }
+.hareketli .manifesto span.yandi { color: var(--murekkep); }
+
+/* ---------- Gökçekoy'da bir gün ---------- */
+.gunluk { background: var(--beyaz); padding: clamp(88px, 12vh, 140px) 0 clamp(40px, 8vh, 96px); }
+.gunluk-ust { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
+.gunluk-ust h2 { font-size: clamp(40px, 6vw, 88px); }
+.gunluk-ust p { color: var(--gri); max-width: 34ch; }
+.gunluk-izgara { display: grid; gap: 48px; }
+.gunluk-gorseller { display: none; }
+.gunluk-adimlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 56px; counter-reset: none; }
+.gunluk-adimlar li { display: grid; gap: 10px; }
+.gunluk-adimlar li img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 8px; }
+.gunluk-adimlar li::before { content: attr(data-saat); font-family: var(--baslik); font-size: 40px; line-height: 1; color: var(--ege); }
+.gunluk-adimlar h3 { font-size: clamp(28px, 3vw, 40px); }
+.gunluk-adimlar p { color: var(--gri); max-width: 38ch; }
+@media (min-width: 1100px) {
+  .gunluk-izgara { grid-template-columns: 7fr 5fr; gap: 72px; align-items: start; }
+  .gunluk-gorseller { display: block; position: sticky; top: 15vh; height: 70vh; overflow: hidden; background: var(--murekkep); }
+  .gunluk-gorseller img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 6s ease-out; }
+  .gunluk-gorseller img.aktif { opacity: 1; transform: scale(1); }
+  .gunluk-saat { position: absolute; left: 28px; bottom: 20px; z-index: 1; color: var(--kirec); font-family: var(--baslik); font-size: clamp(56px, 6vw, 96px); line-height: 1; }
+  .gunluk-gorseller::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,33,43,0) 60%, rgba(16,33,43,.6) 100%); pointer-events: none; }
+  .gunluk-adimlar { gap: 0; }
+  .gunluk-adimlar li { min-height: 70vh; align-content: center; opacity: .45; transition: opacity .5s; }
+  .gunluk-adimlar li.aktif { opacity: 1; }
+  .gunluk-adimlar li img { display: none; }
+  .gunluk-adimlar li::before { font-size: 22px; font-family: var(--govde); color: var(--gri); }
+}
+
+/* ---------- Malzemeler (paralaks) ---------- */
+.malzeme-bolum { background: var(--kirec); }
+.malzemeler-izgara { display: grid; gap: 40px; }
+.malzeme { margin: 0; }
+.malzeme .cerceve { overflow: hidden; aspect-ratio: 4 / 5; background: var(--tas); }
+.malzeme .cerceve img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+.hareketli .malzeme .cerceve img { transform: scale(1.2); }
+.malzeme figcaption { margin-top: 16px; color: var(--gri); max-width: 32ch; }
+.malzeme figcaption strong { display: block; font-family: var(--baslik); font-weight: 400; font-size: 26px; color: var(--murekkep); margin-bottom: 4px; }
+.malzeme-bag { margin-top: 48px; }
+@media (min-width: 760px) {
+  .malzemeler-izgara { grid-template-columns: 5fr 4fr 3fr; gap: 32px; align-items: start; }
+  .malzeme.m2 { margin-top: 120px; }
+  .malzeme.m3 { margin-top: 40px; }
+  .malzeme.m3 .cerceve { aspect-ratio: 3 / 4; }
+}
+
+/* ---------- Galeri mozaiği ---------- */
+.mozaik-bolum { overflow: hidden; }
+.mozaik { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2vw, 28px); align-items: start; }
+.mozaik-sutun { display: grid; gap: clamp(10px, 2vw, 28px); will-change: transform; }
+.mozaik-sutun:nth-child(2) { margin-top: 12vh; }
+.mozaik a { display: block; overflow: hidden; }
+.mozaik img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2,.7,.1,1); }
+.mozaik a:hover img { transform: scale(1.05); }
+.mozaik-sutun:first-child a:first-child img { aspect-ratio: 4 / 5; }
+.mozaik-bag { margin-top: 64px; text-align: center; }
+@media (max-width: 759px) {
+  .mozaik { grid-template-columns: repeat(2, 1fr); }
+  .mozaik-sutun:nth-child(3) { display: none; }
+}
+
+/* ---------- Kapanış ---------- */
+.kapanis { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; color: var(--kirec); background: var(--murekkep); }
+.kapanis > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.kapanis::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,33,43,.35) 0%, rgba(16,33,43,.15) 40%, rgba(16,33,43,.85) 100%); }
+.kapanis-ic { position: relative; z-index: 1; padding: 0 0 clamp(64px, 12vh, 120px); }
+.kapanis h2 { font-size: clamp(52px, 10vw, 150px); max-width: 11ch; }
+.kapanis p { max-width: 44ch; margin-top: 20px; opacity: .9; }

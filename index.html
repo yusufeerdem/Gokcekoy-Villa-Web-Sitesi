@@ -7,8 +7,8 @@
   <meta name="description" content="Ege kıyısında 24 villadan oluşan hayali Gökçekoy Villaları projesi.">
   <meta name="theme-color" content="#10212B">
   <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fontlar.css?v=14">
-  <link rel="stylesheet" href="css/ortak.css?v=14">
+  <link rel="stylesheet" href="css/fontlar.css?v=15">
+  <link rel="stylesheet" href="css/ortak.css?v=15">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -46,6 +46,13 @@
   </div>
 </section>
 
+<!-- Manifesto: kaydırdıkça kelimeler sırayla aydınlanır (js/hareket.js) -->
+<section class="manifesto-bolum" aria-label="Proje hakkında">
+  <div class="kapsayici">
+    <p class="manifesto" data-kelime>Gökçekoy, Ege'nin rüzgâr almayan bir koyunda, yamaca üç sıra hâlinde yerleşmiş yirmi dört villadan oluşur. Her villa denizi görür; hiçbiri diğerinin manzarasını kapatmaz. Burada zamanı saat değil, güneşin taşlara düşen ışığı söyler.</p>
+  </div>
+</section>
+
 <!-- Satış durumu: rakamlar js/veri.js dosyasından otomatik hesaplanır -->
 <section class="satis-seridi">
   <div class="kapsayici satis-seridi-ic">
@@ -72,32 +79,80 @@
   </div>
 </section>
 
-<section class="bolum bolum-beyaz">
-  <div class="kapsayici yayin">
-    <img class="yayin-gorsel" data-acilis src="img/buyuk/ic-01.jpg" alt="Deniz manzaralı salon" loading="lazy">
-    <div>
-      <h2>Ege'nin ışığıyla tasarlandı</h2>
-      <div class="metin">
-        <p>Beyaz badanalı taş duvarlar, meşe pergolalar ve çerçevesiz camlar. Villalar yamacın doğal eğimine yerleştirildi; hiçbiri diğerinin manzarasını kapatmıyor.</p>
-      </div>
-      <p style="margin-top:30px"><a class="yazi-bag" href="proje.html">Projenin mimarisini okuyun</a></p>
+<!-- Gökçekoy'da bir gün: soldaki görsel sabit kalır ve saate göre değişir, sağdaki metinler akar (js/hareket.js) -->
+<section class="gunluk" id="gunluk" aria-labelledby="gunlukBaslik">
+  <div class="kapsayici gunluk-ust">
+    <h2 id="gunlukBaslik" data-satir>Gökçekoy'da bir gün</h2>
+    <p>Sabahın ilk ışığından gece yıldızlarına, koyda bir günün akışı.</p>
+  </div>
+  <div class="kapsayici gunluk-izgara">
+    <div class="gunluk-gorseller" aria-hidden="true">
+      <img src="img/buyuk/ic-03.jpg" alt="" class="aktif">
+      <img src="img/buyuk/ic-05.jpg" alt="" loading="lazy">
+      <img src="img/buyuk/sahil-01.jpg" alt="" loading="lazy">
+      <img src="img/buyuk/havuz-02.jpg" alt="" loading="lazy">
+      <img src="img/buyuk/sahil-03.jpg" alt="" loading="lazy">
+      <img src="img/buyuk/gece-02.jpg" alt="" loading="lazy">
+      <p class="gunluk-saat" id="gunlukSaat">07.00</p>
     </div>
+    <ol class="gunluk-adimlar">
+      <li data-saat="07.00"><img src="img/kucuk/ic-03.jpg" alt="Gün doğumunda deniz manzaralı yatak odası" loading="lazy"><h3>Gün doğumu</h3><p>Güneş koyun ardından doğar; ilk ışık keten perdelerden yatak odasına süzülür.</p></li>
+      <li data-saat="09.30"><img src="img/kucuk/ic-05.jpg" alt="Pergola altında kahvaltı masası" loading="lazy"><h3>Pergolada kahvaltı</h3><p>Meşe pergolanın gölgesinde, begonvillerin altında uzun bir sofra.</p></li>
+      <li data-saat="12.00"><img src="img/kucuk/sahil-01.jpg" alt="Zeytinlerle çevrili özel plaj" loading="lazy"><h3>Plaja inen taş yol</h3><p>Zeytinlerin arasından birkaç dakikalık yürüyüş; turkuaz su, sakin bir kumsal.</p></li>
+      <li data-saat="16.00"><img src="img/kucuk/havuz-02.jpg" alt="Şezlonglu havuz başı" loading="lazy"><h3>Havuz başı</h3><p>Öğleden sonra rüzgâr diner; ufukla birleşen havuzda yavaş bir saat.</p></li>
+      <li data-saat="19.30"><img src="img/kucuk/sahil-03.jpg" alt="Gün batımında taş yol ve villalar" loading="lazy"><h3>Gün batımı</h3><p>Güneş karşı yamaca iner; taş duvarlar önce altın, sonra pembe olur.</p></li>
+      <li data-saat="22.00"><img src="img/kucuk/gece-02.jpg" alt="Yıldızların altında akşam yemeği" loading="lazy"><h3>Yıldızların altında</h3><p>Alçak ve sıcak ışıklar yalnızca yolu gösterir; gökyüzü karanlık kalır.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="bolum">
+<!-- Malzemeler: görseller farklı hızlarda kayar (paralaks) -->
+<section class="bolum malzeme-bolum" aria-labelledby="malzemeBaslik">
   <div class="kapsayici">
-    <div class="bolum-baslik"><h2>Bir günün bütün ışıkları</h2><p>Sabahın ilk ışığından gece yıldızlarına; 20 fotoğraflık galeri.</p></div>
-    <div class="vitrin" data-acilis-grup>
-      <a href="galeri.html"><img src="img/buyuk/havuz-01.jpg" alt="Gün batımında sonsuzluk havuzu" loading="lazy"></a>
-      <a href="galeri.html"><img src="img/kucuk/ic-03.jpg" alt="Gün doğumunda yatak odası" loading="lazy"></a>
-      <a href="galeri.html"><img src="img/kucuk/sahil-02.jpg" alt="Koydaki ahşap iskele" loading="lazy"></a>
-      <a href="galeri.html"><img src="img/buyuk/gece-01.jpg" alt="Mavi saatte villa" loading="lazy"></a>
+    <div class="bolum-baslik"><h2 id="malzemeBaslik" data-satir>Ege'nin ışığıyla tasarlandı</h2><p>Beyaz badanalı taş, meşe ve keten. Yerel malzeme, sade çizgiler, büyük cam açılımlar.</p></div>
+    <div class="malzemeler-izgara">
+      <figure class="malzeme m1"><div class="cerceve"><img src="img/buyuk/dis-05.jpg" alt="Begonvilli giriş avlusu ve badanalı taş duvar" loading="lazy" data-paralaks="0.12"></div><figcaption><strong>Badanalı taş</strong>Yazın serin, kışın ılık kalan kalın duvarlar.</figcaption></figure>
+      <figure class="malzeme m2"><div class="cerceve"><img src="img/buyuk/ic-01.jpg" alt="Çerçevesiz camlı salon" loading="lazy" data-paralaks="0.18"></div><figcaption><strong>Meşe ve keten</strong>Doğal dokular, gün ışığını yumuşatan perdeler.</figcaption></figure>
+      <figure class="malzeme m3"><div class="cerceve"><img src="img/buyuk/ic-04.jpg" alt="Taş küvetli ebeveyn banyosu" loading="lazy" data-paralaks="0.1"></div><figcaption><strong>Traverten</strong>Tek parça taş küvet, denize açılan banyo.</figcaption></figure>
     </div>
-    <p style="margin-top:34px"><a class="yazi-bag" href="galeri.html">Galerinin tamamını görün</a></p>
+    <p class="malzeme-bag"><a class="yazi-bag" href="proje.html">Projenin mimarisini okuyun</a></p>
   </div>
 </section>
 
+<!-- Galeri mozaiği: sütunlar farklı hızlarda kayar -->
+<section class="bolum bolum-koyu mozaik-bolum" aria-labelledby="mozaikBaslik">
+  <div class="kapsayici">
+    <div class="bolum-baslik"><h2 id="mozaikBaslik" data-satir>Bir günün bütün ışıkları</h2><p>Sabahtan geceye yirmi fotoğraf.</p></div>
+    <div class="mozaik">
+      <div class="mozaik-sutun" data-paralaks-sutun="-0.06">
+        <a href="galeri.html"><img src="img/kucuk/dis-04.jpg" alt="Koyun ve villaların kuşbakışı görünümü" loading="lazy"></a>
+        <a href="galeri.html"><img src="img/kucuk/ic-02.jpg" alt="Traverten adalı mutfak" loading="lazy"></a>
+      </div>
+      <div class="mozaik-sutun" data-paralaks-sutun="0.08">
+        <a href="galeri.html"><img src="img/kucuk/havuz-03.jpg" alt="Zeytin ağaçlı özel havuz" loading="lazy"></a>
+        <a href="galeri.html"><img src="img/kucuk/gece-01.jpg" alt="Mavi saatte aydınlatılmış villa" loading="lazy"></a>
+      </div>
+      <div class="mozaik-sutun" data-paralaks-sutun="-0.03">
+        <a href="galeri.html"><img src="img/kucuk/havuz-04.jpg" alt="Havuz ve terasa tepeden bakış" loading="lazy"></a>
+        <a href="galeri.html"><img src="img/kucuk/dis-01.jpg" alt="Gün batımında Gökçe villa" loading="lazy"></a>
+      </div>
+    </div>
+    <p class="mozaik-bag"><a class="dugme dugme-acik" href="galeri.html">Galerinin tamamını görün</a></p>
+  </div>
+</section>
+
+<!-- Kapanış: gece koyu, slogan ve görüşme çağrısı -->
+<section class="kapanis" aria-labelledby="kapanisBaslik">
+  <img src="img/buyuk/gece-03.jpg" alt="" loading="lazy" data-paralaks="0.2">
+  <div class="kapsayici kapanis-ic">
+    <h2 id="kapanisBaslik" data-satir>Denizin en sakin hâli.</h2>
+    <p>Satış ofisimiz her gün 10.00 ile 19.00 arasında açık. Villaları yerinde gezmek için bir görüşme ayarlayın.</p>
+    <div class="basi-dugmeler">
+      <a href="iletisim.html#form" class="dugme dugme-acik">Görüşme ayarlayın</a>
+      <a href="villalar.html#satis-durumu" class="dugme dugme-cizgi">Satış planına bakın</a>
+    </div>
+  </div>
+</section>
 <script>
   // Ana sayfa satış özeti: villa listesinden sayılır (canlı güncellemede yeniden çağrılır)
   function anaSayfaOzeti() {
@@ -109,12 +164,12 @@
 </script>
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/supabase.js?v=14"></script>
-<script src="js/veri.js?v=14"></script>
-<script src="js/ortak.js?v=14"></script>
-<script src="js/villalar.js?v=14"></script>
-<script src="js/sinema.js?v=14"></script>
-<script src="js/hareket.js?v=14"></script>
-<script src="js/canli.js?v=14"></script>
+<script src="js/supabase.js?v=15"></script>
+<script src="js/veri.js?v=15"></script>
+<script src="js/ortak.js?v=15"></script>
+<script src="js/villalar.js?v=15"></script>
+<script src="js/sinema.js?v=15"></script>
+<script src="js/hareket.js?v=15"></script>
+<script src="js/canli.js?v=15"></script>
 </body>
 </html>

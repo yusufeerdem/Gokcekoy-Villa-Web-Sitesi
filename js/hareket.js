@@ -1,63 +1,133 @@
 // Gökçekoy Villaları – kaydırmaya bağlı hareketler
 // 1. [data-acilis] görseller ekrana girince perde gibi açılır; [data-acilis-grup] içindekiler sırayla açılır.
-// 2. Yatay şerit (#villaTipleri): sayfa aşağı kaydırıldıkça villa panoları yana kayar.
-// Hareket azaltma tercihi açıksa hiçbir şey hareket etmez; her şey normal yerinde görünür.
+// 2. [data-satir] başlıklar bir maskenin arkasından yukarı doğru çıkar.
+// 3. [data-kelime] metindeki kelimeler, kaydırdıkça soluktan koyuya sırayla aydınlanır.
+// 4. [data-paralaks] görseller ve [data-paralaks-sutun] sütunlar sayfadan farklı hızda kayar (derinlik hissi).
+// 5. Yatay şerit (#villaTipleri): sayfa aşağı kaydırıldıkça villa panoları yana kayar.
+// 6. "Gökçekoy'da bir gün" (#gunluk): solda sabit görsel, sağdaki saat adımlarına göre değişir.
+// Hareket azaltma tercihi açıksa yalnızca 6. çalışır (görsel değişimi), başka hiçbir şey hareket etmez.
 
 (function () {
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (azHareket) { document.documentElement.classList.add("hareketsiz"); return; }
-  document.documentElement.classList.add("hareketli");
+  document.documentElement.classList.add(azHareket ? "hareketsiz" : "hareketli");
 
-  // ---------- Görsel açılımları ----------
+  // ---------- 6. Gökçekoy'da bir gün ----------
+  const gunluk = document.getElementById("gunluk");
+  if (gunluk) {
+    const gorseller = [...gunluk.querySelectorAll(".gunluk-gorseller img")];
+    const adimlar = [...gunluk.querySelectorAll(".gunluk-adimlar li")];
+    const saat = document.getElementById("gunlukSaat");
+    const goster = (i) => {
+      gorseller.forEach((g, j) => g.classList.toggle("aktif", j === i));
+      adimlar.forEach((a, j) => a.classList.toggle("aktif", j === i));
+      saat.textContent = adimlar[i].dataset.saat;
+    };
+    const gozcu = new IntersectionObserver((kayitlar) => {
+      kayitlar.forEach((k) => { if (k.isIntersecting) goster(adimlar.indexOf(k.target)); });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    adimlar.forEach((a) => gozcu.observe(a));
+    goster(0);
+  }
+
+  if (azHareket) return;
+
+  // ---------- 1. Görsel açılımları ----------
   document.querySelectorAll("[data-acilis-grup]").forEach((g) =>
     [...g.querySelectorAll("img")].forEach((img, i) => {
       img.setAttribute("data-acilis", "");
       img.style.transitionDelay = `${i * 120}ms`;
     }));
+
+  // ---------- 2. Başlık açılımı: içerik bir maskeye sarılır ----------
+  document.querySelectorAll("[data-satir]").forEach((h) => {
+    h.innerHTML = `<span class="satir-maske"><span class="satir-ic">${h.innerHTML}</span></span>`;
+  });
+
   const gozlemci = new IntersectionObserver((kayitlar) => {
     kayitlar.forEach((k) => {
       if (k.isIntersecting) { k.target.classList.add("acildi"); gozlemci.unobserve(k.target); }
     });
   }, { rootMargin: "0px 0px -12% 0px" });
-  document.querySelectorAll("[data-acilis]").forEach((e) => gozlemci.observe(e));
+  document.querySelectorAll("[data-acilis], [data-satir]").forEach((e) => gozlemci.observe(e));
 
-  // ---------- Yatay şerit ----------
+  // ---------- 3. Kelime kelime aydınlanan metin ----------
+  const kelimeMetinleri = [...document.querySelectorAll("[data-kelime]")].map((m) => {
+    const metin = m.textContent.trim();
+    // Düz span'lar: ekran okuyucu metni normal paragraf gibi okur
+    m.innerHTML = metin.split(/\s+/).map((k) => `<span>${k}</span>`).join(" ");
+    return { m, parcalar: [...m.children] };
+  });
+
+  // ---------- 4. Paralaks ----------
+  const paralaks = [...document.querySelectorAll("[data-paralaks]")].map((e) => ({ e, hiz: +e.dataset.paralaks }));
+  const sutunlar = [...document.querySelectorAll("[data-paralaks-sutun]")].map((e) => ({ e, hiz: +e.dataset.paralaksSutun }));
+
+  // ---------- 5. Yatay şerit ----------
   const yatay = document.getElementById("villaTipleri");
-  if (yatay) {
-    const serit = yatay.querySelector(".yatay-serit");
-    let bekleyen = false;
-    const guncelle = () => {
-      bekleyen = false;
+  const serit = yatay && yatay.querySelector(".yatay-serit");
+
+  // Tek kaydırma döngüsü: her karede yalnızca ekrandaki öğeler hesaplanır
+  let bekleyen = false;
+  function guncelle() {
+    bekleyen = false;
+    const ekranH = window.innerHeight;
+
+    kelimeMetinleri.forEach(({ m, parcalar }) => {
+      const r = m.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > ekranH) return;
+      // Metnin üstü ekranın %90'ına gelince başlar; son kelimeler metin ekrandan çıkmadan yanar
+      const p = Math.min(1, Math.max(0, (ekranH * 0.9 - r.top) / (r.height * 0.85)));
+      const yanan = Math.round(p * parcalar.length);
+      parcalar.forEach((k, i) => k.classList.toggle("yandi", i < yanan));
+    });
+
+    paralaks.forEach(({ e, hiz }) => {
+      const r = e.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > ekranH + 100) return;
+      const merkez = r.top + r.height / 2 - ekranH / 2;
+      e.style.transform = `translate3d(0, ${(-merkez * hiz).toFixed(1)}px, 0) scale(1.2)`;
+    });
+
+    sutunlar.forEach(({ e, hiz }) => {
+      const r = e.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > ekranH + 200) return;
+      const merkez = r.top + r.height / 2 - ekranH / 2;
+      e.style.transform = `translate3d(0, ${(merkez * hiz).toFixed(1)}px, 0)`;
+    });
+
+    if (serit) {
       const r = yatay.getBoundingClientRect();
-      const mesafe = yatay.offsetHeight - window.innerHeight;
+      const mesafe = yatay.offsetHeight - ekranH;
       const p = Math.min(1, Math.max(0, -r.top / mesafe));
       const tasma = serit.scrollWidth - window.innerWidth;
       serit.style.transform = `translate3d(${-p * Math.max(0, tasma)}px, 0, 0)`;
-    };
-    const boyutla = () => {
-      // Bölümün yüksekliği, şeridin taşan genişliği kadar uzar: 1 px dikey = 1 px yatay
-      const tasma = Math.max(0, serit.scrollWidth - window.innerWidth);
-      yatay.style.height = `${window.innerHeight + tasma}px`;
-      guncelle();
-    };
-    window.addEventListener("scroll", () => { if (!bekleyen) { bekleyen = true; requestAnimationFrame(guncelle); } }, { passive: true });
-    // Telefonda adres çubuğu açılıp kapanınca yükseklik değişir; yalnızca genişlik değişince yeniden ölç
-    let sonGenislik = window.innerWidth;
-    window.addEventListener("resize", () => { if (window.innerWidth !== sonGenislik) { sonGenislik = window.innerWidth; boyutla(); } });
-    // Klavyeyle ekran dışındaki bir panonun düğmesine gelinince sayfayı o panoya kaydır
+    }
+  }
+  const kaydirildi = () => { if (!bekleyen) { bekleyen = true; requestAnimationFrame(guncelle); } };
+  window.addEventListener("scroll", kaydirildi, { passive: true });
+
+  // Yatay şerit yüksekliği: 1 px dikey kaydırma = 1 px yatay kayma
+  function boyutla() {
+    if (serit) yatay.style.height = `${window.innerHeight + Math.max(0, serit.scrollWidth - window.innerWidth)}px`;
+    guncelle();
+  }
+  // Telefonda adres çubuğu açılıp kapanınca yükseklik değişir; yalnızca genişlik değişince yeniden ölç
+  let sonGenislik = window.innerWidth;
+  window.addEventListener("resize", () => { if (window.innerWidth !== sonGenislik) { sonGenislik = window.innerWidth; boyutla(); } });
+  requestAnimationFrame(boyutla);
+  window.addEventListener("load", boyutla);
+
+  // Klavyeyle ekran dışındaki bir panonun düğmesine gelinince sayfayı o panoya kaydır
+  if (serit) {
     const sahne = yatay.querySelector(".yatay-sahne");
     serit.addEventListener("focusin", (e) => {
       const pano = e.target.closest(".yatay-pano");
       if (!pano) return;
-      // Tarayıcının kendi odak kaydırması bittikten sonra doğru konuma geç
       setTimeout(() => {
         sahne.scrollLeft = 0;
         const solBosluk = parseFloat(getComputedStyle(serit).paddingLeft) || 0;
         window.scrollTo({ top: yatay.offsetTop + Math.max(0, pano.offsetLeft - solBosluk), behavior: "instant" });
       }, 0);
     });
-    // Panolar villalar.js tarafından çizildikten sonra ölç
-    requestAnimationFrame(boyutla);
-    window.addEventListener("load", boyutla);
   }
 })();
