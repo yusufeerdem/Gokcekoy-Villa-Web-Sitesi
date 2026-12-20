@@ -102,6 +102,23 @@ strong, b { font-weight: 500; }
 .doluluk i.satista { background: var(--satista); } .doluluk i.rezerve { background: var(--rezerve); }
 .eylem { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
 
+/* Villa inceleme galerisi (kaydırmalı) */
+.villa-galeri { min-width: 0; }
+.galeri-serit { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.galeri-serit::-webkit-scrollbar { display: none; }
+.galeri-kare { flex: 0 0 100%; scroll-snap-align: start; position: relative; }
+.galeri-kare img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.galeri-kare figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; color: var(--kirec); font-size: 15px;
+  background: linear-gradient(180deg, rgba(16, 33, 43, 0), rgba(16, 33, 43, .6)); }
+.galeri-kontrol { display: flex; align-items: center; gap: 18px; margin-top: 16px; }
+.galeri-sayac { font-size: 15px; color: var(--gri); min-width: 44px; }
+.galeri-sayac b { color: var(--murekkep); font-weight: 400; }
+.galeri-cubuk { display: flex; gap: 6px; flex: 1; }
+.galeri-cubuk i { flex: 1; height: 2px; background: var(--tas); cursor: pointer; transition: background .25s; }
+.galeri-cubuk i.aktif { background: var(--murekkep); }
+.galeri-ok { width: 44px; height: 44px; border: 1px solid rgba(16, 33, 43, .3); border-radius: 50%; background: none; font: 300 24px var(--govde); color: var(--murekkep); cursor: pointer; line-height: 1; }
+.galeri-ok:hover { background: var(--murekkep); color: var(--kirec); }
+
 /* Ana sayfa: üç villa yan yana */
 .uc-villa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .uc-villa a { display: block; }
@@ -333,4 +350,5 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .satis-plani { overflow-x: auto; }
   .satis-plani svg { width: 760px; max-width: none; }
   .isik-ok { top: auto; bottom: 24px; }
+  .galeri-ok { display: none; }          /* telefonda parmakla kaydırılır */
 }

@@ -18,6 +18,26 @@ const VILLA_TIPLERI = {
             aciklama: "Koyun tamamını gören yamaçta; ufukla birleşen sonsuzluk havuzu." },
 };
 
+// Her villa tipinin inceleme galerisi: [dosya adı, açıklama]
+// Görseller img/buyuk ve img/kucuk klasörlerindedir; tipler arasında tekrar eden görsel yoktur.
+const VILLA_GORSELLERI = {
+  gokce: [
+    ["dis-01", "Gökçe villa ve özel havuzu"], ["dis-05", "Begonvilli giriş avlusu"],
+    ["ic-02", "Traverten adalı mutfak"], ["ic-03", "Deniz manzaralı yatak odası"],
+    ["havuz-03", "Zeytin ağaçlı özel havuz"], ["sahil-01", "Villadan birkaç adımda özel plaj"],
+  ],
+  lodos: [
+    ["dis-02", "Lodos villa ve meyve bahçesi"], ["ic-05", "Pergola altında yemek alanı"],
+    ["ic-01", "Çerçevesiz camlı salon"], ["havuz-02", "Şezlonglu havuz başı"],
+    ["havuz-04", "Havuz ve terasa tepeden bakış"], ["gece-01", "Mavi saatte aydınlatılmış villa"],
+  ],
+  poyraz: [
+    ["dis-03", "Yamaçtaki Poyraz villa"], ["havuz-01", "Gün batımında sonsuzluk havuzu"],
+    ["ic-04", "Taş küvetli ebeveyn banyosu"], ["gece-02", "Yıldızların altında teras"],
+    ["sahil-02", "Koydaki ahşap iskele"], ["gece-03", "Gece ışıklarıyla koy"],
+  ],
+};
+
 // durum: "satista" | "rezerve" | "satildi"
 // Poyraz villaları yamacın en üstünde (V01–V06), Lodos ortada (V07–V14), Gökçe sahile yakın (V15–V24)
 const VILLALAR = [

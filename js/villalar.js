@@ -7,6 +7,52 @@ function doluluk(kod) {
   return VILLALAR.filter((x) => x.tip === kod).map((x) => `<i class="${x.durum}" title="${x.no} – ${DURUM_ADLARI[x.durum]}"></i>`).join("");
 }
 
+// Villa inceleme galerisi: telefonda parmakla, bilgisayarda oklarla kaydırılır (CSS scroll-snap)
+function kaydirmaliGaleri(kod, ad) {
+  const liste = VILLA_GORSELLERI[kod];
+  return `
+    <div class="villa-galeri" data-galeri="${kod}">
+      <div class="galeri-serit" tabindex="0" aria-label="${ad} villa fotoğrafları, kaydırarak gezin">
+        ${liste.map(([dosya, alt], i) => `
+          <figure class="galeri-kare">
+            <img src="img/buyuk/${dosya}.jpg" alt="${alt}" loading="lazy">
+            <figcaption>${alt}</figcaption>
+          </figure>`).join("")}
+      </div>
+      <div class="galeri-kontrol">
+        <span class="galeri-sayac"><b>1</b> / ${liste.length}</span>
+        <div class="galeri-cubuk">${liste.map((_, i) => `<i${i === 0 ? ' class="aktif"' : ""}></i>`).join("")}</div>
+        <button type="button" class="galeri-ok" data-yon="-1" aria-label="Önceki fotoğraf">‹</button>
+        <button type="button" class="galeri-ok" data-yon="1" aria-label="Sonraki fotoğraf">›</button>
+      </div>
+    </div>`;
+}
+
+function galerileriHazirla() {
+  document.querySelectorAll(".villa-galeri").forEach((g) => {
+    const serit = g.querySelector(".galeri-serit");
+    const kareler = [...serit.children];
+    const cubuklar = [...g.querySelectorAll(".galeri-cubuk i")];
+    const sayac = g.querySelector(".galeri-sayac b");
+    const sira = () => Math.round(serit.scrollLeft / serit.clientWidth);
+
+    // Kaydırma bitince sayaç ve çubuk güncellenir
+    serit.addEventListener("scroll", () => {
+      const i = sira();
+      sayac.textContent = i + 1;
+      cubuklar.forEach((c, j) => c.classList.toggle("aktif", j === i));
+    }, { passive: true });
+
+    const git = (i) => serit.scrollTo({ left: Math.max(0, Math.min(i, kareler.length - 1)) * serit.clientWidth, behavior: "smooth" });
+    g.querySelectorAll(".galeri-ok").forEach((b) => b.addEventListener("click", () => git(sira() + Number(b.dataset.yon))));
+    cubuklar.forEach((c, j) => c.addEventListener("click", () => git(j)));
+    serit.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); git(sira() + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); git(sira() - 1); }
+    });
+  });
+}
+
 function villaKartlariniCiz() {
   document.querySelectorAll("[data-villa-kartlari]").forEach((yer) => {
     const tipler = Object.entries(VILLA_TIPLERI);
@@ -24,7 +70,7 @@ function villaKartlariniCiz() {
       const bos = sayac("satista", kod), toplam = VILLALAR.filter((x) => x.tip === kod).length;
       return `
       <article class="yayin${i % 2 ? " ters" : ""}" id="${kod}">
-        <img class="yayin-gorsel" src="img/buyuk/${v.gorsel}.jpg" alt="${v.ad} villa dış görünüm" loading="lazy">
+        ${kaydirmaliGaleri(kod, v.ad)}
         <div>
           <h2 class="villa-ad">${v.ad}</h2>
           <p class="villa-konum">${v.konum}</p>
@@ -127,5 +173,6 @@ function karsilastirmaTablosu() {
 }
 
 villaKartlariniCiz();
+galerileriHazirla();
 satisPlaniniCiz();
 karsilastirmaTablosu();

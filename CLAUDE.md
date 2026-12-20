@@ -11,7 +11,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 |---|---|---|
 | `index.html` | Ana sayfa | Arka planda sessiz video, slogan, 3 villa tipine kısa bakış, öne çıkan görseller |
 | `proje.html` | Proje | Mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
-| `villalar.html` | Villalar | 3 villa tipi: görseller, kat bilgileri, özellikler, fiyat |
+| `villalar.html` | Villalar | 3 villa tipi: 6'şar fotoğraflık kaydırmalı galeri (`VILLA_GORSELLERI`), kat planları, satış planı, fiyat |
 | `galeri.html` | Galeri | ~20 görsel, kategoriye göre filtre (dış cephe, iç mekân, havuz, sahil, gece) |
 | `konum.html` | Konum | Kodla çizilmiş bölge haritası (SVG), yakındaki yerler ve mesafeler |
 | `iletisim.html` | İletişim | Tanıtım videosu, iletişim formu, taksit hesaplayıcı |
@@ -38,7 +38,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   Bir menü bağlantısı değişirse tek yerde değiştirilir.
 - Aktif sayfanın menü bağlantısı vurgulanır.
 - Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, `css/fontlar.css`, `css/ortak.css`.
-- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=7`). Bu dosyalardan biri değişince
+- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=8`). Bu dosyalardan biri değişince
   numara tüm sayfalarda bir artırılır; böylece ziyaretçilerin tarayıcısı eski kopyayı kullanmaz.
 
 ## Veri ve satış durumu
