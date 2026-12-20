@@ -66,7 +66,7 @@ Proje 8 adımda, her adım onaylandıktan sonra bir sonrakine geçilerek yapıld
 ## Teknik notlar
 
 - **Saf HTML, CSS ve JavaScript.** Framework ve derleme adımı yok; tek kütüphane veritabanı bağlantısı için Supabase istemcisi.
-- **Canlı satış durumu:** Villaların satış durumu [Vaziyet Satış Paneli](https://yusufeerdem.github.io/pafta/)'nin veritabanından (Supabase) okunur ve canlı dinlenir. Panelde bir villa satıldı yapılınca bu site sayfa yenilenmeden güncellenir. Bağlantı kurulamazsa [`js/veri.js`](js/veri.js)'teki bilgiler kullanılır.
+- **Canlı satış durumu:** Villaların satış durumu [Vaziyet Satış Paneli](https://yusufeerdem.github.io/vaziyet/)'nin veritabanından (Supabase) okunur ve canlı dinlenir. Panelde bir villa satıldı yapılınca bu site sayfa yenilenmeden güncellenir. Bağlantı kurulamazsa [`js/veri.js`](js/veri.js)'teki bilgiler kullanılır.
 - **Görüşme formu:** Gönderilen talepler panele düşer (portföy çalışmasıdır; gerçek bilgi girilmemesi formda belirtilir).
 - **Kat planları** SVG olarak kodla çizilir; sayfa, odaların toplamını villanın kapalı alanıyla karşılaştırarak kendini doğrular.
 - **Sayfalar arası seçim:** `iletisim.html?villa=V09` adresi hesaplayıcıyı ve formu o villayla açar.
