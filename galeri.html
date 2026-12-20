@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Galeri – Gökçekoy Villaları</title>
-  <meta name="description" content="Gökçekoy Villaları fotoğraf galerisi.">
+  <meta name="description" content="Gökçekoy Villaları fotoğraf galerisi: dış cephe, iç mekân, havuz, sahil ve gece.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,19 +17,27 @@
   <img src="img/buyuk/havuz-01.jpg" alt="Gün batımında sonsuzluk havuzu">
   <div class="kapsayici">
     <p class="ust-etiket">GALERİ</p>
-    <h1>Bir günün tüm ışıkları</h1>
+    <h1>Bir günün tüm ışıkları</h1><p class="basi-alt">Sabahın ilk ışığından gece yıldızlarına.</p>
   </div>
 </section>
 
 <section class="bolum">
   <div class="kapsayici">
-    <h2>Galeri</h2>
-    <div class="iskelet">6. adımda dolacak: 20 görsel, kategori filtresi ve büyük görünüm</div>
+    <div class="galeri-filtre" id="galeriFiltre" role="group" aria-label="Kategoriye göre filtrele"></div>
+    <div class="galeri-izgara" id="galeriIzgara"></div>
   </div>
 </section>
+
+<div class="isik-kutusu" id="isikKutusu" hidden>
+  <button class="isik-dugme isik-kapat" id="isikKapat" aria-label="Kapat">×</button>
+  <button class="isik-dugme isik-ok sol" id="isikOnceki" aria-label="Önceki">‹</button>
+  <figure><img id="buyukGorsel" alt=""><figcaption id="buyukYazi"></figcaption></figure>
+  <button class="isik-dugme isik-ok sag" id="isikSonraki" aria-label="Sonraki">›</button>
+</div>
 
 <footer data-ortak="alt"></footer>
 <script src="js/veri.js"></script>
 <script src="js/ortak.js"></script>
+<script src="js/galeri.js"></script>
 </body>
 </html>

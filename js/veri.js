@@ -3,13 +3,19 @@
 // Bir villa satıldığında yalnızca bu dosyadaki "durum" değiştirilir; tüm sayfalar kendiliğinden güncellenir.
 // Değerler .claude/skills/gokcekoy-marka/SKILL.md ile aynı olmalıdır.
 
+// Projenin genel bilgileri (skill'deki "Proje özeti" tablosuyla aynı)
+const PROJE = { villaSayisi: 24, toplamAlan: 60000, denizeUzaklik: 150, teslim: 2028 };
+
 const VILLA_TIPLERI = {
   gokce:  { ad: "Gökçe",  oda: "3+1", kapali: 220, arsa: 450, fiyat: 32500000, ozellik: "Özel havuz",
-            gorsel: "dis-01" },
+            gorsel: "dis-01", konum: "Sahile en yakın sıra",
+            aciklama: "Tek katlı yaşamı sevenler için; bütün odalar bahçeye ve havuza açılır." },
   lodos:  { ad: "Lodos",  oda: "4+1", kapali: 300, arsa: 600, fiyat: 44000000, ozellik: "Havuz ve meyve bahçesi",
-            gorsel: "dis-02" },
+            gorsel: "dis-02", konum: "Yamacın orta kademesi",
+            aciklama: "Kalabalık aileler için iki katlı; zeytin ve narenciye ağaçlı kendi bahçesiyle." },
   poyraz: { ad: "Poyraz", oda: "5+1", kapali: 420, arsa: 900, fiyat: 68000000, ozellik: "Sonsuzluk havuzu, tam deniz manzarası",
-            gorsel: "dis-03" },
+            gorsel: "dis-03", konum: "Yamacın en üst kademesi",
+            aciklama: "Koyun tamamını gören yamaçta; ufukla birleşen sonsuzluk havuzu." },
 };
 
 // durum: "satista" | "rezerve" | "satildi"

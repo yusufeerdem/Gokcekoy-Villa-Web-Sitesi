@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Villalar – Gökçekoy Villaları</title>
-  <meta name="description" content="Gökçe, Lodos ve Poyraz villa tipleri ve satış durumu.">
+  <meta name="description" content="Gökçe, Lodos ve Poyraz villa tipleri, kat planları ve satış durumu.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,18 +17,18 @@
   <img src="img/buyuk/dis-03.jpg" alt="Poyraz villa ve sonsuzluk havuzu">
   <div class="kapsayici">
     <p class="ust-etiket">VİLLALAR</p>
-    <h1>Üç tip, tek huzur</h1>
+    <h1>Üç tip, tek huzur</h1><p class="basi-alt">Her villada özel havuz, her odada doğal ışık.</p>
   </div>
 </section>
 
 <section class="bolum">
   <div class="kapsayici">
-    <h2>Villa tipleri</h2>
-    <div class="iskelet">6. adımda dolacak: Gökçe, Lodos ve Poyraz kartları: görseller, metrekare, fiyat</div>
+    <p class="ust-etiket">VİLLA TİPLERİ</p>
+    <h2>Size uygun olanı seçin</h2>
+    <div class="ince-cizgi"></div>
+    <div class="villa-izgara" data-villa-kartlari="ayrintili"></div>
   </div>
 </section>
-
-
 <!-- Kat planları: js/katplani.js tarafından SVG olarak çizilir -->
 <section class="bolum bolum-kum" id="kat-planlari">
   <div class="kapsayici">
@@ -41,17 +41,27 @@
     </div>
   </div>
 </section>
-<section class="bolum">
+
+<section class="bolum" id="satis-durumu">
   <div class="kapsayici">
-    <h2>Satış durumu</h2>
-    <div class="iskelet">6. adımda dolacak: 24 villanın vaziyet planı; satışta / rezerve / satıldı renkleriyle</div>
+    <p class="ust-etiket">SATIŞ DURUMU</p>
+    <h2>Koyun güncel satış planı</h2>
+    <div class="ince-cizgi"></div>
+    <p>Bir villanın üzerine dokunarak bilgilerini görün. Plan, satış ofisindeki güncel listeyle eşzamanlıdır.</p>
+    <div class="satis-lejant" id="satisLejant"></div>
+    <div class="satis-alani">
+      <div class="satis-plani" id="satisPlani"></div>
+      <aside class="parsel-bilgi" id="parselBilgi" aria-live="polite"></aside>
+    </div>
   </div>
 </section>
 
-<section class="bolum">
+<section class="bolum bolum-kum">
   <div class="kapsayici">
-    <h2>Villa karşılaştırma</h2>
-    <div class="iskelet">6. adımda dolacak: 3 tipin özellik tablosu</div>
+    <p class="ust-etiket">KARŞILAŞTIRMA</p>
+    <h2>Üç villa, yan yana</h2>
+    <div class="ince-cizgi"></div>
+    <div class="tablo-kutu" id="karsilastirma"></div>
   </div>
 </section>
 
@@ -59,5 +69,6 @@
 <script src="js/veri.js"></script>
 <script src="js/ortak.js"></script>
 <script src="js/katplani.js"></script>
+<script src="js/villalar.js"></script>
 </body>
 </html>

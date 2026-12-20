@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Konum – Gökçekoy Villaları</title>
-  <meta name="description" content="Gökçekoy Villaları konumu ve çevresi.">
+  <meta name="description" content="Gökçekoy Villaları'nın konumu ve çevresindeki yerlere uzaklıklar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,21 +17,60 @@
   <img src="img/buyuk/sahil-03.jpg" alt="Zeytinler arasından sahile inen yol">
   <div class="kapsayici">
     <p class="ust-etiket">KONUM</p>
-    <h1>Koyun en sakin köşesi</h1>
+    <h1>Koyun en sakin köşesi</h1><p class="basi-alt">Şehrin gürültüsünden uzak, ihtiyaçlarınıza yakın.</p>
   </div>
 </section>
 
 <section class="bolum">
-  <div class="kapsayici">
-    <h2>Bölge haritası</h2>
-    <div class="iskelet">6. adımda dolacak: kodla çizilmiş koy haritası (SVG)</div>
+  <div class="kapsayici iki-sutun konum-alani">
+    <figure class="harita">
+      <svg viewBox="0 0 600 460" role="img" aria-label="Gökçekoy bölge haritası" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="460" fill="#9CC9D3"/>
+        <!-- kara parçası -->
+        <path d="M0 0 H600 V250 C 560 270, 520 250, 490 280 C 455 315, 400 300, 370 330 C 345 355, 300 345, 270 320
+                 C 245 300, 215 330, 180 320 C 140 308, 120 270, 80 280 C 50 288, 20 270, 0 280 Z" fill="#E4E8DA"/>
+        <!-- ana yol -->
+        <path d="M0 120 C 150 110, 250 150, 330 140 C 420 128, 500 90, 600 80" stroke="#FBF8F3" stroke-width="9" fill="none"/>
+        <path d="M300 143 C 300 200, 290 260, 290 300" stroke="#FBF8F3" stroke-width="5" fill="none" stroke-dasharray="2 0"/>
+        <text x="430" y="76" class="harita-yazi">Sahil yolu</text>
+        <!-- Gökçekoy -->
+        <circle cx="290" cy="300" r="34" fill="#12384A" opacity=".15"/>
+        <circle cx="290" cy="300" r="12" fill="#C8734F" stroke="#fff" stroke-width="3"/>
+        <text x="290" y="262" class="harita-baslik">Gökçekoy</text>
+        <!-- yakın yerler -->
+        <g class="harita-yer"><circle cx="460" cy="105" r="7"/><text x="460" y="128">Marina</text></g>
+        <g class="harita-yer"><circle cx="140" cy="118" r="7"/><text x="140" y="104">Kasaba merkezi</text></g>
+        <g class="harita-yer"><circle cx="70" cy="60" r="7"/><text x="70" y="46">Hastane</text></g>
+        <g class="harita-yer"><circle cx="560" cy="40" r="7"/><text x="540" y="26">Havalimanı →</text></g>
+        <g class="harita-yer"><circle cx="420" cy="190" r="7"/><text x="420" y="214">Golf sahası</text></g>
+        <text x="300" y="420" class="harita-deniz">EGE DENİZİ</text>
+        <!-- pusula -->
+        <g transform="translate(560 410)"><circle r="20" fill="#FBF8F3"/><path d="M0 -15 L6 4 L0 0 L-6 4 Z" fill="#12384A"/><text y="-23" class="harita-yazi" text-anchor="middle">K</text></g>
+      </svg>
+      <figcaption>Temsili bölge haritası; ölçeksizdir.</figcaption>
+    </figure>
+    <div>
+      <p class="ust-etiket">YAKINDAKİ YERLER</p>
+      <h2>Her şey yakın, hiçbir şey gürültülü değil</h2>
+      <div class="ince-cizgi"></div>
+      <ul class="mesafe-listesi">
+        <li><span>Özel plaj ve iskele</span><strong>150 m</strong></li>
+        <li><span>Marina</span><strong>8 dk</strong></li>
+        <li><span>Kasaba merkezi ve market</span><strong>10 dk</strong></li>
+        <li><span>Golf sahası</span><strong>12 dk</strong></li>
+        <li><span>Hastane</span><strong>20 dk</strong></li>
+        <li><span>Havalimanı</span><strong>45 dk</strong></li>
+      </ul>
+      <p class="not">Süreler araçla yaklaşık sürelerdir. Konum ve mesafeler hayalidir.</p>
+    </div>
   </div>
 </section>
 
 <section class="bolum bolum-kum">
-  <div class="kapsayici">
-    <h2>Yakındaki yerler</h2>
-    <div class="iskelet">6. adımda dolacak: havalimanı, marina, kasaba merkezi, hastane mesafeleri</div>
+  <div class="kapsayici uclu">
+    <figure class="malzeme"><img src="img/kucuk/sahil-01.jpg" alt="Özel çakıl plaj" loading="lazy"><figcaption><h3>Özel plaj</h3><p>Yalnızca site sakinlerine açık çakıl plaj ve berrak su.</p></figcaption></figure>
+    <figure class="malzeme"><img src="img/kucuk/sahil-02.jpg" alt="Ahşap iskele" loading="lazy"><figcaption><h3>İskele</h3><p>Küçük tekneler için iskele; sabah yüzmeleri için ideal.</p></figcaption></figure>
+    <figure class="malzeme"><img src="img/kucuk/sahil-03.jpg" alt="Sahil yolu" loading="lazy"><figcaption><h3>Yürüyüş yolu</h3><p>Zeytinler ve lavantalar arasından sahile inen taş yol.</p></figcaption></figure>
   </div>
 </section>
 

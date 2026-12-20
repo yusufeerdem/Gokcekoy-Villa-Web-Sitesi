@@ -23,8 +23,9 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/veri.js           # villa tipleri ve 24 villanın satış durumu (tek veri kaynağı)
 ├── js/ortak.js          # menü ve alt bilgi (tek yerden), ortak davranışlar
 ├── js/katplani.js      # kodla çizilen kat planları (SVG); oda alanlarının toplamı veri.js'teki kapalı alana eşit olmalı
+├── js/villalar.js       # villa kartları, satış durumu planı (SVG), karşılaştırma tablosu
 ├── js/galeri.js         # galeri filtresi ve büyük görsel penceresi
-├── js/hesaplama.js      # taksit hesabı
+├── js/hesaplama.js      # taksit hesabı ve bilgi formu (?villa=V09 / ?tip=lodos adres seçimi)
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
 └── video/               # tanıtım videosu ve ana sayfa arka plan videosu
