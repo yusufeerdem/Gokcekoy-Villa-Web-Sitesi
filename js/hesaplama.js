@@ -44,7 +44,18 @@ vadeSekmeleri.addEventListener("click", (e) => {
 function hesapla() {
   const t = VILLA_TIPLERI[durum.tip], fiyat = t.fiyat;
   const p = Number(pesinat.value), n = durum.vade;
-  const r = Math.max(Number(String(faiz.value).replace(",", ".")) || 0, 0) / 100;   // aylık faiz oranı
+  const faizSayi = Number(String(faiz.value).replace(",", "."));
+  const uyari = document.getElementById("hesapUyari");
+  // Geçersiz faiz sessizce 0 sayılmasın: kullanıcıya ne yapacağını söyle, sonucu gösterme
+  if (faiz.value.trim() === "" || isNaN(faizSayi) || faizSayi < 0 || faizSayi > 10) {
+    uyari.textContent = "Faiz oranını 0 ile 10 arasında bir sayı olarak girin (ör. 1,99).";
+    faiz.setAttribute("aria-invalid", "true");
+    document.getElementById("sonucTaksit").textContent = "–";
+    return;
+  }
+  uyari.textContent = notMetni;
+  faiz.removeAttribute("aria-invalid");
+  const r = faizSayi / 100;   // aylık faiz oranı
   const pesin = fiyat * p / 100, kredi = fiyat - pesin;
   // Eşit taksitli kredi formülü; faiz 0 ise kredi vadeye bölünür
   const taksit = r === 0 ? kredi / n : (kredi * r) / (1 - Math.pow(1 + r, -n));
@@ -59,9 +70,16 @@ function hesapla() {
   document.getElementById("sonucToplam").textContent = tl(taksit * n + pesin);
 }
 
-// Adresten gelen seçim: ?villa=V09 (satıştaysa) veya ?tip=lodos
-const istenen = VILLALAR.find((v) => v.no === adres.get("villa") && v.durum === "satista");
-const istenenTip = istenen ? istenen.tip : (VILLA_TIPLERI[adres.get("tip")] && sayac("satista", adres.get("tip")) ? adres.get("tip") : "gokce");
+// Adresten gelen seçim: ?villa=V09 (satıştaysa) veya ?tip=lodos.
+// Rezerve ya da satılmış bir villa istenirse aynı tipteki satıştaki villa seçilir ve bunu açıklayan bir not gösterilir.
+let notMetni = "";
+const adrestekiNo = VILLALAR.find((v) => v.no === adres.get("villa"));
+const istenen = adrestekiNo && adrestekiNo.durum === "satista" ? adrestekiNo : null;
+let istenenTip = istenen ? istenen.tip : (VILLA_TIPLERI[adres.get("tip")] && sayac("satista", adres.get("tip")) ? adres.get("tip") : "gokce");
+if (adrestekiNo && !istenen) {
+  istenenTip = sayac("satista", adrestekiNo.tip) ? adrestekiNo.tip : istenenTip;
+  notMetni = `Villa ${adrestekiNo.no} ${DURUM_ADLARI[adrestekiNo.durum].toLowerCase()}; hesaplama aynı tipte satıştaki bir villa için yapıldı.`;
+}
 sec(vadeSekmeleri, vadeSekmeleri.querySelector('[data-vade="36"]'));
 villalariGoster(istenenTip, istenen && istenen.no);
 
@@ -79,8 +97,9 @@ form.addEventListener("submit", (e) => {
   const hata = document.getElementById("formHata"), basari = document.getElementById("formBasari");
   const zorunlu = [...form.querySelectorAll("[required]")];
   const telefonGecerli = form.telefon.value.replace(/\D/g, "").length >= 10;
-  zorunlu.forEach((a) => a.classList.toggle("hatali", !a.checkValidity()));
+  zorunlu.forEach((a) => { a.classList.toggle("hatali", !a.checkValidity()); a.setAttribute("aria-invalid", String(!a.checkValidity())); });
   form.telefon.classList.toggle("hatali", !telefonGecerli);
+  form.telefon.setAttribute("aria-invalid", String(!telefonGecerli));
   if (zorunlu.some((a) => !a.checkValidity()) || !telefonGecerli) {
     hata.textContent = "Adınızı, 10 haneli telefon numaranızı ve e-posta adresinizi kontrol edin.";
     hata.hidden = false; basari.hidden = true; return;

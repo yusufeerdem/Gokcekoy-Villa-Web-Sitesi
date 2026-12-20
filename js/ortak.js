@@ -62,5 +62,11 @@ function altBilgiyiOlustur() {
     <p class="kapsayici alt-not">Hayali bir projedir. Görseller yapay zekâ ile üretilmiştir; fiyatlar ve bilgiler gerçek değildir.</p>`;
 }
 
+// Sayfalardaki data-proje="…" alanlarını veri.js'teki PROJE nesnesinden doldurur (elle yazılmış rakam kalmasın)
+function projeBilgileriniDoldur() {
+  document.querySelectorAll("[data-proje]").forEach((e) => { e.textContent = PROJE[e.dataset.proje]; });
+}
+
 menuyuOlustur();
 altBilgiyiOlustur();
+projeBilgileriniDoldur();

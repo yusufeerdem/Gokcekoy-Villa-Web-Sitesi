@@ -7,8 +7,8 @@
   <meta name="description" content="Gökçekoy Villaları tanıtım filmi, taksit hesaplama ve görüşme formu.">
   <meta name="theme-color" content="#10212B">
   <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fontlar.css?v=8">
-  <link rel="stylesheet" href="css/ortak.css?v=8">
+  <link rel="stylesheet" href="css/fontlar.css?v=9">
+  <link rel="stylesheet" href="css/ortak.css?v=9">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -48,7 +48,8 @@
             <button type="button" data-vade="36">36 ay</button><button type="button" data-vade="60">60 ay</button>
           </div>
         </fieldset>
-        <label class="faiz-alani"><span class="alan-adi">Aylık faiz oranı (%)</span><input type="text" inputmode="decimal" id="faiz" value="1,99"></label>
+        <label class="faiz-alani"><span class="alan-adi">Aylık faiz oranı (%)</span><input type="text" inputmode="decimal" id="faiz" value="1,99" aria-describedby="hesapUyari"></label>
+        <p class="hesap-uyari" id="hesapUyari" role="status"></p>
       </div>
       <div class="sonuc" aria-live="polite">
         <p class="sonuc-etiket">Aylık taksit</p>
@@ -84,7 +85,7 @@
       <label class="alan sabit tam"><select name="villa" id="formVilla"></select><span>İlgilendiğiniz villa</span></label>
       <label class="alan tam"><textarea name="mesaj" rows="3" placeholder=" "></textarea><span>Mesajınız (isteğe bağlı)</span></label>
       <div class="tam form-alt">
-        <p class="form-hata" id="formHata" hidden></p>
+        <p class="form-hata" id="formHata" role="alert" hidden></p>
         <button type="submit" class="dugme dugme-koyu">Görüşme talebi gönder</button>
       </div>
       <p class="tam form-basari" id="formBasari" tabindex="-1" hidden>Talebiniz alındı. Satış danışmanımız sizi en geç bir iş günü içinde arayacak.</p>
@@ -93,8 +94,8 @@
 </section>
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/veri.js?v=8"></script>
-<script src="js/ortak.js?v=8"></script>
-<script src="js/hesaplama.js?v=8"></script>
+<script src="js/veri.js?v=9"></script>
+<script src="js/ortak.js?v=9"></script>
+<script src="js/hesaplama.js?v=9"></script>
 </body>
 </html>

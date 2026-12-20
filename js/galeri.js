@@ -57,10 +57,18 @@ function goster(i) {
   const [ad, , alt] = gorunen[sira];
   buyukGorsel.src = `img/buyuk/${ad}.jpg`;
   buyukGorsel.alt = alt;
-  buyukYazi.textContent = `${alt}  ·  ${sira + 1} / ${gorunen.length}`;
+  buyukYazi.textContent = `${sira + 1} / ${gorunen.length}: ${alt}`;
 }
-function ac(i) { goster(i); pencere.hidden = false; document.body.style.overflow = "hidden"; }
-function kapat() { pencere.hidden = true; document.body.style.overflow = ""; }
+let oncekiOdak = null;     // pencere kapanınca odak, açan görsele geri döner
+function ac(i) {
+  oncekiOdak = document.activeElement;
+  goster(i); pencere.hidden = false; document.body.style.overflow = "hidden";
+  document.getElementById("isikKapat").focus();
+}
+function kapat() {
+  pencere.hidden = true; document.body.style.overflow = "";
+  if (oncekiOdak) oncekiOdak.focus();
+}
 
 document.getElementById("isikKapat").addEventListener("click", kapat);
 document.getElementById("isikOnceki").addEventListener("click", () => goster(sira - 1));
@@ -69,6 +77,13 @@ pencere.addEventListener("click", (e) => { if (e.target === pencere) kapat(); })
 document.addEventListener("keydown", (e) => {
   if (pencere.hidden) return;
   if (e.key === "Escape") kapat();
+  // Tab tuşu pencerenin içindeki düğmeler arasında dolaşsın, arkadaki sayfaya geçmesin
+  if (e.key === "Tab") {
+    const dugmeler = [...pencere.querySelectorAll("button")];
+    const i = dugmeler.indexOf(document.activeElement);
+    e.preventDefault();
+    dugmeler[(i + (e.shiftKey ? -1 : 1) + dugmeler.length) % dugmeler.length].focus();
+  }
   if (e.key === "ArrowLeft") goster(sira - 1);
   if (e.key === "ArrowRight") goster(sira + 1);
 });

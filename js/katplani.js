@@ -110,11 +110,11 @@ function katPlanlariniCiz() {
     const toplam = adlar.reduce((t, k) => t + katAlani(katlar[k]), 0);
     kutu.innerHTML = `
       <div class="kat-sekmeler" role="tablist">
-        ${adlar.map((k, i) => `<button role="tab" aria-selected="${i === 0}" data-kat="${k}">${k} · ${katAlani(katlar[k])} m²</button>`).join("")}
+        ${adlar.map((k, i) => `<button role="tab" aria-selected="${i === 0}" data-kat="${k}">${k}, ${katAlani(katlar[k])} m²</button>`).join("")}
       </div>
       <div class="kat-cizim">${katSvg(katlar[adlar[0]])}</div>
       <p class="kat-toplam">Toplam kapalı alan: <strong>${toplam} m²</strong>
-         ${toplam === VILLA_TIPLERI[tip].kapali ? "" : " ⚠️ veri.js ile uyuşmuyor"}</p>`;
+         ${toplam === VILLA_TIPLERI[tip].kapali ? "" : " (Uyarı: veri.js ile uyuşmuyor)"}</p>`;
     kutu.querySelectorAll(".kat-sekmeler button").forEach((d) =>
       d.addEventListener("click", () => {
         kutu.querySelectorAll(".kat-sekmeler button").forEach((b) => b.setAttribute("aria-selected", String(b === d)));

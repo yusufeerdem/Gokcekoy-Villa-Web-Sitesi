@@ -108,7 +108,7 @@ function satisPlaniniCiz() {
     <path d="M330 436 C 420 425, 520 440, 600 452 L 590 462 C 510 452, 420 440, 335 446 Z" fill="#E9E2D3"/>
     <line x1="470" y1="440" x2="470" y2="500" stroke="#8A6A4A" stroke-width="6"/>
     <text x="490" y="498" class="plan-yer">İskele</text>
-    <text x="40" y="490" class="plan-yer">EGE DENİZİ</text>
+    <text x="40" y="490" class="plan-yer">Ege Denizi</text>
     <text x="370" y="472" class="plan-yer">Özel plaj</text>
     <path d="M30 175 C 300 165, 700 165, 970 175 M30 285 C 300 275, 700 275, 970 285" stroke="#F3F4F2" stroke-width="10" fill="none" opacity=".8"/>`;
 
@@ -118,11 +118,11 @@ function satisPlaniniCiz() {
     liste.forEach((v, i) => {
       const x = 30 + i * (sira.w + bosluk);
       s += `<g class="parsel ${v.durum}" data-no="${v.no}" tabindex="0" role="button" aria-label="${v.no} ${VILLA_TIPLERI[tip].ad} ${DURUM_ADLARI[v.durum]}">
-              <rect x="${x}" y="${sira.y}" width="${sira.w}" height="${sira.h}" rx="4"/>
+              <rect x="${x}" y="${sira.y}" width="${sira.w}" height="${sira.h}" />
               <text x="${x + sira.w / 2}" y="${sira.y + sira.h / 2 + 6}">${v.no}</text>
             </g>`;
     });
-    s += `<text x="${W - 30}" y="${sira.y - 10}" class="plan-sira">${VILLA_TIPLERI[tip].ad.toUpperCase()}</text>`;
+    s += `<text x="${W - 30}" y="${sira.y - 10}" class="plan-sira">${VILLA_TIPLERI[tip].ad}</text>`;
   }
   yer.innerHTML = s + "</svg>";
 

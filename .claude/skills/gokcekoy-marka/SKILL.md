@@ -35,6 +35,12 @@ Bu tablolar dışında rakam uydurma; yeni bilgi gerekirse kullanıcıya sor.
 | Zeytin | `#6E6F4C` | Tek vurgu rengi, "rezerve" durumu; az kullan |
 | Taş | `#CFCAC0` | İnce çizgiler, "satıldı" durumu |
 
+**Onaylı tonlar** (paletin türevleri; yalnızca belirtilen yerlerde):
+- Gri metin `#5B666C`: ikincil metinler (Mürekkep'in açık tonu, kireç zeminde kontrast 5,6:1)
+- Açık zeytin `#A9AA80`: koyu zeminde "rezerve" durumu
+- Harita ve plan tonları: kara `#E6E7E1`, deniz `#B9CDD4`, kum `#E9E2D3`, teras `#ECEBE6`, bahçe `#D9DACB`, iskele `#8A6A4A`
+- Form hata rengi `#9C4A2F`
+
 Kullanma: krem zemin + kiremit vurgu (şablon görünümü verir), gölgeli yuvarlak kartlar, emojiler.
 
 ## 3. Yazı tipleri

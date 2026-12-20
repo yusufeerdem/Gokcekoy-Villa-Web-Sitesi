@@ -38,7 +38,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   Bir menü bağlantısı değişirse tek yerde değiştirilir.
 - Aktif sayfanın menü bağlantısı vurgulanır.
 - Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, `css/fontlar.css`, `css/ortak.css`.
-- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=8`). Bu dosyalardan biri değişince
+- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=9`). Bu dosyalardan biri değişince
   numara tüm sayfalarda bir artırılır; böylece ziyaretçilerin tarayıcısı eski kopyayı kullanmaz.
 
 ## Veri ve satış durumu
@@ -48,7 +48,8 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Durum renkleri: satışta = Ege (#1F4E66), rezerve = zeytin (#6E6F4C), satıldı = taş (#CFCAC0).
 
 ## Performans
-- Listelerde ve galeride `img/kucuk/`, büyük görünümde `img/buyuk/` kullanılır.
+- Listelerde ve galeride `img/kucuk/`, büyük görünümde `img/buyuk/` kullanılır. Ekranın yarısından
+  geniş görünen karolarda (ana sayfa vitrinindeki büyük karolar, galerideki geniş kareler) `img/buyuk/` kullanılabilir.
 - Görseller JPEG, ilk ekrandaki görsel hariç hepsinde `loading="lazy"`.
 - Ana sayfa arka plan videosu sessiz, döngülü, 10 sn'yi geçmez ve 4 MB'tan küçüktür;
   telefonda `poster` görseli gösterilir.
@@ -68,6 +69,8 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ## Kod kuralları
 - Saf HTML, CSS, JavaScript; framework ve kütüphane yok
 - Kod içi yorumlar ve sınıf adları Türkçe (ör. `.villa-karti`)
+- Proje rakamları HTML'de `data-proje="villaSayisi"` gibi alanlarla yazılır; `ortak.js` bunları `PROJE`'den doldurur
+- Her değişiklikten sonra `gokcekoy-denetci` ajanıyla denetim yapılır; ❌ maddeler düzeltilmeden yayınlanmaz
 - Her görselde anlamlı `alt` metni
 - Her adımdan sonra ne yapıldığını kullanıcıya **sade bir dille, öğretir gibi** anlat
 
