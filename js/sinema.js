@@ -31,12 +31,14 @@
   // f kesirli bir kare numarasıdır (ör. 41.6): 41. kare çizilir, üstüne 42. kare %60 saydamlıkla bindirilir.
   // Böylece kare atlaması hissedilmez, geçiş yumuşak olur.
   const hazir = (i) => kareler[i] && kareler[i].complete && kareler[i].naturalWidth;
+  // Fare kayması (yalnızca fareli cihazlarda): görüntü fareye göre birkaç piksel kayar, derinlik hissi verir
+  let fareX = 0, fareY = 0, hedefFareX = 0, hedefFareY = 0;
   function kareCiz(img, alfa) {
     const W = tuval.width, H = tuval.height;
-    const olcek = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const olcek = Math.max(W / img.naturalWidth, H / img.naturalHeight) * 1.04;   // kayma payı için %4 büyük
     const w = img.naturalWidth * olcek, h = img.naturalHeight * olcek;
     ctx.globalAlpha = alfa;
-    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    ctx.drawImage(img, (W - w) / 2 + fareX * W * 0.015, (H - h) / 2 + fareY * H * 0.015, w, h);
     ctx.globalAlpha = 1;
   }
   let sonCizilen = -1;
@@ -74,17 +76,28 @@
       s.inert = gizli;   // görünmeyen sahnedeki düğmeler klavye odağı almaz
     });
   }
+  // Boşta hareket: kullanıcı henüz kaydırmadıysa kamera ilk birkaç kare boyunca çok yavaş ilerler
+  // (sayfanın durağan bir fotoğraf değil, video olduğu hemen anlaşılır)
+  let bosta = 0, kaydirdi = false;
+  const BOSTA_SINIR = 0.07;   // en fazla kare dizisinin %7'si kadar
   function dongu() {
-    simdiki += (hedef - simdiki) * 0.14;
-    if (Math.abs(hedef - simdiki) < 0.0005) simdiki = hedef;
-    ciz(simdiki * (KARE_SAYISI - 1));
-    yazilariGuncelle(simdiki);
-    if (simdiki !== hedef) requestAnimationFrame(dongu); else calisiyor = false;
+    if (!kaydirdi && hedef === 0 && bosta < BOSTA_SINIR) bosta = Math.min(BOSTA_SINIR, bosta + 0.00012);
+    const gercekHedef = Math.max(hedef, kaydirdi ? 0 : bosta);
+    simdiki += (gercekHedef - simdiki) * 0.14;
+    if (Math.abs(gercekHedef - simdiki) < 0.0005) simdiki = gercekHedef;
+    fareX += (hedefFareX - fareX) * 0.06; fareY += (hedefFareY - fareY) * 0.06;
+    ciz(simdiki * (KARE_SAYISI - 1), true);
+    yazilariGuncelle(hedef);
+    const fareDurdu = Math.abs(hedefFareX - fareX) < 0.001 && Math.abs(hedefFareY - fareY) < 0.001;
+    const bostaBitti = kaydirdi || bosta >= BOSTA_SINIR;
+    if (simdiki !== gercekHedef || !fareDurdu || !bostaBitti) requestAnimationFrame(dongu); else calisiyor = false;
   }
+  function donguyuBaslat() { if (!calisiyor) { calisiyor = true; requestAnimationFrame(dongu); } }
   function guncelle() {
     if (azHareket) return;
     hedef = ilerleme();
-    if (!calisiyor) { calisiyor = true; requestAnimationFrame(dongu); }
+    if (hedef > 0.002) kaydirdi = true;
+    donguyuBaslat();
   }
   function kaydirildi() { guncelle(); }
 
@@ -98,7 +111,13 @@
     kareler[i] = img;
   }
   yukle(0);
-  kareler[0].onload = () => { boyutla(); ciz(simdiki * (KARE_SAYISI - 1), true); };
+  kareler[0].onload = () => {
+    boyutla(); ciz(simdiki * (KARE_SAYISI - 1), true);
+    requestAnimationFrame(() => document.documentElement.classList.add("sinema-hazir"));   // açılış animasyonu başlar
+    if (!azHareket) setTimeout(donguyuBaslat, 1200);   // açılıştan sonra boşta hareket
+  };
+  // İlk kare çok geç gelirse açılışı bekletme
+  setTimeout(() => document.documentElement.classList.add("sinema-hazir"), 2500);
   kareler[0].onerror = guncelle;   // kare gelmese de yazılar görünsün
 
   if (azHareket) {
@@ -118,6 +137,14 @@
   })();
 
   window.addEventListener("scroll", kaydirildi, { passive: true });
+  // Fareli cihazlarda fare konumunu izle
+  if (matchMedia("(pointer: fine)").matches) {
+    bolum.addEventListener("mousemove", (e) => {
+      hedefFareX = e.clientX / window.innerWidth - 0.5;
+      hedefFareY = e.clientY / window.innerHeight - 0.5;
+      donguyuBaslat();
+    });
+  }
   let sonGenislik = window.innerWidth;
   window.addEventListener("resize", () => { if (window.innerWidth !== sonGenislik) { sonGenislik = window.innerWidth; boyutla(); } });
 })();

@@ -7,8 +7,12 @@
   <meta name="description" content="Ege kıyısında 24 villadan oluşan hayali Gökçekoy Villaları projesi.">
   <meta name="theme-color" content="#10212B">
   <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fontlar.css?v=15">
-  <link rel="stylesheet" href="css/ortak.css?v=15">
+  <script>
+    // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
+    document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
+  </script>
+  <link rel="stylesheet" href="css/fontlar.css?v=16">
+  <link rel="stylesheet" href="css/ortak.css?v=16">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -22,7 +26,7 @@
     <div class="kapsayici sinema-yazilar">
       <div class="sinema-yazi" data-bas="-1" data-son="0.2">
         <p class="basi-ust">Ege kıyısında <span data-proje="villaSayisi">24</span> villa, <span data-proje="teslim">2028</span> teslim</p>
-        <h1>Denizin en sakin hâli.</h1>
+        <h1><span class="satir-kap"><span class="satir">Denizin en</span></span> <span class="satir-kap"><span class="satir">sakin hâli.</span></span></h1>
         <p class="kaydir-ipucu" aria-hidden="true">Koyu keşfetmek için kaydırın</p>
       </div>
       <div class="sinema-yazi" data-bas="0.24" data-son="0.44">
@@ -164,12 +168,12 @@
 </script>
 </main>
 <footer data-ortak="alt"></footer>
-<script src="js/supabase.js?v=15"></script>
-<script src="js/veri.js?v=15"></script>
-<script src="js/ortak.js?v=15"></script>
-<script src="js/villalar.js?v=15"></script>
-<script src="js/sinema.js?v=15"></script>
-<script src="js/hareket.js?v=15"></script>
-<script src="js/canli.js?v=15"></script>
+<script src="js/supabase.js?v=16"></script>
+<script src="js/veri.js?v=16"></script>
+<script src="js/ortak.js?v=16"></script>
+<script src="js/villalar.js?v=16"></script>
+<script src="js/sinema.js?v=16"></script>
+<script src="js/hareket.js?v=16"></script>
+<script src="js/canli.js?v=16"></script>
 </body>
 </html>

@@ -377,7 +377,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   background: linear-gradient(180deg, rgba(16,33,43,.55) 0%, rgba(16,33,43,0) 25%, rgba(16,33,43,.1) 40%, rgba(16,33,43,.88) 100%); }
 .sinema-yazilar { position: absolute; left: 0; right: 0; bottom: 0; top: 0; margin: 0 auto; }
 .sinema-yazi { position: absolute; left: 0; right: 0; bottom: clamp(56px, 11vh, 120px); opacity: 0; will-change: opacity, transform; }
-.sinema-yazi h1 { font-size: clamp(56px, 11vw, 168px); max-width: 11ch; }
+.sinema-yazi h1 { font-size: clamp(56px, 8.4vw, 132px); max-width: 11ch; }
 .sinema-buyuk { font-family: var(--baslik); font-size: clamp(40px, 7vw, 104px); line-height: 1.02; letter-spacing: -.02em; max-width: 13ch; }
 .sinema-kucuk { font-size: clamp(16px, 1.5vw, 19px); max-width: 42ch; margin-top: 18px; opacity: .88; }
 .kaydir-ipucu { margin-top: 28px; font-size: 14px; opacity: .75; display: flex; align-items: center; gap: 12px; }
@@ -501,3 +501,16 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .kapanis-ic { position: relative; z-index: 1; padding: 0 0 clamp(64px, 12vh, 120px); }
 .kapanis h2 { font-size: clamp(52px, 10vw, 150px); max-width: 11ch; }
 .kapanis p { max-width: 44ch; margin-top: 20px; opacity: .9; }
+
+/* ---------- Sinematik giriş: açılış anı ---------- */
+/* Sayfa koyu başlar; ilk kare gelince görüntü uzaklaşarak belirir, başlık satır satır yükselir, menü iner */
+.hareketli .sinema canvas { opacity: 0; transform: scale(1.12); transition: opacity 1.4s ease, transform 2.6s cubic-bezier(.2,.7,.1,1); }
+.hareketli.sinema-hazir .sinema canvas { opacity: 1; transform: none; }
+.hareketli .sinema .basi-ust, .hareketli .sinema h1 .satir, .hareketli .sinema .kaydir-ipucu { display: block; opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.1,1); }
+.hareketli .sinema h1 .satir-kap { display: block; overflow: hidden; padding-bottom: .06em; }
+.hareketli .sinema h1 .satir { transform: translateY(105%); opacity: 1; }
+.hareketli.sinema-hazir .sinema .basi-ust { opacity: .85; transform: none; transition-delay: .5s; }
+.hareketli.sinema-hazir .sinema h1 .satir { transform: none; }
+.hareketli.sinema-hazir .sinema h1 .satir-kap:nth-child(1) .satir { transition-delay: .7s; }
+.hareketli.sinema-hazir .sinema h1 .satir-kap:nth-child(2) .satir { transition-delay: .85s; }
+.hareketli.sinema-hazir .sinema .kaydir-ipucu { opacity: .75; transform: none; transition-delay: 1.4s; }
