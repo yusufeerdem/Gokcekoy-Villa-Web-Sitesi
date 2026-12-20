@@ -1,0 +1,3 @@
+# Ham kaynaklar (klipler, PNG görseller, sesler) çok büyük olduğu için depoya konmaz
+video-uretim/kaynak/
+*.gecici.mp4
