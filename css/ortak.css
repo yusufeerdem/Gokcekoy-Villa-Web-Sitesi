@@ -18,7 +18,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { font-family: var(--govde); font-weight: 300; font-size: 17px; line-height: 1.7; color: var(--murekkep); background: var(--kirec); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--govde); font-weight: 400; font-size: 17px; line-height: 1.7; color: var(--murekkep); background: var(--kirec); -webkit-font-smoothing: antialiased; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { font-family: var(--baslik); font-weight: 400; line-height: 1.04; letter-spacing: -.02em; }
@@ -33,7 +33,7 @@ strong, b { font-weight: 500; }
 .kapsayici.dar { width: min(1000px, 100% - 48px); }
 
 /* ---------- Bağlantı ve buton ---------- */
-.dugme { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 30px; font: 400 15px var(--govde);
+.dugme { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 30px; font: 500 15px var(--govde);
   letter-spacing: .02em; border: 1px solid transparent; cursor: pointer; transition: background .25s, color .25s; }
 .dugme-koyu { background: var(--murekkep); color: var(--kirec); }
 .dugme-koyu:hover { background: var(--ege); }
@@ -50,9 +50,9 @@ strong, b { font-weight: 500; }
 .ust-menu.dolu, .ust-menu.menu-acik { background: var(--murekkep); }
 .ust-menu-ic { display: flex; align-items: center; justify-content: space-between; height: 84px; }
 .logo { font-family: var(--baslik); font-size: 28px; letter-spacing: -.01em; }
-.logo span { font-family: var(--govde); font-size: 15px; font-weight: 300; margin-left: 8px; opacity: .75; letter-spacing: .02em; }
-.menu { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 400; }
-.menu a:not(.dugme) { opacity: .78; transition: opacity .2s; position: relative; }
+.logo span { font-family: var(--govde); font-size: 16px; font-weight: 500; margin-left: 8px; opacity: .9; letter-spacing: .02em; }
+.menu { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 500; }
+.menu a:not(.dugme) { opacity: .88; transition: opacity .2s; position: relative; }
 .menu a:not(.dugme):hover, .menu a.aktif { opacity: 1; }
 .menu a.aktif::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; }
 .menu .dugme { border-color: rgba(243, 244, 242, .6); color: var(--kirec); padding: 10px 20px; }
