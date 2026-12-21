@@ -12,29 +12,51 @@
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add(azHareket ? "hareketsiz" : "hareketli");
 
-  // ---------- 6. Gökçekoy'da bir gün ----------
+  // ---------- 6. Gökçekoy'da bir gün (video) ----------
+  // Video altı sahneden oluşur; sahne i'ye geçiş i*3. saniyede başlar, i*3+0.5'te yarılanır (araclar/gunluk_video.sh). Videonun anına göre
+  // saat, saat düğmeleri ve altındaki yazı değişir. Saat düğmesi videoyu o sahneye götürür.
+  // Video yalnızca ekrandayken oynar; "Durdur" ile durdurulur. Hareket azaltma tercihinde kendiliğinden oynamaz.
   const gunluk = document.getElementById("gunluk");
   if (gunluk) {
-    const gorseller = [...gunluk.querySelectorAll(".gunluk-gorseller img")];
-    const adimlar = [...gunluk.querySelectorAll(".gunluk-adimlar li")];
+    const video = gunluk.querySelector(".gunluk-video");
     const saat = document.getElementById("gunlukSaat");
+    const durDugme = document.getElementById("gunlukDur");
+    const adimlar = [...gunluk.querySelectorAll(".gunluk-adimlar li")];
+    const saatDugmeleri = [...gunluk.querySelectorAll(".gunluk-saatler button")];
+    const SAHNE = 3;
+    let aktif = -1, kullaniciDurdurdu = azHareket;
     const goster = (i) => {
-      gorseller.forEach((g, j) => g.classList.toggle("aktif", j === i));
+      if (i === aktif) return;
+      aktif = i;
       adimlar.forEach((a, j) => a.classList.toggle("aktif", j === i));
+      saatDugmeleri.forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
       saat.textContent = adimlar[i].dataset.saat;
     };
-    // Etkin adım, üstü ekranın belirli bir çizgisini geçmiş son adımdır (hızlı kaydırmada adım atlanmaz)
-    let gunlukAktif = -1, gunlukBekliyor = false;
-    const gunlukGuncelle = () => {
-      gunlukBekliyor = false;
-      const cizgi = innerHeight * (innerWidth >= 1100 ? 0.5 : 0.74);
-      let i = 0;
-      adimlar.forEach((a, j) => { if (a.getBoundingClientRect().top < cizgi) i = j; });
-      if (i !== gunlukAktif) { gunlukAktif = i; goster(i); }
+    const anlikAdim = () => Math.max(0, Math.min(adimlar.length - 1, Math.floor((video.currentTime - 0.5) / SAHNE)));
+    video.addEventListener("timeupdate", () => goster(anlikAdim()));
+    // timeupdate seyrek gelir; oynarken her karede kontrol et ki yazı sahneyle aynı anda değişsin
+    const izle = () => { if (!video.paused) { goster(anlikAdim()); requestAnimationFrame(izle); } };
+    video.addEventListener("play", () => requestAnimationFrame(izle));
+    const durumYaz = () => {
+      durDugme.textContent = video.paused ? "Oynat" : "Durdur";
     };
-    addEventListener("scroll", () => { if (!gunlukBekliyor) { gunlukBekliyor = true; requestAnimationFrame(gunlukGuncelle); } }, { passive: true });
+    video.addEventListener("play", durumYaz);
+    video.addEventListener("pause", durumYaz);
+    durDugme.addEventListener("click", () => {
+      if (video.paused) { kullaniciDurdurdu = false; video.play().catch(() => {}); }
+      else { kullaniciDurdurdu = true; video.pause(); }
+    });
+    saatDugmeleri.forEach((d, i) => d.addEventListener("click", () => {
+      video.currentTime = i ? i * SAHNE + 1 : 0;   // geçiş bitmiş, sahne tam görünür
+      goster(i);
+      if (!kullaniciDurdurdu) video.play().catch(() => {});
+    }));
+    new IntersectionObserver(([k]) => {
+      if (k.isIntersecting && !kullaniciDurdurdu) { video.preload = "auto"; video.play().catch(() => {}); }
+      else if (!k.isIntersecting) video.pause();
+    }, { threshold: 0.35 }).observe(video);
     goster(0);
-    gunlukGuncelle();
+    durumYaz();
   }
 
   // ---------- 7. Tanıtım filmi kartı ----------

@@ -24,6 +24,11 @@ function menuyuOlustur() {
     `<a href="${m.dosya}"${m.dosya === aktifSayfa ? ' class="aktif" aria-current="page"' : ""}>${m.ad}</a>`
   ).join("");
   yer.className = "ust-menu";
+  // Ana sayfada logo yalnızca "Gökçekoy": kıyı yazı tipiyle, geniş aralıklı büyük harfler
+  const anaSayfa = aktifSayfa === "index.html";
+  const logo = anaSayfa
+    ? `<a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a>`
+    : `<a href="index.html" class="logo">Gökçekoy <span>villaları</span></a>`;
   const ok = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>`;
   const tamListe = MENU.map((m, i) =>
     `<li style="--sira:${i}"><a href="${m.dosya}"${m.dosya === aktifSayfa ? ' class="aktif" aria-current="page"' : ""}>` +
@@ -32,7 +37,7 @@ function menuyuOlustur() {
   const satista = sayac("satista");
   yer.innerHTML = `
     <div class="kapsayici ust-menu-ic">
-      <a href="index.html" class="logo">Gökçekoy <span>villaları</span></a>
+      ${logo}
       <button class="menu-dugme" type="button" aria-controls="tamMenu" aria-expanded="false">
         <span class="menu-dugme-yazi">Menü</span><span class="menu-cizgiler" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
@@ -41,7 +46,7 @@ function menuyuOlustur() {
     <div class="tam-menu" id="tamMenu" role="dialog" aria-modal="true" aria-label="Menü" hidden>
       <div class="kapsayici tam-menu-ic">
         <div class="tam-menu-ust">
-          <a href="index.html" class="logo">Gökçekoy <span>villaları</span></a>
+          ${logo}
           <button class="tam-menu-kapat" type="button"><span aria-hidden="true" class="kapat-isaret"></span>Kapat</button>
         </div>
         <p class="tam-menu-durum"><b aria-hidden="true"></b><span id="menuDurum">${VILLALAR.length} villanın ${satista} tanesi satışta</span></p>

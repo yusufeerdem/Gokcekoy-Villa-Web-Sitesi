@@ -469,33 +469,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .gunluk-ust { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
 .gunluk-ust h2 { font-size: clamp(40px, 6vw, 88px); }
 .gunluk-ust p { color: var(--gri); max-width: 34ch; }
-.gunluk-izgara { display: grid; gap: 0; }
-/* Telefon: fotoğraf ekranın üst yarısında sabit, saat adımları altında akar */
-.gunluk-gorseller { display: block; position: sticky; top: 64px; height: 46vh; height: 46svh; overflow: hidden; background: var(--murekkep); z-index: 1; }
-.gunluk-gorseller img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .8s ease, transform 6s ease-out; }
-.gunluk-gorseller img.aktif { opacity: 1; transform: scale(1); }
-.gunluk-gorseller::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,33,43,0) 55%, rgba(16,33,43,.65) 100%); pointer-events: none; }
-.gunluk-saat { position: absolute; left: 20px; bottom: 14px; z-index: 1; color: var(--kirec); font-family: var(--baslik); font-weight: var(--baslik-agirlik); font-size: clamp(48px, 12vw, 96px); line-height: 1; }
-.gunluk-adimlar { list-style: none; margin: 0; padding: 0; }
-.gunluk-adimlar li { display: grid; gap: 10px; align-content: center; min-height: 48vh; min-height: 48svh; opacity: .35; transition: opacity .5s; }
-.gunluk-adimlar li.aktif { opacity: 1; }
-.gunluk-adimlar li:last-child { min-height: 64svh; align-content: start; padding-top: 8svh; }
-@media (min-width: 1100px) { .gunluk-adimlar li:last-child { min-height: 70vh; align-content: center; padding-top: 0; } }
-.gunluk-adimlar li img { display: none; }
-.gunluk-adimlar li::before { content: attr(data-saat); font-size: 16px; color: var(--gri); }
-.gunluk-adimlar h3 { font-size: clamp(28px, 3vw, 40px); }
-.gunluk-adimlar p { color: var(--gri); max-width: 38ch; }
-@media (min-width: 1100px) {
-  .gunluk-izgara { grid-template-columns: 7fr 5fr; gap: 72px; align-items: start; }
-  .gunluk-gorseller { top: 15vh; height: 70vh; }
-  .gunluk-saat { left: 28px; bottom: 20px; font-size: clamp(56px, 6vw, 96px); }
-  .gunluk-adimlar li { min-height: 70vh; opacity: .45; }
-  .gunluk-adimlar li::before { font-size: 22px; font-family: var(--govde); }
-}
-/* Hareket azaltma: görsel sabit kalmaz, adımlar tam görünür ve kendi fotoğraflarıyla alt alta */
-.hareketsiz .gunluk-gorseller { display: none; }
-.hareketsiz .gunluk-adimlar li { opacity: 1; min-height: 0; margin-bottom: 48px; }
-.hareketsiz .gunluk-adimlar li img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* ---------- Malzemeler (paralaks) ---------- */
 .malzeme-bolum { background: var(--kirec); }
@@ -662,10 +635,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .malzeme-bolum.gun-bolum { padding: 72px 0 40px; }
 .gunluk { padding-top: 64px; }
 .alacakaranlik { height: 64vh; height: 64svh; }
-/* Telefonda saat zaten fotoğrafın üstünde büyük yazıyor; adımların küçük saat etiketi tekrar olmasın */
-.hareketli .gunluk-adimlar li::before { display: none; }
-.hareketli .gunluk-adimlar li { min-height: 40vh; min-height: 40svh; }
-.hareketli .gunluk-adimlar li:last-child { min-height: 54svh; padding-top: 4svh; }
 @media (min-width: 760px) {
   .manifesto-bolum { padding: 120px 0 56px; }
   .canli-plan-bolum { padding: 56px 0 48px; }
@@ -674,9 +643,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 }
 @media (min-width: 1100px) {
   .alacakaranlik { height: 80vh; }
-  .hareketli .gunluk-adimlar li::before { display: block; }
-  .hareketli .gunluk-adimlar li { min-height: 70vh; }
-  .hareketli .gunluk-adimlar li:last-child { min-height: 70vh; padding-top: 0; }
 }
 
 /* ---------- Açık artırma (Villalar sayfası) ---------- */
@@ -778,14 +744,51 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 /* Telefonda 22.00 adımından sonra uzun boş alan kalmasın: son adım kısalır, alacakaranlık şeridi
    açık renkte daha kısa bekler ve hemen maviye döner */
 @media (max-width: 759px) {
-  .hareketli .gunluk-adimlar li:last-child { min-height: 0; padding: 20px 0 24px; align-content: start; }
   .gunluk { padding-bottom: 8px; }
   .alacakaranlik { height: 50svh; background: linear-gradient(to bottom, var(--gun-zemin, var(--kirec)) 0%, var(--tas) 10%, color-mix(in srgb, var(--tas) 45%, var(--ege)) 30%, var(--ege) 58%, var(--murekkep) 100%); }
 }
 /* Tablette de 22.00'dan sonra uzun boşluk kalmasın */
 @media (min-width: 760px) and (max-width: 1099px) {
-  .hareketli .gunluk-adimlar li:last-child { min-height: 36vh; }
   .gunluk { padding-bottom: 24px; }
 }
 /* Dar telefonda plan üstündeki numara etiketleri sayfayı yana taşırmasın */
 .canli-plan-bolum { overflow-x: clip; }
+
+/* ---------- Gökçekoy'da bir gün: video ----------
+   Altı sahnelik video; köşede o anın saati, altında saat düğmeleri ve sahnenin yazısı. */
+.gunluk-cerceve { position: relative; aspect-ratio: 16 / 9; background: var(--murekkep); overflow: hidden; }
+.gunluk-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gunluk-cerceve::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,33,43,0) 55%, rgba(16,33,43,.6) 100%); pointer-events: none; }
+.gunluk-saat { position: absolute; left: clamp(16px, 3vw, 32px); bottom: clamp(12px, 2.4vw, 26px); z-index: 1; margin: 0; color: var(--kirec);
+  font: var(--baslik-agirlik) clamp(40px, 7vw, 104px)/1 var(--baslik); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.gunluk-dur { position: absolute; right: clamp(12px, 2vw, 24px); bottom: clamp(12px, 2vw, 24px); z-index: 1; min-height: 40px; padding: 0 16px;
+  background: rgba(16,33,43,.45); color: var(--kirec); border: 1px solid rgba(243,244,242,.5); font: 500 14px var(--govde); cursor: pointer; }
+.gunluk-dur:hover { background: var(--kirec); color: var(--murekkep); }
+.gunluk-saatler { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid rgba(16,33,43,.14); }
+.gunluk-saatler button { position: relative; min-height: 48px; padding: 14px 0 12px; background: none; border: 0; color: var(--gri);
+  font: 500 15px var(--govde); font-variant-numeric: tabular-nums; cursor: pointer; transition: color .3s; }
+.gunluk-saatler button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--murekkep);
+  transform: scaleX(0); transition: transform .5s cubic-bezier(.2,.7,.1,1); }
+.gunluk-saatler button[aria-current="true"] { color: var(--murekkep); }
+.gunluk-saatler button[aria-current="true"]::after { transform: none; }
+.gunluk-adimlar { list-style: none; margin: 0; padding: 0; display: grid; }
+.gunluk-adimlar li { grid-area: 1 / 1; padding-top: 28px; display: grid; gap: 10px; align-content: start; }
+.gunluk-adimlar h3 { font-size: clamp(28px, 3vw, 40px); }
+.gunluk-adimlar p { color: var(--gri); max-width: 46ch; }
+/* Hareketli görünüm: yalnızca o anki sahnenin yazısı, yumuşak geçişle */
+.hareketli .gunluk-adimlar li { opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.1,1), visibility 0s .5s; }
+.hareketli .gunluk-adimlar li.aktif { opacity: 1; transform: none; visibility: visible; transition-delay: .1s, .1s, 0s; }
+/* Hareket azaltma: video kendiliğinden oynamaz, tüm saatlerin yazıları alt alta görünür */
+.hareketsiz .gunluk-adimlar li { grid-area: auto; }
+.hareketsiz .gunluk-adimlar li::before { content: attr(data-saat); color: var(--gri); font-size: 15px; }
+.gunluk { padding-bottom: clamp(48px, 8vh, 96px); }
+@media (max-width: 759px) {
+  .gunluk-saatler button { font-size: 13px; }
+  .gunluk-adimlar li { padding-top: 22px; }
+  .gunluk { padding-bottom: 40px; }
+}
+/* Ana sayfa logosu: kıyı yazı tipi, geniş aralıklı büyük harfler */
+.logo-kiyi { font-family: "Marcellus", var(--baslik); font-weight: 400; text-transform: uppercase; letter-spacing: .32em; font-size: 22px; margin-right: -.32em; }
+@media (max-width: 759px) { .logo-kiyi { font-size: 19px; letter-spacing: .28em; } }
+/* Geniş ekranda video ekran yüksekliğini aşmasın: genişlik yüksekliğe göre sınırlanır */
+@media (min-width: 760px) { .gunluk-video-alani.kapsayici { width: min(100% - 80px, 1280px, 76vh * 16 / 9); } }

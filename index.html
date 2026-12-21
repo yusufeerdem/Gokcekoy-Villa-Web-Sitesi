@@ -11,8 +11,8 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
-  <link rel="stylesheet" href="css/fontlar.css?v=28">
-  <link rel="stylesheet" href="css/ortak.css?v=32">
+  <link rel="stylesheet" href="css/fontlar.css?v=29">
+  <link rel="stylesheet" href="css/ortak.css?v=35">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -121,23 +121,23 @@
     <h2 id="gunlukBaslik" data-satir>Gökçekoy'da bir gün</h2>
     <p>Sabahın ilk ışığından gece yıldızlarına, koyda bir günün akışı.</p>
   </div>
-  <div class="kapsayici gunluk-izgara">
-    <div class="gunluk-gorseller" aria-hidden="true">
-      <img decoding="async" src="img/buyuk/ic-03.jpg" alt="" class="aktif">
-      <img decoding="async" src="img/buyuk/ic-05.jpg" alt="" loading="lazy">
-      <img decoding="async" src="img/buyuk/sahil-01.jpg" alt="" loading="lazy">
-      <img decoding="async" src="img/buyuk/havuz-02.jpg" alt="" loading="lazy">
-      <img decoding="async" src="img/buyuk/sahil-03.jpg" alt="" loading="lazy">
-      <img decoding="async" src="img/buyuk/gece-02.jpg" alt="" loading="lazy">
-      <p class="gunluk-saat" id="gunlukSaat">07.00</p>
+  <div class="kapsayici gunluk-video-alani">
+    <div class="gunluk-cerceve">
+      <video class="gunluk-video" src="video/gunluk.mp4" poster="img/gunluk-kapak.jpg" muted playsinline loop preload="metadata"
+        aria-label="Gökçekoy'da bir gün: sabahtan geceye altı sahne"></video>
+      <p class="gunluk-saat" id="gunlukSaat" aria-hidden="true">07.00</p>
+      <button class="gunluk-dur" type="button" id="gunlukDur">Durdur</button>
+    </div>
+    <div class="gunluk-saatler" role="group" aria-label="Saate git">
+      <button type="button" data-adim="0">07.00</button><button type="button" data-adim="1">09.30</button><button type="button" data-adim="2">12.00</button><button type="button" data-adim="3">16.00</button><button type="button" data-adim="4">19.30</button><button type="button" data-adim="5">22.00</button>
     </div>
     <ol class="gunluk-adimlar">
-      <li data-saat="07.00"><img decoding="async" src="img/kucuk/ic-03.jpg" alt="Gün doğumunda deniz manzaralı yatak odası" loading="lazy"><h3>Gün doğumu</h3><p>Güneş koyun ardından doğar; ilk ışık keten perdelerden yatak odasına süzülür.</p></li>
-      <li data-saat="09.30"><img decoding="async" src="img/kucuk/ic-05.jpg" alt="Pergola altında kahvaltı masası" loading="lazy"><h3>Pergolada kahvaltı</h3><p>Meşe pergolanın gölgesinde, begonvillerin altında uzun bir sofra.</p></li>
-      <li data-saat="12.00"><img decoding="async" src="img/kucuk/sahil-01.jpg" alt="Zeytinlerle çevrili özel plaj" loading="lazy"><h3>Plaja inen taş yol</h3><p>Zeytinlerin arasından birkaç dakikalık yürüyüş; turkuaz su, sakin bir kumsal.</p></li>
-      <li data-saat="16.00"><img decoding="async" src="img/kucuk/havuz-02.jpg" alt="Şezlonglu havuz başı" loading="lazy"><h3>Havuz başı</h3><p>Öğleden sonra rüzgâr diner; ufukla birleşen havuzda yavaş bir saat.</p></li>
-      <li data-saat="19.30"><img decoding="async" src="img/kucuk/sahil-03.jpg" alt="Gün batımında taş yol ve villalar" loading="lazy"><h3>Gün batımı</h3><p>Güneş karşı yamaca iner; taş duvarlar önce altın, sonra pembe olur.</p></li>
-      <li data-saat="22.00"><img decoding="async" src="img/kucuk/gece-02.jpg" alt="Yıldızların altında akşam yemeği" loading="lazy"><h3>Yıldızların altında</h3><p>Alçak ve sıcak ışıklar yalnızca yolu gösterir; gökyüzü karanlık kalır.</p></li>
+      <li data-saat="07.00"><h3>Gün doğumu</h3><p>Güneş koyun ardından doğar; ilk ışık keten perdelerden yatak odasına süzülür.</p></li>
+      <li data-saat="09.30"><h3>Pergolada kahvaltı</h3><p>Meşe pergolanın gölgesinde, begonvillerin altında uzun bir sofra.</p></li>
+      <li data-saat="12.00"><h3>Plaja inen taş yol</h3><p>Zeytinlerin arasından birkaç dakikalık yürüyüş; turkuaz su, sakin bir kumsal.</p></li>
+      <li data-saat="16.00"><h3>Havuz başı</h3><p>Öğleden sonra rüzgâr diner; ufukla birleşen havuzda yavaş bir saat.</p></li>
+      <li data-saat="19.30"><h3>Gün batımı</h3><p>Güneş karşı yamaca iner; taş duvarlar önce altın, sonra pembe olur.</p></li>
+      <li data-saat="22.00"><h3>Yıldızların altında</h3><p>Alçak ve sıcak ışıklar yalnızca yolu gösterir; gökyüzü karanlık kalır.</p></li>
     </ol>
   </div>
 </section>
@@ -196,11 +196,11 @@
 <footer data-ortak="alt"></footer>
 <script src="js/supabase.js?v=24"></script>
 <script src="js/veri.js?v=24"></script>
-<script src="js/ortak.js?v=29"></script>
+<script src="js/ortak.js?v=30"></script>
 <script src="js/villalar.js?v=24"></script>
 <script src="js/canliplan.js?v=24"></script>
 <script src="js/sinema.js?v=28"></script>
-<script src="js/hareket.js?v=28"></script>
+<script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>
 </html>

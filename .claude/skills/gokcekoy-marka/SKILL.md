@@ -49,6 +49,7 @@ Kullanma: krem zemin + kiremit vurgu (şablon görünümü verir), gölgeli yuva
 - Başlıklar, rakamlar, fiyatlar: 600; harf aralığı -0,045em, kelime aralığı +0,08em; satır aralığı sıkı (1,02)
 - Gövde 400; menü, buton, logo yanı 500; uzun vurgulu paragraflar (manifesto) 500
 - Büyük harfli etiket yok; başlıklar cümle düzeninde
+- Tek istisna, ana sayfa logosu: yalnızca "GÖKÇEKOY", **Marcellus** 400, büyük harf, harf aralığı .32em (diğer sayfalarda logo "Gökçekoy villaları", Plus Jakarta Sans)
 - Dosyalar sitenin kendi `fonts/` klasöründen yüklenir.
 - Büyük harfle yazılmış küçük etiketler ve "A · B · C" gibi noktalı diziler kullanılmaz; düz cümle yazılır.
 

@@ -35,7 +35,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
 ├── img/sinema/          # sinematik giriş kareleri: y/ yatay 1600 px, d/ dikey 780 px (telefon); WebP, 97'şer kare
-├── video/               # tanıtım videosu (arkaplan.mp4 eski giriş videosu, artık kullanılmıyor)
+├── video/               # tanıtım filmi; gunluk.mp4 "Gökçekoy'da bir gün" videosu (araclar/gunluk_video.sh ile üretilir; sahne i, i*3. sn)
 ├── video-uretim/        # tanıtım filmi montaj kodu (ham kaynaklar depoda yok)
 └── docs/                # README görselleri; tasarım değişince yeniden çekilir
 ```

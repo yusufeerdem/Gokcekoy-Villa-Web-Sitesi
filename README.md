@@ -93,7 +93,7 @@ Ardından skill'deki satış durumu cümlesi de güncellenir (denetçi ajan ikis
 ├── js/                            # veri, ortak parçalar, villalar, kat planları, galeri, hesaplama
 ├── fonts/                         # Plus Jakarta Sans (woff2)
 ├── img/buyuk, img/kucuk           # 20 görsel, iki boyutta
-├── video/                         # tanıtım filmi ve arka plan videosu
+├── video/                         # tanıtım filmi, "bir gün" videosu ve arka plan videosu
 ├── video-uretim/render.py         # tanıtım filmi montaj kodu
 ├── gorsel-plani.md                # 20 görselin istemleri
 └── docs/                          # README görselleri
