@@ -23,14 +23,18 @@
       adimlar.forEach((a, j) => a.classList.toggle("aktif", j === i));
       saat.textContent = adimlar[i].dataset.saat;
     };
-    const gozcu = new IntersectionObserver((kayitlar) => {
-      kayitlar.forEach((k) => { if (k.isIntersecting) goster(adimlar.indexOf(k.target)); });
-    }, {
-      // Telefonda fotoğraf üst yarıda sabit; adım, ekranın alt yarısının ortasına gelince etkinleşir
-      rootMargin: window.innerWidth >= 1100 ? "-45% 0px -45% 0px" : "-72% 0px -24% 0px",
-    });
-    adimlar.forEach((a) => gozcu.observe(a));
+    // Etkin adım, üstü ekranın belirli bir çizgisini geçmiş son adımdır (hızlı kaydırmada adım atlanmaz)
+    let gunlukAktif = -1, gunlukBekliyor = false;
+    const gunlukGuncelle = () => {
+      gunlukBekliyor = false;
+      const cizgi = innerHeight * (innerWidth >= 1100 ? 0.5 : 0.74);
+      let i = 0;
+      adimlar.forEach((a, j) => { if (a.getBoundingClientRect().top < cizgi) i = j; });
+      if (i !== gunlukAktif) { gunlukAktif = i; goster(i); }
+    };
+    addEventListener("scroll", () => { if (!gunlukBekliyor) { gunlukBekliyor = true; requestAnimationFrame(gunlukGuncelle); } }, { passive: true });
     goster(0);
+    gunlukGuncelle();
   }
 
   // ---------- 7. Tanıtım filmi kartı ----------

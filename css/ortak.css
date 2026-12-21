@@ -774,3 +774,18 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .ust-menu-ic .logo { font-size: 24px; }
   .ust-menu-ic .logo span { font-size: 14px; }
 }
+
+/* Telefonda 22.00 adımından sonra uzun boş alan kalmasın: son adım kısalır, alacakaranlık şeridi
+   açık renkte daha kısa bekler ve hemen maviye döner */
+@media (max-width: 759px) {
+  .hareketli .gunluk-adimlar li:last-child { min-height: 0; padding: 20px 0 24px; align-content: start; }
+  .gunluk { padding-bottom: 8px; }
+  .alacakaranlik { height: 50svh; background: linear-gradient(to bottom, var(--gun-zemin, var(--kirec)) 0%, var(--tas) 10%, color-mix(in srgb, var(--tas) 45%, var(--ege)) 30%, var(--ege) 58%, var(--murekkep) 100%); }
+}
+/* Tablette de 22.00'dan sonra uzun boşluk kalmasın */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .hareketli .gunluk-adimlar li:last-child { min-height: 36vh; }
+  .gunluk { padding-bottom: 24px; }
+}
+/* Dar telefonda plan üstündeki numara etiketleri sayfayı yana taşırmasın */
+.canli-plan-bolum { overflow-x: clip; }
