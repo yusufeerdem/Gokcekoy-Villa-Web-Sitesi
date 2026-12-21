@@ -28,13 +28,13 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/villalar.js       # villa kartları, satış durumu planı (SVG), karşılaştırma tablosu
 ├── js/galeri.js         # galeri filtresi ve büyük görsel penceresi
 ├── js/hesaplama.js      # taksit hesabı ve bilgi formu (?villa=V09 / ?tip=lodos adres seçimi)
-├── js/sinema.js         # ana sayfa sinematik girişi: img/sinema/ karelerini kaydırmaya göre tuvale çizer
+├── js/sinema.js         # ana sayfa sinematik girişi: drone videosu kaydırma hedefine doğru oynatılır (kare atlatılmaz)
 ├── js/hareket.js        # kaydırmaya bağlı hareketler: görsel açılımları, yatay villa şeridi
 ├── js/canli.js          # Vaziyet Satış Paneli bağlantısı: canlı satış durumu ve form talepleri
 ├── js/supabase.js       # Supabase istemci kütüphanesi (npm'den alınmış sabit kopya)
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
-├── img/sinema/          # sinematik giriş kareleri: y/ yatay 1600 px, d/ dikey 780 px (telefon); WebP, 97'şer kare
+├── img/sinema/          # sinematik giriş kaynak kareleri (y/ yatay, d/ dikey; 97'şer WebP); 001 kareleri video kapağıdır
 ├── video/               # tanıtım filmi; gunluk.mp4 "Gökçekoy'da bir gün" videosu (araclar/gunluk_video.sh ile üretilir; sahne i, i*3. sn)
 ├── video-uretim/        # tanıtım filmi montaj kodu (ham kaynaklar depoda yok)
 └── docs/                # README görselleri; tasarım değişince yeniden çekilir
@@ -62,9 +62,10 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Listelerde ve galeride `img/kucuk/`, büyük görünümde `img/buyuk/` kullanılır. Ekranın yarısından
   geniş görünen karolarda (ana sayfa vitrinindeki büyük karolar, galerideki geniş kareler) `img/buyuk/` kullanılabilir.
 - Görseller JPEG, ilk ekrandaki görsel hariç hepsinde `loading="lazy"`.
-- Sinematik giriş kareleri önce ilk kare, sonra her 6. kare, sonra aradakiler sırasıyla yüklenir;
-  dikey ekranda (telefon) dikey çekim d/, yatay ekranda y/ kullanılır; kare sayıları index.html'deki
-  data-yatay-kare / data-dikey-kare alanlarındadır. Telefonda toplam boyut 5 MB'ı geçmez.
+- Sinematik giriş iki videodur: `video/sinema-dikey.mp4` (telefon, 9:16) ve `video/sinema-yatay.mp4` (16:9).
+  img/sinema/ karelerinden 24 fps, `-g 8 -bf 0` ile üretilir (geri atlamalar hızlı olsun). Video kare kare
+  atlatılmaz; kaydırma hedefinin gerisindeyse ileri oynatılır, böylece telefonun donanım çözücüsü çalışır.
+  Telefonda video 5 MB'ı geçmez.
 - Kaynak çekimler: Higgsfield Seedance 2.6, 1080p, 8 sn, gündüzden geceye tek çekim (16:9 ve 9:16).
 - Hareket azaltma tercihi açıksa sinematik giriş ve yatay şerit hareket etmez, içerik normal akışta görünür.
 

@@ -12,16 +12,16 @@
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=35">
+  <link rel="stylesheet" href="css/ortak.css?v=36">
 </head>
 <body>
 <header data-ortak="menu"></header>
 <main>
 
 <!-- Sinematik giriş: kaydırdıkça koyun drone çekimi ilerler, gündüz geceye döner (js/sinema.js) -->
-<section class="sinema" id="sinema" data-yatay-kare="97" data-dikey-kare="97" aria-label="Gökçekoy koyuna kuşbakışı">
+<section class="sinema" id="sinema" aria-label="Gökçekoy koyuna kuşbakışı">
   <div class="sinema-sahne">
-    <canvas aria-hidden="true"></canvas>
+    <video class="sinema-video" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <div class="sinema-karartma" aria-hidden="true"></div>
     <div class="kapsayici sinema-yazilar">
       <div class="sinema-yazi" data-bas="-1" data-son="0.2">
@@ -199,7 +199,7 @@
 <script src="js/ortak.js?v=30"></script>
 <script src="js/villalar.js?v=24"></script>
 <script src="js/canliplan.js?v=24"></script>
-<script src="js/sinema.js?v=28"></script>
+<script src="js/sinema.js?v=30"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>
