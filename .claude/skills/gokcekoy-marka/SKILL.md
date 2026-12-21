@@ -45,8 +45,10 @@ Bu tablolar dışında rakam uydurma; yeni bilgi gerekirse kullanıcıya sor.
 Kullanma: krem zemin + kiremit vurgu (şablon görünümü verir), gölgeli yuvarlak kartlar, emojiler.
 
 ## 3. Yazı tipleri
-- Başlıklar: **Bodoni Moda** 400 (yüksek kontrastlı, dergi hissi; büyük ve sıkı satır aralığıyla)
-- Gövde, menü, formlar: **Jost** 400 (gövde), 500 (menü, buton, logo yanı); 300 yalnızca ince ayrıntılarda
+- Tek aile: **Plus Jakarta Sans** (değişken, 200–800)
+- Başlıklar, rakamlar, fiyatlar: 600; harf aralığı -0,045em, kelime aralığı +0,08em; satır aralığı sıkı (1,02)
+- Gövde 400; menü, buton, logo yanı 500; uzun vurgulu paragraflar (manifesto) 500
+- Büyük harfli etiket yok; başlıklar cümle düzeninde
 - Dosyalar sitenin kendi `fonts/` klasöründen yüklenir.
 - Büyük harfle yazılmış küçük etiketler ve "A · B · C" gibi noktalı diziler kullanılmaz; düz cümle yazılır.
 

@@ -24,19 +24,68 @@ function menuyuOlustur() {
     `<a href="${m.dosya}"${m.dosya === aktifSayfa ? ' class="aktif" aria-current="page"' : ""}>${m.ad}</a>`
   ).join("");
   yer.className = "ust-menu";
+  const ok = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>`;
+  const tamListe = MENU.map((m, i) =>
+    `<li style="--sira:${i}"><a href="${m.dosya}"${m.dosya === aktifSayfa ? ' class="aktif" aria-current="page"' : ""}>` +
+    `<span class="tam-menu-no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="tam-menu-ad">${m.ad}</span>${ok}</a></li>`
+  ).join("");
+  const satista = sayac("satista");
   yer.innerHTML = `
     <div class="kapsayici ust-menu-ic">
-      <a href="index.html" class="logo">Gökçekoy<span>villaları</span></a>
-      <button class="menu-dugme" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="menu">${baglantilar}<a href="iletisim.html#form" class="dugme">Görüşme ayarla</a></nav>
+      <a href="index.html" class="logo">Gökçekoy <span>villaları</span></a>
+      <button class="menu-dugme" type="button" aria-controls="tamMenu" aria-expanded="false">
+        <span class="menu-dugme-yazi">Menü</span><span class="menu-cizgiler" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <nav class="menu" aria-label="Ana menü">${baglantilar}<a href="iletisim.html#form" class="dugme">Görüşme ayarla</a></nav>
+    </div>
+    <div class="tam-menu" id="tamMenu" role="dialog" aria-modal="true" aria-label="Menü" hidden>
+      <div class="kapsayici tam-menu-ic">
+        <div class="tam-menu-ust">
+          <a href="index.html" class="logo">Gökçekoy <span>villaları</span></a>
+          <button class="tam-menu-kapat" type="button"><span aria-hidden="true" class="kapat-isaret"></span>Kapat</button>
+        </div>
+        <p class="tam-menu-durum"><b aria-hidden="true"></b><span id="menuDurum">${VILLALAR.length} villanın ${satista} tanesi satışta</span></p>
+        <nav aria-label="Sayfalar"><ol class="tam-menu-liste">${tamListe}</ol></nav>
+        <a href="iletisim.html#form" class="dugme dugme-acik tam-menu-cta">Görüşme ayarlayın</a>
+        <p class="tam-menu-not">Satış ofisi her gün 10.00–19.00 açık.</p>
+      </div>
     </div>`;
 
-  // Mobil menü aç/kapa
+  // Telefon menüsü: tam ekran açılır; Esc ve "Kapat" kapatır, odak menü içinde kalır
   const dugme = yer.querySelector(".menu-dugme");
-  dugme.addEventListener("click", () => {
-    const acik = yer.classList.toggle("menu-acik");
-    dugme.setAttribute("aria-expanded", String(acik));
+  const panel = yer.querySelector(".tam-menu");
+  const kapat = panel.querySelector(".tam-menu-kapat");
+  const odaklanabilir = () => [...panel.querySelectorAll("a, button")];
+  let kapatmaZamani;
+  function ac() {
+    clearTimeout(kapatmaZamani);
+    panel.hidden = false;
+    document.documentElement.classList.add("menu-kilit");
+    requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add("acik")));
+    dugme.setAttribute("aria-expanded", "true");
+    kapat.focus();
+  }
+  function kapa() {
+    panel.classList.remove("acik");
+    document.documentElement.classList.remove("menu-kilit");
+    dugme.setAttribute("aria-expanded", "false");
+    kapatmaZamani = setTimeout(() => { panel.hidden = true; }, 450);
+    // Masaüstü düzenine geçildiyse düğme gizlidir; odak logoya gider
+    (dugme.offsetParent ? dugme : yer.querySelector(".logo")).focus();
+  }
+  dugme.addEventListener("click", ac);
+  kapat.addEventListener("click", kapa);
+  panel.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { kapa(); return; }
+    if (e.key !== "Tab") return;
+    const o = odaklanabilir(), ilk = o[0], son = o[o.length - 1];
+    if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); }
+    else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
   });
+  // Aynı sayfadaki bir bölüme giden bağlantıda menü kapansın
+  panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { if (!panel.hidden) kapa(); }));
+  // Ekran genişleyip masaüstü menüsüne geçilirse açık panel kapanır
+  matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches && !panel.hidden) kapa(); });
 
   // Sayfa kaydırılınca menüye zemin rengi ver (görselli sayfa başlıklarında okunaklı olsun)
   const zemin = () => yer.classList.toggle("dolu", window.scrollY > 30);
@@ -45,6 +94,9 @@ function menuyuOlustur() {
 }
 
 function altBilgiyiOlustur() {
+  // Telefon menüsündeki canlı satış satırı da burada güncellenir (canli.js her değişiklikte çağırır)
+  const menuDurum = document.getElementById("menuDurum");
+  if (menuDurum) menuDurum.textContent = `${VILLALAR.length} villanın ${sayac("satista")} tanesi satışta`;
   const yer = document.querySelector('[data-ortak="alt"]');
   if (!yer) return;
   const satilan = sayac("satildi");
@@ -52,7 +104,7 @@ function altBilgiyiOlustur() {
   yer.innerHTML = `
     <div class="kapsayici alt-izgara">
       <div>
-        <a href="index.html" class="logo">Gökçekoy<span>villaları</span></a>
+        <a href="index.html" class="logo">Gökçekoy <span>villaları</span></a>
         <p>Denizin en sakin hâli.</p>
       </div>
       <nav aria-label="Alt menü">${MENU.map((m) => `<a href="${m.dosya}">${m.ad}</a>`).join("")}</nav>

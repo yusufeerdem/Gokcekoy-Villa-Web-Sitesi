@@ -72,7 +72,7 @@ Proje 8 adımda, her adım onaylandıktan sonra bir sonrakine geçilerek yapıld
 - **Kat planları** SVG olarak kodla çizilir; sayfa, odaların toplamını villanın kapalı alanıyla karşılaştırarak kendini doğrular.
 - **Sayfalar arası seçim:** `iletisim.html?villa=V09` adresi hesaplayıcıyı ve formu o villayla açar.
 - **Performans:** Listelerde 640 px, büyük görünümde 1600 px görsel; görseller tembel yüklenir; telefonda arka plan videosu yerine kapak görseli gösterilir.
-- **Yazı tipleri** (Bodoni Moda, Jost) sitenin kendi `fonts/` klasöründen yüklenir; dış sunucuya istek yoktur.
+- **Yazı tipi** (Plus Jakarta Sans, değişken) sitenin kendi `fonts/` klasöründen yüklenir; dış sunucuya istek yoktur.
 - **Önbellek:** CSS ve JS bağlantılarında sürüm numarası (`?v=14`) vardır; dosya değişince artırılır, ziyaretçi eski kopyayı görmez.
 - **Erişilebilirlik:** Klavye ile gezinme, görünür odak, ekran okuyucu etiketleri, hareket azaltma tercihi.
 
@@ -91,7 +91,7 @@ Ardından skill'deki satış durumu cümlesi de güncellenir (denetçi ajan ikis
 ├── .claude/agents/gokcekoy-denetci.md
 ├── css/                           # fontlar.css, ortak.css
 ├── js/                            # veri, ortak parçalar, villalar, kat planları, galeri, hesaplama
-├── fonts/                         # Bodoni Moda ve Jost (woff2)
+├── fonts/                         # Plus Jakarta Sans (woff2)
 ├── img/buyuk, img/kucuk           # 20 görsel, iki boyutta
 ├── video/                         # tanıtım filmi ve arka plan videosu
 ├── video-uretim/render.py         # tanıtım filmi montaj kodu

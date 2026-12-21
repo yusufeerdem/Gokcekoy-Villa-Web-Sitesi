@@ -19,7 +19,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ## Klasör yapısı
 ```
 ├── index.html, proje.html, villalar.html, galeri.html, konum.html, iletisim.html
-├── css/fontlar.css      # Bodoni Moda ve Jost yazı tipleri (fonts/ klasöründen)
+├── css/fontlar.css      # Plus Jakarta Sans değişken yazı tipi (fonts/ klasöründen)
 ├── css/ortak.css        # tüm sayfaların ortak tasarımı
 ├── fonts/               # yazı tipi dosyaları (woff2), Google'a bağlantı gerekmez
 ├── js/veri.js           # villa tipleri ve 24 villanın satış durumu (tek veri kaynağı)
