@@ -625,8 +625,8 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .alacakaranlik { height: 64vh; height: 64svh; }
 /* Telefonda saat zaten fotoğrafın üstünde büyük yazıyor; adımların küçük saat etiketi tekrar olmasın */
 .hareketli .gunluk-adimlar li::before { display: none; }
-.gunluk-adimlar li { min-height: 40vh; min-height: 40svh; }
-.gunluk-adimlar li:last-child { min-height: 54svh; padding-top: 4svh; }
+.hareketli .gunluk-adimlar li { min-height: 40vh; min-height: 40svh; }
+.hareketli .gunluk-adimlar li:last-child { min-height: 54svh; padding-top: 4svh; }
 @media (min-width: 760px) {
   .manifesto-bolum { padding: 120px 0 56px; }
   .canli-plan-bolum { padding: 56px 0 48px; }
@@ -636,5 +636,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 @media (min-width: 1100px) {
   .alacakaranlik { height: 80vh; }
   .hareketli .gunluk-adimlar li::before { display: block; }
-  .gunluk-adimlar li { min-height: 70vh; }
+  .hareketli .gunluk-adimlar li { min-height: 70vh; }
+  .hareketli .gunluk-adimlar li:last-child { min-height: 70vh; padding-top: 0; }
 }

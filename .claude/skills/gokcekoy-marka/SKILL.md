@@ -46,7 +46,7 @@ Kullanma: krem zemin + kiremit vurgu (şablon görünümü verir), gölgeli yuva
 
 ## 3. Yazı tipleri
 - Başlıklar: **Bodoni Moda** 400 (yüksek kontrastlı, dergi hissi; büyük ve sıkı satır aralığıyla)
-- Gövde, menü, formlar: **Jost** 300/400
+- Gövde, menü, formlar: **Jost** 400 (gövde), 500 (menü, buton, logo yanı); 300 yalnızca ince ayrıntılarda
 - Dosyalar sitenin kendi `fonts/` klasöründen yüklenir.
 - Büyük harfle yazılmış küçük etiketler ve "A · B · C" gibi noktalı diziler kullanılmaz; düz cümle yazılır.
 
