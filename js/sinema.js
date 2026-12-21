@@ -68,23 +68,26 @@
   let sonCizilen = -1;
   function ciz(f, zorla) {
     if (!zorla && Math.abs(f - sonCizilen) < 0.01) return;
-    let alt = Math.floor(f), ust = Math.min(KARE_SAYISI - 1, alt + 1);
-    const oran = f - alt;
+    const alt = Math.floor(f);
     pencere(f);
-    // Henüz çözülmemişse en yakın çözülmüş kare (önce geriye, sonra ileriye bakılır)
-    let k = alt;
-    while (k > 0 && !hazir(k)) k--;
-    if (!hazir(k)) { k = alt; while (k < KARE_SAYISI - 1 && !hazir(k)) k++; }
-    if (!hazir(k)) return;
+    // Hazır olan en yakın alt ve üst kare bulunur, aradaki konuma göre karıştırılır.
+    // Aradaki kareler henüz inmemiş olsa bile görüntü adım adım atlamaz, akarak geçer.
+    let k = alt; while (k >= 0 && !hazir(k)) k--;
+    let u = Math.min(KARE_SAYISI - 1, Math.ceil(f)); while (u < KARE_SAYISI && !hazir(u)) u++;
+    if (k < 0 && u >= KARE_SAYISI) return;
+    if (k < 0) k = u;
+    if (u >= KARE_SAYISI) u = k;
     sonCizilen = f;
     kareCiz(cozulmus.get(k), 1);
-    if (k === alt && oran > 0.02 && hazir(ust) && ust !== alt) kareCiz(cozulmus.get(ust), oran);
+    const a = u > k ? (f - k) / (u - k) : 0;
+    if (a > 0.02) kareCiz(cozulmus.get(u), a);
   }
 
   // Bölüm içinde ne kadar ilerlendiği (0–1)
   function ilerleme() {
     const r = bolum.getBoundingClientRect();
     const mesafe = bolum.offsetHeight - window.innerHeight;
+    if (mesafe <= 0) return 0;
     return Math.min(1, Math.max(0, -r.top / mesafe));
   }
 

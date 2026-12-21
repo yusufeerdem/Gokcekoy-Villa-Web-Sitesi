@@ -12,14 +12,14 @@
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
   <link rel="stylesheet" href="css/fontlar.css?v=24">
-  <link rel="stylesheet" href="css/ortak.css?v=26">
+  <link rel="stylesheet" href="css/ortak.css?v=27">
 </head>
 <body>
 <header data-ortak="menu"></header>
 <main>
 
 <section class="sayfa-basi">
-  <img src="img/buyuk/havuz-01.jpg" alt="Gün batımında sonsuzluk havuzu">
+  <img decoding="async" src="img/buyuk/havuz-01.jpg" alt="Gün batımında sonsuzluk havuzu">
   <div class="kapsayici">
     <p class="basi-ust">Galeri</p>
     <h1>Bir günün<br>bütün ışıkları</h1>
@@ -37,7 +37,7 @@
 <div class="isik-kutusu" id="isikKutusu" role="dialog" aria-modal="true" aria-label="Büyük fotoğraf" hidden>
   <button class="isik-dugme isik-kapat" id="isikKapat" aria-label="Kapat">×</button>
   <button class="isik-dugme isik-ok sol" id="isikOnceki" aria-label="Önceki">‹</button>
-  <figure><img id="buyukGorsel" alt=""><figcaption id="buyukYazi"></figcaption></figure>
+  <figure><img decoding="async" id="buyukGorsel" alt=""><figcaption id="buyukYazi"></figcaption></figure>
   <button class="isik-dugme isik-ok sag" id="isikSonraki" aria-label="Sonraki">›</button>
 </div>
 </main>
@@ -46,7 +46,7 @@
 <script src="js/veri.js?v=24"></script>
 <script src="js/ortak.js?v=24"></script>
 <script src="js/galeri.js?v=24"></script>
-<script src="js/hareket.js?v=26"></script>
+<script src="js/hareket.js?v=27"></script>
 <script src="js/canli.js?v=24"></script>
 </body>
 </html>

@@ -72,8 +72,8 @@
     ["gunluk", [229, 226, 219]],            // akşamüstü: taşa yakın sıcak ton
   ].map(([sinif, renk]) => [document.querySelector("." + sinif), renk]).filter(([el]) => el);
   if (gunDuraklari.length > 1) {
-    const kok = document.documentElement;
-    let gunBekliyor = false;
+    const renkliler = [...document.querySelectorAll(".gun-bolum, .alacakaranlik")];
+    let gunBekliyor = false, sonRenk = "";
     const gunCiz = () => {
       gunBekliyor = false;
       const orta = innerHeight / 2;
@@ -86,7 +86,11 @@
         const t = Math.min(1, -konumlar[i] / (konumlar[i + 1] - konumlar[i]));
         renk = renk.map((c, k) => Math.round(c + (gunDuraklari[i + 1][1][k] - c) * t));
       }
-      kok.style.setProperty("--gun-zemin", `rgb(${renk.join(",")})`);
+      // Değişken kökte değil yalnızca ilgili bölümlerde değişir: tüm sayfanın stili her karede yeniden hesaplanmaz
+      const yeni = `rgb(${renk.join(",")})`;
+      if (yeni === sonRenk) return;
+      sonRenk = yeni;
+      renkliler.forEach((el) => el.style.setProperty("--gun-zemin", yeni));
     };
     addEventListener("scroll", () => { if (!gunBekliyor) { gunBekliyor = true; requestAnimationFrame(gunCiz); } }, { passive: true });
     addEventListener("resize", gunCiz);

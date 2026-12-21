@@ -705,3 +705,12 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .hareketli.sinema-hazir .sinema h1 .kelime { opacity: 1; transform: none; filter: none; }
 .hareketli .sinema .basi-ust { letter-spacing: .3em; transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.7,.1,1), letter-spacing 1.8s cubic-bezier(.2,.7,.1,1); }
 .hareketli.sinema-hazir .sinema .basi-ust { letter-spacing: .02em; }
+
+/* Telefonda görsel açılışı perde (clip-path) yerine belirme ve hafif yükselme ile yapılır:
+   clip-path her karede yeniden boyama ister, bu da telefonda kaydırmayı takır. */
+@media (max-width: 759px) {
+  .hareketli [data-acilis] { clip-path: none; opacity: 0; transform: translateY(24px);
+    transition: opacity .9s ease, transform 1.1s cubic-bezier(.2,.7,.1,1); }
+  .hareketli [data-acilis].acildi { opacity: 1; transform: none; }
+  .hareketli .manifesto span { transition: none; }
+}
