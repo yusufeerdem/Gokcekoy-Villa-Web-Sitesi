@@ -577,8 +577,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 @keyframes sayi-degisti { 0% { transform: translateY(40%); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; } }
 
 .plan-sahne { position: relative; }
-.plan-kaydir { overflow-x: auto; scrollbar-width: thin; }
-.plan-tuval { position: relative; width: 980px; aspect-ratio: 16 / 9; }
+.plan-tuval { position: relative; width: 100%; aspect-ratio: 16 / 9; }
 .plan-tuval img { width: 100%; height: 100%; object-fit: cover; }
 .plan-isaretler { position: absolute; inset: 0; }
 /* Numara: villanın üstünde küçük bir kare, ince bir çizgiyle eve bağlanır */
@@ -596,7 +595,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .plan-isaret.degisti::before { content: ""; position: absolute; inset: -6px; border: 2px solid var(--kirec); animation: plan-dalga 1.2s ease-out 3; pointer-events: none; }
 @keyframes plan-dalga { 0% { inset: -2px; opacity: 1; } 100% { inset: -26px; opacity: 0; } }
 
-.plan-kart { background: var(--beyaz); border: var(--cizgi); margin-top: 16px; display: grid; grid-template-columns: 140px 1fr; }
+.plan-kart { background: var(--beyaz); border: var(--cizgi); margin-top: 16px; display: grid; grid-template-columns: 140px minmax(0, 1fr); }
 .plan-kart[hidden] { display: none; }
 .plan-kart img { width: 100%; height: 100%; object-fit: cover; }
 .plan-kart-ic { padding: 18px 20px 20px; }
@@ -800,3 +799,36 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 
 /* Ana sayfa girişi: ilk kare hemen görünür, video yüklenince üstüne gelir (önce lacivert ekran görünmez) */
 .sinema-kapak, .sinema-kapak img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+
+/* ---------- Canlı plan, telefon ----------
+   Fotoğraf ekrana sığar; numaralar fotoğrafta küçük renkli noktalar olur (yalnızca gösterir).
+   Villa, altındaki kademe kademe numara ızgarasından seçilir; seçilen villa fotoğrafta büyür. */
+.plan-secici { display: none; }
+@media (max-width: 759px) {
+  .plan-isaret { min-width: 0; width: 11px; height: 11px; padding: 0; font-size: 0; transform: translate(-50%, -50%);
+    border: 1.5px solid var(--kirec); pointer-events: none; transition: width .25s, height .25s; }
+  .plan-isaret span, .plan-isaret::after { display: none; }
+  .plan-isaret.satildi { border-color: var(--kirec); }
+  .plan-isaret:hover, .plan-isaret.secili, .plan-isaret:focus-visible { transform: translate(-50%, -50%); }
+  .plan-isaret.secili { width: 22px; height: 22px; outline: 2px solid var(--kirec); outline-offset: 2px; z-index: 2; }
+  .plan-secici { display: grid; gap: 18px; margin-top: 20px; }
+  .secici-baslik { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; font-size: 14px; color: var(--gri); }
+  .secici-baslik b { font-weight: 600; color: var(--murekkep); font-size: 15px; }
+  .secici-numaralar { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+  .secici-villa { min-height: 48px; border: 1px solid transparent; background: var(--satista); color: var(--kirec);
+    font: 600 16px var(--govde); font-variant-numeric: tabular-nums; cursor: pointer; transition: transform .2s; }
+  .secici-villa.rezerve { background: var(--rezerve); }
+  .secici-villa.satildi { background: var(--satildi); color: var(--murekkep); }
+  .secici-villa[aria-pressed="true"] { outline: 2px solid var(--murekkep); outline-offset: 2px; }
+  .secici-villa:focus-visible { outline: 3px solid var(--zeytin-acik); outline-offset: 3px; }
+  .secici-villa.satildi { border-color: rgba(16, 33, 43, .25); }
+  .secici-villa:active { transform: scale(.96); }
+  .secici-villa.degisti { animation: secici-dalga 1.2s ease-out 3; }
+  .plan-kart { margin-top: 20px; }
+}
+@keyframes secici-dalga { 0% { outline: 3px solid var(--zeytin-acik); outline-offset: 0; } 100% { outline: 3px solid transparent; outline-offset: 10px; } }
+@media (max-width: 400px) {
+  .plan-kart { grid-template-columns: 1fr; }
+  .plan-kart img { height: 160px; }
+  .plan-kart-fiyat { font-size: 24px; }
+}

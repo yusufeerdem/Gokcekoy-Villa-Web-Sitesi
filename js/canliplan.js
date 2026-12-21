@@ -12,6 +12,10 @@ const PLAN_KONUMLARI = {
 };
 
 const planGenis = matchMedia("(min-width: 1100px)");
+// Telefonda fotoğraftaki numaralar küçük renkli noktalara dönüşür (yalnızca gösterir);
+// seçim fotoğrafın altındaki kademe kademe numara ızgarasından yapılır
+const planTelefon = matchMedia("(max-width: 759px)");
+const KADEMELER = [["poyraz", "Üst kademe"], ["lodos", "Orta kademe"], ["gokce", "Sahile yakın"]];
 let planSecili = null;        // tıklanıp sabitlenen villa
 let planKapatZamani;
 let planArtirma = null;       // açık artırmadaki villa (varsa): { villa_no, en_yuksek, baslangic, bitis, durum }
@@ -22,16 +26,41 @@ const kisaNo = (no) => no.slice(1);
 function canliPlanCiz(degisenNo) {
   const yer = document.getElementById("planIsaretler");
   if (!yer) return;
-  const odaktaki = document.activeElement?.closest?.(".plan-isaret")?.dataset.no;
+  // Yeniden çizimde odak kaybolmasın: fotoğraftaki numara ya da telefondaki ızgara düğmesi
+  const odakEl = document.activeElement?.closest?.(".plan-isaret, .secici-villa");
+  const odaktaki = odakEl?.dataset.no;
 
   yer.innerHTML = VILLALAR.map((v) => {
     const [x, y] = PLAN_KONUMLARI[v.no] || [0, 0];
     const t = VILLA_TIPLERI[v.tip];
     return `<button type="button" class="plan-isaret ${v.durum}${v.no === degisenNo ? " degisti" : ""}${v.no === planSecili ? " secili" : ""}"
       data-no="${v.no}" style="left:${(x / 16).toFixed(2)}%;top:${(y / 9).toFixed(2)}%"
-      aria-label="Villa ${v.no}, ${t.ad}, ${DURUM_ADLARI[v.durum]}" aria-expanded="${v.no === planSecili}" aria-controls="planKart">
+      aria-label="Villa ${v.no}, ${t.ad}, ${DURUM_ADLARI[v.durum]}" aria-expanded="${v.no === planSecili}" aria-controls="planKart"${planTelefon.matches ? ' tabindex="-1" aria-hidden="true"' : ""}>
       <span>${kisaNo(v.no)}</span></button>`;
   }).join("");
+
+  // Telefonda ızgaradan seçim yapınca kartın değiştiği ekran okuyucuya duyurulur (masaüstünde üzerine gelmek sürekli konuşturmasın)
+  document.getElementById("planKart").setAttribute("aria-live", planTelefon.matches ? "polite" : "off");
+  // Telefon ızgarası: her kademe bir satır grubu, numaralar durum renginde
+  const secici = document.getElementById("planSecici");
+  const seciliNo = planSecili || document.getElementById("planKart").dataset.no;
+  secici.innerHTML = KADEMELER.map(([tip, yerAdi]) => `
+    <div class="secici-kademe">
+      <p class="secici-baslik"><b>${VILLA_TIPLERI[tip].ad}</b><span>${yerAdi}</span></p>
+      <div class="secici-numaralar">${VILLALAR.filter((v) => v.tip === tip).map((v) =>
+        `<button type="button" class="secici-villa ${v.durum}${v.no === degisenNo ? " degisti" : ""}" data-no="${v.no}"
+          aria-pressed="${v.no === seciliNo}" aria-label="Villa ${v.no}, ${DURUM_ADLARI[v.durum]}" aria-controls="planKart">${kisaNo(v.no)}</button>`).join("")}
+      </div>
+    </div>`).join("");
+  secici.querySelectorAll(".secici-villa").forEach((b) => b.addEventListener("click", () => {
+    planSecili = b.dataset.no;
+    planSeciliIsaretle(planSecili);
+    planKartGoster(planSecili);
+    // Kart ekranın altında kaldıysa görünür olacak kadar kaydır
+    const kart = document.getElementById("planKart");
+    if (kart.getBoundingClientRect().bottom > innerHeight)
+      kart.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
 
   // Sayaçlar
   for (const d of ["satista", "rezerve", "satildi"]) {
@@ -66,12 +95,20 @@ function canliPlanCiz(degisenNo) {
       if (planSecili) planKartGoster(planSecili); else planKartKapat();
     });
   });
-  if (odaktaki) yer.querySelector(`[data-no="${odaktaki}"]`)?.focus({ preventScroll: true });
+  // Telefonda fotoğraftaki noktalar odak almaz; odak ızgaradaki aynı villaya taşınır
+  if (odaktaki) (planTelefon.matches ? secici : yer).querySelector(`[data-no="${odaktaki}"]`)?.focus({ preventScroll: true });
 
   // Açık kart varsa yeni durumla yenile; telefonda her zaman bir villa gösterilir
   const kart = document.getElementById("planKart");
   if (!kart.hidden && kart.dataset.no) planKartGoster(kart.dataset.no);
   else if (!planGenis.matches) planKartGoster(planSecili || (VILLALAR.find((v) => v.durum === "satista") || VILLALAR[0]).no);
+  if (!planGenis.matches) planSeciliIsaretle(document.getElementById("planKart").dataset.no);
+}
+
+// Seçili villa fotoğrafta (nokta/numara) ve ızgarada birlikte işaretlenir
+function planSeciliIsaretle(no) {
+  document.querySelectorAll(".plan-isaret").forEach((x) => x.classList.toggle("secili", x.dataset.no === no));
+  document.querySelectorAll(".secici-villa").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.no === no)));
 }
 
 function planKartGoster(no) {
@@ -175,8 +212,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   // Ekran genişliği değişince kartın yerleşimi yenilenir
   planGenis.addEventListener("change", () => canliPlanCiz());
-  // Telefonda plan ilk açıldığında fotoğrafın ortası görünsün
-  const kaydir = document.getElementById("planKaydir");
-  const ortala = () => { kaydir.scrollLeft = (kaydir.scrollWidth - kaydir.clientWidth) / 2; };
-  ortala(); kaydir.querySelector("img").addEventListener("load", ortala);
+  planTelefon.addEventListener("change", () => canliPlanCiz());
 });

@@ -14,7 +14,7 @@
   <link rel="preload" as="image" href="img/sinema/d/001.webp" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="image" href="img/sinema/y/001.webp" media="(orientation: landscape)" fetchpriority="high">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=39">
+  <link rel="stylesheet" href="css/ortak.css?v=41">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -86,7 +86,7 @@
       <div>
         <p class="plan-baglanti" id="planBaglanti"><b aria-hidden="true"></b><span>Satış ofisinin listesi</span></p>
         <h2 id="planBaslik" data-satir>Hangi villa hâlâ sizin olabilir?</h2>
-        <p class="plan-alt">Koya yukarıdan bakın ve bir villanın numarasına gelin. Satış ofisi bir villayı sattığında bu plan, sayfa yenilenmeden aynı anda değişir.</p>
+        <p class="plan-alt">Koya yukarıdan bakın ve bir villanın numarasına dokunun. Satış ofisi bir villayı sattığında bu plan, sayfa yenilenmeden aynı anda değişir.</p>
       </div>
       <dl class="plan-sayaclar">
         <div class="satista"><dt>Satışta</dt><dd id="sayiSatista">0</dd></div>
@@ -95,12 +95,14 @@
       </dl>
     </div>
     <div class="plan-sahne">
-      <div class="plan-kaydir" id="planKaydir" tabindex="0" role="region" aria-label="Satış planı; telefonda yana kaydırılabilir">
+      <div class="plan-kaydir" id="planKaydir">
         <div class="plan-tuval" id="planTuval">
           <img decoding="async" src="img/buyuk/dis-04.jpg" alt="Gökçekoy koyuna kuşbakışı: yamaçta üç kademe hâlinde 24 villa, önde özel plaj" loading="lazy">
           <div class="plan-isaretler" id="planIsaretler"></div>
         </div>
       </div>
+      <!-- Telefonda: fotoğraf ekrana sığar, villalar aşağıda kademe kademe numaralarla seçilir -->
+      <div class="plan-secici" id="planSecici" role="group" aria-label="Villa seçin"></div>
       <div class="plan-kart" id="planKart" hidden></div>
     </div>
     <div class="plan-alt-satir">
@@ -206,7 +208,7 @@
 <script src="js/veri.js?v=24"></script>
 <script src="js/ortak.js?v=30"></script>
 <script src="js/villalar.js?v=24"></script>
-<script src="js/canliplan.js?v=24"></script>
+<script src="js/canliplan.js?v=27"></script>
 <script src="js/sinema.js?v=34"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
