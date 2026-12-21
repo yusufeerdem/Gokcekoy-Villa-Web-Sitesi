@@ -581,18 +581,18 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .plan-tuval img { width: 100%; height: 100%; object-fit: cover; }
 .plan-isaretler { position: absolute; inset: 0; }
 /* Numara: villanın üstünde küçük bir kare, ince bir çizgiyle eve bağlanır */
-.plan-isaret { position: absolute; transform: translate(-50%, calc(-100% - 14px)); min-width: 30px; height: 26px; padding: 0 6px;
+.plan-isaret { position: absolute; transform: translate(calc(-50% + var(--kx, 0px)), calc(-100% - 14px + var(--ky, 0px))); min-width: 30px; height: 26px; padding: 0 6px;
   font: 500 13px/26px var(--govde); letter-spacing: .02em; color: var(--kirec); background: var(--satista);
   border: 1px solid rgba(243, 244, 242, .9); cursor: pointer; scroll-margin-top: 300px; transition: transform .25s cubic-bezier(.2,.7,.1,1), background .4s; }
 .plan-isaret::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 14px; background: rgba(243, 244, 242, .9); }
 .plan-isaret.rezerve { background: var(--rezerve); }
 .plan-isaret.satildi { background: var(--satildi); color: var(--murekkep); border-color: var(--murekkep); }
 .plan-isaret.satildi::after { background: var(--murekkep); }
-.plan-isaret:hover, .plan-isaret.secili, .plan-isaret:focus-visible { transform: translate(-50%, calc(-100% - 20px)); z-index: 2; }
+.plan-isaret:hover, .plan-isaret.secili, .plan-isaret:focus-visible { transform: translate(calc(-50% + var(--kx, 0px)), calc(-100% - 20px + var(--ky, 0px))); z-index: 2; }
 .plan-isaret:focus-visible { outline: 2px solid var(--kirec); outline-offset: 2px; box-shadow: none; }
 .plan-isaret.secili { outline: 2px solid var(--murekkep); outline-offset: 2px; }
 /* Panelden değişiklik gelince numaranın çevresinde iki halka yayılır */
-.plan-isaret.degisti::before { content: ""; position: absolute; inset: -6px; border: 2px solid var(--kirec); animation: plan-dalga 1.2s ease-out 3; pointer-events: none; }
+.plan-isaret.degisti::before { content: ""; position: absolute; inset: -6px; border: 2px solid var(--kirec); animation: plan-dalga 1.2s ease-out 3 forwards; pointer-events: none; }
 @keyframes plan-dalga { 0% { inset: -2px; opacity: 1; } 100% { inset: -26px; opacity: 0; } }
 
 .plan-kart { background: var(--beyaz); border: var(--cizgi); margin-top: 16px; display: grid; grid-template-columns: 140px minmax(0, 1fr); }
@@ -800,35 +800,36 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 /* Ana sayfa girişi: ilk kare hemen görünür, video yüklenince üstüne gelir (önce lacivert ekran görünmez) */
 .sinema-kapak, .sinema-kapak img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
 
-/* ---------- Canlı plan, telefon ----------
-   Fotoğraf ekrana sığar; numaralar fotoğrafta küçük renkli noktalar olur (yalnızca gösterir).
-   Villa, altındaki kademe kademe numara ızgarasından seçilir; seçilen villa fotoğrafta büyür. */
-.plan-secici { display: none; }
-@media (max-width: 759px) {
-  .plan-isaret { min-width: 0; width: 11px; height: 11px; padding: 0; font-size: 0; transform: translate(-50%, -50%);
-    border: 1.5px solid var(--kirec); pointer-events: none; transition: width .25s, height .25s; }
-  .plan-isaret span, .plan-isaret::after { display: none; }
-  .plan-isaret.satildi { border-color: var(--kirec); }
-  .plan-isaret:hover, .plan-isaret.secili, .plan-isaret:focus-visible { transform: translate(-50%, -50%); }
-  .plan-isaret.secili { width: 22px; height: 22px; outline: 2px solid var(--kirec); outline-offset: 2px; z-index: 2; }
-  .plan-secici { display: grid; gap: 18px; margin-top: 20px; }
-  .secici-baslik { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; font-size: 14px; color: var(--gri); }
-  .secici-baslik b { font-weight: 600; color: var(--murekkep); font-size: 15px; }
-  .secici-numaralar { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
-  .secici-villa { min-height: 48px; border: 1px solid transparent; background: var(--satista); color: var(--kirec);
-    font: 600 16px var(--govde); font-variant-numeric: tabular-nums; cursor: pointer; transition: transform .2s; }
-  .secici-villa.rezerve { background: var(--rezerve); }
-  .secici-villa.satildi { background: var(--satildi); color: var(--murekkep); }
-  .secici-villa[aria-pressed="true"] { outline: 2px solid var(--murekkep); outline-offset: 2px; }
-  .secici-villa:focus-visible { outline: 3px solid var(--zeytin-acik); outline-offset: 3px; }
-  .secici-villa.satildi { border-color: rgba(16, 33, 43, .25); }
-  .secici-villa:active { transform: scale(.96); }
-  .secici-villa.degisti { animation: secici-dalga 1.2s ease-out 3; }
-  .plan-kart { margin-top: 20px; }
-}
-@keyframes secici-dalga { 0% { outline: 3px solid var(--zeytin-acik); outline-offset: 0; } 100% { outline: 3px solid transparent; outline-offset: 10px; } }
 @media (max-width: 400px) {
   .plan-kart { grid-template-columns: 1fr; }
   .plan-kart img { height: 160px; }
   .plan-kart-fiyat { font-size: 24px; }
 }
+
+/* ---------- Canlı plan: villa kartı penceresi (1100 px altı) ----------
+   Numaraya dokununca kart ekranın altından açılır; arkası karartılır. Boşluğa, X'e dokununca ya da Esc ile kapanır. */
+.plan-kart-kapat { position: absolute; top: 10px; right: 10px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center;
+  background: rgba(16, 33, 43, .6); color: var(--kirec); border: 1px solid rgba(243, 244, 242, .55); cursor: pointer; transition: background .2s, color .2s; }
+.plan-kart-kapat:hover { background: var(--kirec); color: var(--murekkep); }
+.plan-perde { position: fixed; inset: 0; z-index: 90; background: rgba(16, 33, 43, .55); opacity: 0; transition: opacity .3s ease; }
+.plan-perde[hidden] { display: none; }
+@media (max-width: 1099px) {
+  .plan-kart { position: fixed; z-index: 91; left: 12px; right: 12px; bottom: 12px; width: auto; max-width: 520px; margin: 0 auto;
+    grid-template-columns: 1fr; max-height: calc(100svh - 24px); overflow-y: auto; overscroll-behavior: contain;
+    opacity: 0; transform: translateY(28px); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.7,.1,1); }
+  .plan-kart img { height: clamp(170px, 30svh, 260px); }
+  .plan-kart-ic { padding: 18px 20px 22px; }
+  .plan-pencere-acik .plan-kart { opacity: 1; transform: none; }
+  .plan-pencere-acik .plan-perde { opacity: 1; }
+}
+@media (max-width: 1099px) and (prefers-reduced-motion: reduce) { .plan-kart, .plan-perde { transition: none; } }
+/* Telefonda fotoğraf kenardan kenara; numaralar daha küçük ama okunur */
+@media (max-width: 759px) {
+  .plan-tuval { width: 100vw; margin-left: calc(50% - 50vw); }
+  .plan-isaret { min-width: 23px; height: 19px; line-height: 17px; padding: 0 3px; font-size: 11px;
+    transform: translate(calc(-50% + var(--kx, 0px)), calc(-50% + var(--ky, 0px))); }
+  .plan-isaret::after { display: none; }
+  .plan-isaret:hover, .plan-isaret.secili, .plan-isaret:focus-visible { transform: translate(calc(-50% + var(--kx, 0px)), calc(-50% + var(--ky, 0px))) scale(1.15); }
+  .plan-isaret::before { content: ""; position: absolute; inset: -10px -6px; }   /* dokunma alanı büyür */
+}
+.plan-kilit, .plan-kilit body { overflow: hidden; }   /* kart penceresi açıkken arkadaki sayfa kaymaz */
