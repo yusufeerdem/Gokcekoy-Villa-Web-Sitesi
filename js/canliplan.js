@@ -14,6 +14,7 @@ const PLAN_KONUMLARI = {
 const planGenis = matchMedia("(min-width: 1100px)");
 let planSecili = null;        // tıklanıp sabitlenen villa
 let planKapatZamani;
+let planArtirma = null;       // açık artırmadaki villa (varsa): { villa_no, en_yuksek, baslangic, bitis, durum }
 
 // Sayının kısa yazımı: V07 -> 07
 const kisaNo = (no) => no.slice(1);
@@ -86,7 +87,10 @@ function planKartGoster(no) {
       <p class="plan-kart-ust"><span>Villa ${v.no}</span><span class="durum-etiket ${v.durum}">${DURUM_ADLARI[v.durum]}</span></p>
       <h3>${t.ad}</h3>
       <p class="plan-kart-olcu">${t.oda}, ${t.kapali} m² kapalı alan, ${t.arsa} m² arsa</p>
-      ${v.durum === "satildi"
+      ${planArtirma && planArtirma.villa_no === v.no && planArtirma.durum === "acik" && new Date(planArtirma.bitis) > new Date() && v.durum === "satista"
+        ? `<p class="plan-kart-not">Bu villa açık artırmada. ${planArtirma.en_yuksek ? `En yüksek teklif ${tl(planArtirma.en_yuksek)}.` : `Açık artırma ${tl(planArtirma.baslangic)} ile başlar.`}</p>
+           <a class="yazi-bag" href="villalar.html#acik-artirma">Teklif verin</a>`
+        : v.durum === "satildi"
         ? `<p class="plan-kart-not">Bu villa satıldı. Aynı tipte satışta ${sayac("satista", v.tip)} villa var.</p>
            <a class="yazi-bag" href="villalar.html#satis-durumu">${t.ad} villalarına bakın</a>`
         : `<p class="plan-kart-fiyat">${tl(t.fiyat)}</p>
@@ -126,8 +130,28 @@ function canliPlanBaglanti(bagli) {
   el.querySelector("span").textContent = bagli ? "Canlı: satış ofisinin ekranına bağlı" : "Satış ofisinin listesi";
 }
 
+// Açık artırmadaki villayı oku ve değişiklikleri dinle (yalnızca kart bilgisi için)
+async function planArtirmaOku() {
+  if (typeof canliIstemci === "undefined" || !canliIstemci) return;
+  const { data } = await canliIstemci.from("ihaleler").select("id, villa_no, en_yuksek, baslangic, bitis, durum").order("id", { ascending: false }).limit(1);
+  if (!data?.length || !/^V\d{2}$/.test(String(data[0].villa_no))) return;
+  planArtirma = data[0];
+  const son = document.getElementById("planSon");
+  if (son && !son.querySelector("b") && planArtirma.durum === "acik" && new Date(planArtirma.bitis) > new Date())
+    son.insertAdjacentHTML("beforeend", ` <a class="yazi-bag" href="villalar.html#acik-artirma">${kacis(planArtirma.villa_no)} şu an açık artırmada</a>`);
+  canliIstemci.channel("gokcekoy-plan-artirma")
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "ihaleler", filter: `id=eq.${planArtirma.id}` }, (p) => {
+      if (!/^V\d{2}$/.test(String(p.new.villa_no))) return;
+      planArtirma = p.new;
+      const kart = document.getElementById("planKart");
+      if (kart && !kart.hidden && kart.dataset.no === planArtirma.villa_no) planKartGoster(planArtirma.villa_no);
+    })
+    .subscribe();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   if (!document.getElementById("planIsaretler")) return;
+  planArtirmaOku();
   canliPlanCiz();
   const kart = document.getElementById("planKart");
   // Kartın üzerindeyken kapanmasın

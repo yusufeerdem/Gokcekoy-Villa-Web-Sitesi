@@ -42,8 +42,8 @@ const VILLA_GORSELLERI = {
 // Poyraz villaları yamacın en üstünde (V01–V06), Lodos ortada (V07–V14), Gökçe sahile yakın (V15–V24)
 const VILLALAR = [
   { no: "V01", tip: "poyraz", durum: "satildi" },
-  { no: "V02", tip: "poyraz", durum: "satildi" },
-  { no: "V03", tip: "poyraz", durum: "satista" },
+  { no: "V02", tip: "poyraz", durum: "satista" },   // açık artırmada
+  { no: "V03", tip: "poyraz", durum: "satildi" },
   { no: "V04", tip: "poyraz", durum: "satildi" },
   { no: "V05", tip: "poyraz", durum: "rezerve" },
   { no: "V06", tip: "poyraz", durum: "satista" },

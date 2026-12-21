@@ -1,3 +1,6 @@
+// Veritabanından gelen metni HTML'e yazmadan önce kaçır (kod çalıştırma açığına karşı)
+const kacis = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 // Gökçekoy Villaları – tüm sayfaların ortak parçaları
 // Menü ve alt bilgi YALNIZCA burada tanımlanır; her sayfadaki
 // <header data-ortak="menu"> ve <footer data-ortak="alt"> etiketlerinin içine buradan yazılır.

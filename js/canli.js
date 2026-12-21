@@ -15,6 +15,7 @@ function canliSayfayiYenile(degisenNo) {
   if (typeof karsilastirmaTablosu === "function" && document.getElementById("karsilastirma")) karsilastirmaTablosu();
   if (typeof hesapDurumlariniYenile === "function") hesapDurumlariniYenile();
   if (typeof canliPlanCiz === "function") canliPlanCiz(degisenNo);
+  if (typeof artirmaCiz === "function" && typeof artirma !== "undefined" && artirma) artirmaCiz();
   if (typeof satisPlaniniCiz === "function" && document.getElementById("satisPlani")) {
     const secili = document.querySelector("#satisPlani .parsel.secili");
     const odaktaki = document.activeElement?.closest?.("#satisPlani .parsel")?.dataset.no;

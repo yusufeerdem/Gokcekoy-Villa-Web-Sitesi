@@ -639,3 +639,33 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .hareketli .gunluk-adimlar li { min-height: 70vh; }
   .hareketli .gunluk-adimlar li:last-child { min-height: 70vh; padding-top: 0; }
 }
+
+/* ---------- Açık artırma (Villalar sayfası) ---------- */
+.artirma { display: grid; gap: 48px; align-items: start; }
+@media (min-width: 1100px) { .artirma { grid-template-columns: 6fr 6fr; gap: 72px; } .artirma .yayin-gorsel { position: sticky; top: 110px; } }
+.artirma-ust { font-size: 15px; color: var(--gri); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.artirma-ust::before { content: ""; width: 9px; height: 9px; background: var(--ege); }
+.artirma h2 { margin-bottom: 18px; }
+.artirma-aciklama { color: var(--gri); max-width: 52ch; }
+.artirma-durum { display: grid; grid-template-columns: 1.4fr 0.7fr 1.2fr; margin: 36px 0 40px; border-top: var(--cizgi); border-bottom: var(--cizgi); }
+.artirma-durum div { padding: 18px 16px 20px 0; }
+.artirma-durum div + div { padding-left: 16px; border-left: var(--cizgi); }
+.artirma-durum dt { font-size: 14px; color: var(--gri); }
+.artirma-durum dd { font: 400 clamp(22px, 2.4vw, 34px)/1.15 var(--baslik); margin-top: 6px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.artirma-yeni { animation: artirma-yeni 1.4s cubic-bezier(.2,.7,.1,1); }
+@keyframes artirma-yeni { 0% { color: var(--ege); transform: translateY(30%); opacity: 0; } 40% { opacity: 1; } 100% { color: inherit; transform: none; } }
+.artirma-form { display: grid; gap: 28px; }
+.artirma-ipucu { font-size: 14px; color: var(--gri); margin-top: -16px; }
+.artirma-kapali { padding: 20px 0; border-left: 2px solid var(--zeytin); padding-left: 16px; }
+.artirma-liste-baslik { font: 500 15px var(--govde); color: var(--gri); margin: 48px 0 8px; }
+.artirma-liste { list-style: none; margin: 0; padding: 0; }
+.artirma-liste li { display: grid; grid-template-columns: 1fr auto auto; gap: 20px; align-items: baseline; padding: 12px 0; border-bottom: var(--cizgi); font-size: 15px; }
+.artirma-liste li strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+.artirma-liste li time { color: var(--gri); font-size: 13px; min-width: 76px; text-align: right; }
+.artirma-liste li.ilk strong { color: var(--ege); }
+.artirma-liste li.bos { display: block; color: var(--gri); }
+@media (max-width: 759px) {
+  .artirma-durum { grid-template-columns: 1fr 1fr; }
+  .artirma-durum div:first-child { grid-column: 1 / -1; border-bottom: var(--cizgi); }
+  .artirma-durum div:nth-child(2) { border-left: 0; padding-left: 0; }
+}
