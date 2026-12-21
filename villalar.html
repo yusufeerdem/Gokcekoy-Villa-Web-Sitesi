@@ -11,15 +11,17 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
+  <link rel="preload" as="image" href="img/buyuk/dis-03.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="img/kucuk/dis-03.jpg">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=37">
+  <link rel="stylesheet" href="css/ortak.css?v=39">
 </head>
 <body>
 <header data-ortak="menu"></header>
 <main>
 
 <section class="sayfa-basi">
-  <img decoding="async" src="img/buyuk/dis-03.jpg" alt="Poyraz villa ve sonsuzluk havuzu">
+  <img fetchpriority="high" style="background-image: url(img/kucuk/dis-03.jpg)" src="img/buyuk/dis-03.jpg" alt="Poyraz villa ve sonsuzluk havuzu">
   <div class="kapsayici">
     <p class="basi-ust">Villalar</p>
     <h1>Üç tip,<br>tek huzur</h1>

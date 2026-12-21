@@ -11,15 +11,17 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
+  <link rel="preload" as="image" href="img/buyuk/sahil-03.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="img/kucuk/sahil-03.jpg">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=37">
+  <link rel="stylesheet" href="css/ortak.css?v=39">
 </head>
 <body>
 <header data-ortak="menu"></header>
 <main>
 
 <section class="sayfa-basi">
-  <img decoding="async" src="img/buyuk/sahil-03.jpg" alt="Zeytinler arasından sahile inen yol">
+  <img fetchpriority="high" style="background-image: url(img/kucuk/sahil-03.jpg)" src="img/buyuk/sahil-03.jpg" alt="Zeytinler arasından sahile inen yol">
   <div class="kapsayici">
     <p class="basi-ust">Konum</p>
     <h1>Koyun en sakin<br>köşesi</h1>

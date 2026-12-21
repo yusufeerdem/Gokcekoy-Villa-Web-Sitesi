@@ -18,7 +18,7 @@
 
   video.muted = geri.muted = true;   // sessiz video, telefonda kullanıcı dokunmadan oynatılabilir
   // Ekran yönüne göre dikey (telefon) ya da yatay çekim
-  const dikey = window.innerHeight > window.innerWidth;
+  const dikey = window.innerHeight >= window.innerWidth;   // CSS'teki (orientation: portrait) ile aynı
   video.src = dikey ? "video/sinema-dikey.mp4" : "video/sinema-yatay.mp4";
   const geriKaynak = dikey ? "video/sinema-dikey-geri.mp4" : "video/sinema-yatay-geri.mp4";
   video.poster = dikey ? "img/sinema/d/001.webp" : "img/sinema/y/001.webp";
@@ -57,6 +57,9 @@
     requestAnimationFrame(() => document.documentElement.classList.add("sinema-hazir"));
   };
   video.addEventListener("loadeddata", ac, { once: true });
+  // İlk kare görseli videodan önce gelir: yazıların açılışı onu bekler, videoyu beklemez
+  const kapak = bolum.querySelector(".sinema-kapak img");
+  if (kapak) { if (kapak.complete) ac(); else kapak.addEventListener("load", ac, { once: true }); }
   video.addEventListener("error", ac, { once: true });
   setTimeout(ac, 2500);
 

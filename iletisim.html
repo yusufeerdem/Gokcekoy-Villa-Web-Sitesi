@@ -11,15 +11,17 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
+  <link rel="preload" as="image" href="img/buyuk/gece-02.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="img/kucuk/gece-02.jpg">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=37">
+  <link rel="stylesheet" href="css/ortak.css?v=39">
 </head>
 <body>
 <header data-ortak="menu"></header>
 <main>
 
 <section class="sayfa-basi">
-  <img decoding="async" src="img/buyuk/gece-02.jpg" alt="Terasta akşam yemeği">
+  <img fetchpriority="high" style="background-image: url(img/kucuk/gece-02.jpg)" src="img/buyuk/gece-02.jpg" alt="Terasta akşam yemeği">
   <div class="kapsayici">
     <p class="basi-ust">İletişim</p>
     <h1>Sizi koyda<br>ağırlayalım</h1>
