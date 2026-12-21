@@ -371,7 +371,9 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .yayin + .yayin { margin-top: 88px; }
   .uc-villa { gap: 56px; }
   .rakamlar { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
-  .rakamlar strong { font-size: clamp(40px, 12vw, 56px); }
+  .rakamlar strong { font-size: clamp(28px, 9vw, 56px); }
+  .rakamlar div { padding-right: 12px; }
+  .rakamlar div + div { padding-left: 16px; }
   .rakamlar div:nth-child(3) { border-left: 0; padding-left: 0; }
   .vitrin { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 160px 160px; gap: 10px; }
   .vitrin a:first-child { grid-column: span 2; grid-row: auto; }
