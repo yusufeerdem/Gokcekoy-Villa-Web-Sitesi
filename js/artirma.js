@@ -8,6 +8,8 @@ let artirma = null;            // güncel açık artırma kaydı
 let artirmaSayac;              // geri sayım zamanlayıcısı
 
 const artirmaTl = (n) => "₺" + Math.round(n).toLocaleString("tr-TR");
+// Tek dokunuşla artırma düğmeleri (en yüksek teklifin üzerine eklenir)
+const ARTIS_ADIMLARI = [25000, 100000, 250000, 500000];
 const artirmaAsgari = (a) => (a.en_yuksek ? Number(a.en_yuksek) + Number(a.min_artis) : Number(a.baslangic));
 // Açık sayılması için: artırma açık, süresi dolmamış ve villa hâlâ satışta olmalı
 const artirmaAcik = (a) => a.durum === "acik" && new Date(a.bitis) > new Date()
@@ -64,7 +66,11 @@ function artirmaCiz(yeniTeklif) {
           <form class="artirma-form" id="artirmaFormu" novalidate>
             <label class="alan"><input type="text" name="ad" required minlength="2" maxlength="80" autocomplete="name" placeholder=" "><span>Ad soyad</span></label>
             <label class="alan"><input type="tel" name="telefon" required maxlength="20" autocomplete="tel" placeholder=" "><span>Telefon</span></label>
-            <label class="alan sabit"><input type="text" name="tutar" inputmode="numeric" required aria-describedby="artirmaIpucu"><span>Teklifiniz (₺)</span></label>
+            <fieldset class="artirma-hizli">
+              <legend>Tek dokunuşla artırın</legend>
+              <div>${ARTIS_ADIMLARI.map((a) => `<button type="button" data-artis="${a}"><span>+${artirmaTl(a)}</span><small></small></button>`).join("")}</div>
+            </fieldset>
+            <label class="alan sabit"><input type="text" name="tutar" inputmode="numeric" required aria-describedby="artirmaIpucu"><span>Ya da tutarı kendiniz yazın (₺)</span></label>
             <p class="artirma-ipucu" id="artirmaIpucu"></p>
             <div class="form-alt">
               <button type="submit" class="dugme dugme-koyu">Teklif verin</button>
@@ -79,6 +85,14 @@ function artirmaCiz(yeniTeklif) {
         </div>
       </div>`;
     document.getElementById("artirmaFormu").addEventListener("submit", artirmaGonder);
+    // Artırma düğmesi: en yüksek teklifin (yoksa başlangıç fiyatının) üzerine ekler ve teklifi hemen gönderir.
+    // Ad ve telefon boşsa form önce onları ister; tutar yine de kutuya yazılmış olur.
+    document.querySelectorAll(".artirma-hizli button").forEach((b) => b.addEventListener("click", () => {
+      const f = document.getElementById("artirmaFormu");
+      const taban = Number(artirma.en_yuksek || artirma.baslangic);
+      f.tutar.value = (taban + Number(b.dataset.artis)).toLocaleString("tr-TR");
+      f.requestSubmit();
+    }));
     // Tutar yazılırken binlik ayırıcı ekle (68500000 -> 68.500.000)
     const tutar = document.querySelector("#artirmaFormu [name=tutar]");
     tutar.addEventListener("input", () => {
@@ -94,6 +108,12 @@ function artirmaCiz(yeniTeklif) {
     e.classList.remove("artirma-yeni"); void e.offsetWidth; e.classList.add("artirma-yeni");
   }
   document.getElementById("artirmaIpucu").textContent = acik ? `En az ${artirmaTl(asgari)}` : "";
+  // Düğmelerin altında, basılınca verilecek teklif yazar
+  const taban = Number(artirma.en_yuksek || artirma.baslangic);
+  document.querySelectorAll(".artirma-hizli button").forEach((b) => {
+    b.querySelector("small").textContent = artirmaTl(taban + Number(b.dataset.artis));
+    b.setAttribute("aria-label", `${artirmaTl(taban + Number(b.dataset.artis))} teklif verin`);
+  });
   const tutar = document.querySelector("#artirmaFormu [name=tutar]");
   // Kutu boşsa ya da yazılı tutar artık yetersizse en düşük geçerli tutarı öner
   const yazili = Number(tutar.value.replace(/\D/g, ""));
@@ -125,13 +145,13 @@ async function artirmaGonder(e) {
   const goster = (metin, alan) => {
     hata.textContent = metin; hata.hidden = false;
     if (alan) { f[alan].classList.add("hatali"); f[alan].setAttribute("aria-invalid", "true"); f[alan].focus(); }
-    else f.querySelector("button").focus();     // düğme devre dışıyken düşen odağı geri getir
+    else f.querySelector("button[type=submit]").focus();     // düğme devre dışıyken düşen odağı geri getir
   };
   if (ad.length < 2) return goster("Adınızı yazın.", "ad");
   if (telefon.length < 10 || telefon.length > 15) return goster("Geçerli bir telefon numarası yazın.", "telefon");
   if (!tutar) return goster("Teklif tutarını yazın.", "tutar");
 
-  const dugme = f.querySelector("button");
+  const dugme = f.querySelector("button[type=submit]");
   dugme.disabled = true; dugme.textContent = "Gönderiliyor";
   const { data, error } = await canliIstemci.rpc("teklif_ver", { p_ihale: artirma.id, p_ad: ad, p_telefon: telefon, p_tutar: tutar });
   dugme.disabled = false; dugme.textContent = "Teklif verin";

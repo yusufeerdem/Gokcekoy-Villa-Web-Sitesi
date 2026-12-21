@@ -669,3 +669,14 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .artirma-durum div:first-child { grid-column: 1 / -1; border-bottom: var(--cizgi); }
   .artirma-durum div:nth-child(2) { border-left: 0; padding-left: 0; }
 }
+
+/* Tek dokunuşla artırma düğmeleri */
+.artirma-hizli { border: 0; padding: 0; margin: 0; min-width: 0; }
+.artirma-hizli legend { font-size: 14px; color: var(--gri); margin-bottom: 12px; padding: 0; }
+.artirma-hizli div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.artirma-hizli button { display: grid; gap: 4px; padding: 14px 8px; border: 1px solid var(--murekkep); background: none; color: var(--murekkep);
+  font: 500 16px var(--govde); cursor: pointer; transition: background .2s, color .2s; text-align: center; }
+.artirma-hizli button small { font-size: 12px; font-weight: 400; opacity: .7; font-variant-numeric: tabular-nums; }
+.artirma-hizli button:hover { background: var(--murekkep); color: var(--kirec); }
+.artirma-hizli button:focus-visible { outline: 2px solid var(--ege); outline-offset: 2px; }
+@media (max-width: 759px) { .artirma-hizli div { grid-template-columns: 1fr 1fr; } }
