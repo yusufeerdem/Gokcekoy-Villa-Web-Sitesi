@@ -134,3 +134,34 @@ function projeBilgileriniDoldur() {
 menuyuOlustur();
 altBilgiyiOlustur();
 projeBilgileriniDoldur();
+
+
+// Sayfa başlarındaki döngü videoları (ör. villalar.html): ekran yönüne göre dikey ya da yatay sürüm,
+// yalnızca ekrandayken oynar, hareket azaltmada oynamaz. iPhone Düşük Güç Modu'nda video kendiliğinden
+// oynatılamazsa aynı MP4 bir <img> olarak gösterilir (Safari görsel içindeki videoyu her koşulda oynatır).
+document.addEventListener("DOMContentLoaded", () => {
+  const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".basi-video").forEach((video) => {
+    if (azHareket) { video.remove(); return; }   // ilk kare görseli kalır
+    const dikey = innerHeight >= innerWidth;
+    video.muted = true;
+    video.src = dikey ? video.dataset.dikey : video.dataset.yatay;
+    let gorselde = false;
+    const gorseleGec = () => {
+      if (gorselde) return; gorselde = true;
+      const img = document.createElement("img");
+      img.className = "basi-video"; img.alt = ""; img.setAttribute("aria-hidden", "true");
+      img.src = video.src;
+      img.addEventListener("load", () => video.replaceWith(img), { once: true });
+      img.addEventListener("error", () => { gorselde = false; }, { once: true });   // desteklenmiyorsa ilk kare görseli kalır
+    };
+    const oynat = () => {
+      if (gorselde) return;
+      const p = video.play();
+      if (p) p.catch((h) => { if (h && h.name === "NotAllowedError") gorseleGec(); });
+    };
+    video.addEventListener("playing", () => video.classList.add("oynuyor"), { once: true });
+    addEventListener("touchend", oynat, { once: true, passive: true });   // ilk dokunuşta bir kez daha dene
+    new IntersectionObserver(([k]) => { if (k.isIntersecting) oynat(); else if (!gorselde) video.pause(); }, { threshold: 0.1 }).observe(video);
+  });
+});

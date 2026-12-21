@@ -549,7 +549,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 
 /* ---------- İç sayfa başları: açılış ---------- */
 .hareketli .sayfa-basi > img { will-change: transform; }
-.hareketli .sayfa-basi h1 .satir-kap { display: block; overflow: hidden; padding-bottom: .06em; }
+.hareketli .sayfa-basi h1 .satir-kap { display: block; overflow: hidden; padding: .14em 0 .06em; margin-top: -.14em; }   /* üstteki boşluk Ü, Ö gibi harflerin noktaları kesilmesin diye */
 .hareketli .sayfa-basi h1 .satir { display: block; transform: translateY(105%); transition: transform 1.2s cubic-bezier(.2,.7,.1,1); }
 .hareketli .sayfa-basi.acik h1 .satir { transform: none; }
 .hareketli .sayfa-basi.acik h1 .satir-kap:nth-child(2) .satir { transition-delay: .12s; }
@@ -866,3 +866,10 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .sinema-baglantilar { margin-top: 18px; }
 }
 .plan-kart-baglantilar { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; }
+
+/* Sayfa başı videosu: ilk kare görselinin üstünde; oynamaya başlayınca yumuşakça görünür */
+.sayfa-basi > picture, .sayfa-basi > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sayfa-basi > .basi-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.sayfa-basi > .basi-video.oynuyor, .sayfa-basi > img.basi-video { opacity: 1; }
+/* Videolu sayfa başında yazının arkası daha koyu: parlak pencere ve gökyüzü karelerinde de okunur */
+.sayfa-basi:has(.basi-video)::after { background: linear-gradient(180deg, rgba(16, 33, 43, .5) 0%, rgba(16, 33, 43, .12) 22%, rgba(16, 33, 43, .38) 42%, rgba(16, 33, 43, .5) 60%, rgba(16, 33, 43, .78) 100%); }
