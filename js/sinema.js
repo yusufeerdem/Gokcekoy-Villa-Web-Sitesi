@@ -31,18 +31,17 @@
 
   // Alt yazı ve ilerleme çubuğu videonun anına göre; yalnızca değişince yazılır
   let aktif = -1;
-  function guncelle() {
-    const t = video.currentTime;
+  function guncelle(t = video.currentTime, sure = video.duration) {
     const i = Math.max(0, altyazilar.findIndex((a) => t >= +a.dataset.bas && t < +a.dataset.son));
     if (i !== aktif) {
       aktif = i;
       altyazilar.forEach((a, j) => a.classList.toggle("aktif", j === i));
     }
-    if (cubuk && video.duration) cubuk.style.transform = `scaleX(${(t / video.duration).toFixed(4)})`;
+    if (cubuk && sure) cubuk.style.transform = `scaleX(${(t / sure).toFixed(4)})`;
   }
   const izle = () => { guncelle(); if (!video.paused) requestAnimationFrame(izle); };
   video.addEventListener("play", () => requestAnimationFrame(izle));
-  video.addEventListener("seeked", guncelle);
+  video.addEventListener("seeked", () => guncelle());
   guncelle();
 
   // Hareket azaltma açıksa video kendiliğinden oynamaz, ilk kare görünür
@@ -62,9 +61,37 @@
     });
   });
 
+  // iPhone'da Düşük Güç Modu ya da veri tasarrufu açıkken Safari videoların kendiliğinden oynamasına izin vermez.
+  // O durumda aynı MP4 bir <img> olarak gösterilir: Safari görsel içindeki videoyu her koşulda sessiz ve döngüyle oynatır.
+  // (Bu yöntem yalnızca Safari'de çalışır; Chrome zaten engellemediği için oraya hiç düşülmez.)
+  let gorselde = false;
+  function gorseleGec() {
+    if (gorselde) return; gorselde = true;
+    const img = document.createElement("img");
+    img.className = "sinema-video";
+    img.alt = ""; img.setAttribute("aria-hidden", "true");
+    img.src = video.currentSrc || video.src;
+    img.addEventListener("load", () => {
+      const sure = video.duration || 8.87;
+      video.replaceWith(img);
+      // Görseldeki videonun anı okunamaz; alt yazılar aynı süreyle saate göre ilerler
+      const bas = performance.now();
+      const dongu = () => { guncelle(((performance.now() - bas) / 1000) % sure, sure); requestAnimationFrame(dongu); };
+      requestAnimationFrame(dongu);
+    }, { once: true });
+    img.addEventListener("error", () => { gorselde = false; }, { once: true });   // tarayıcı desteklemiyorsa video ilk karede kalır
+  }
+  const oynat = () => {
+    if (gorselde) return;
+    const p = video.play();
+    if (p) p.catch((h) => { if (h && h.name === "NotAllowedError") gorseleGec(); });
+  };
+  // İlk dokunuşta bir kez daha dene (bazı tarayıcılar dokunuştan sonra izin verir)
+  addEventListener("touchend", oynat, { once: true, passive: true });
+
   // Yalnızca ekrandayken oynat (pil ve işlemci boşuna harcanmasın)
   new IntersectionObserver(([k]) => {
-    if (k.isIntersecting) video.play().catch(() => {});
-    else video.pause();
+    if (k.isIntersecting) oynat();
+    else if (!gorselde) video.pause();
   }, { threshold: 0.2 }).observe(bolum);
 })();
