@@ -14,7 +14,7 @@
   <link rel="preload" as="image" href="img/sinema/d/001.webp" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="image" href="img/sinema/y/001.webp" media="(orientation: landscape)" fetchpriority="high">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=45">
+  <link rel="stylesheet" href="css/ortak.css?v=48">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -28,32 +28,26 @@
       <source media="(orientation: portrait)" srcset="img/sinema/d/001.webp">
       <img src="img/sinema/y/001.webp" alt="" fetchpriority="high">
     </picture>
-    <video class="sinema-video" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-    <video class="sinema-video sinema-geri" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <!-- Gündüzden geceye drone çekimi; kendiliğinden ve döngüyle oynar (araclar/sinema_dongu.sh) -->
+    <video class="sinema-video" muted playsinline loop preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <div class="sinema-karartma" aria-hidden="true"></div>
     <div class="kapsayici sinema-yazilar">
-      <div class="sinema-yazi" data-bas="-1" data-son="0.2">
+      <div class="sinema-yazi">
         <p class="basi-ust">Ege kıyısında <span data-proje="villaSayisi">24</span> villa, <span data-proje="teslim">2028</span> teslim</p>
         <h1><span class="satir-kap"><span class="satir">Denizin en</span></span> <span class="satir-kap"><span class="satir">sakin hâli.</span></span></h1>
-        <p class="kaydir-ipucu" aria-hidden="true">Koyu keşfetmek için kaydırın</p>
-      </div>
-      <div class="sinema-yazi" data-bas="0.24" data-son="0.44">
-        <p class="sinema-buyuk">Yamaçta üç sıra, <span data-proje="villaSayisi">24</span> villa.</p>
-        <p class="sinema-kucuk">Villalar yamacın eğimine yerleşti; hiçbiri diğerinin manzarasını kapatmıyor.</p>
-      </div>
-      <div class="sinema-yazi" data-bas="0.5" data-son="0.7">
-        <p class="sinema-buyuk">Gün batınca koy kendi ışığıyla yanar.</p>
-        <p class="sinema-kucuk">Sıcak, alçak aydınlatma; yıldızları kapatmayan bir gece.</p>
-      </div>
-      <div class="sinema-yazi" data-bas="0.76" data-son="2">
-        <p class="sinema-buyuk">Denize <span data-proje="denizeUzaklik">150</span> metre.</p>
-        <p class="sinema-kucuk">Özel plaj, ahşap iskele ve <span data-proje="toplamAlan">60000</span> m² zeytinlik.</p>
+        <!-- Videodaki ana göre değişen alt yazılar: gündüz, gün batımı, gece -->
+        <div class="sinema-altyazilar">
+          <p class="sinema-altyazi" data-bas="0" data-son="3"><b>Yamaçta üç sıra, <span data-proje="villaSayisi">24</span> villa.</b> Hiçbiri diğerinin manzarasını kapatmıyor.</p>
+          <p class="sinema-altyazi" data-bas="3" data-son="5.4"><b>Denize <span data-proje="denizeUzaklik">150</span> metre.</b> Özel plaj, ahşap iskele, zeytinlik.</p>
+          <p class="sinema-altyazi" data-bas="5.4" data-son="99"><b>Gün batınca koy kendi ışığıyla yanar.</b> Yıldızları kapatmayan alçak ışıklar.</p>
+        </div>
         <div class="basi-dugmeler">
           <a href="villalar.html" class="dugme dugme-acik">Villaları inceleyin</a>
           <a href="#filmKarti" class="dugme dugme-cizgi">Tanıtım filmini izleyin</a>
         </div>
       </div>
     </div>
+    <button class="sinema-dur" type="button" id="sinemaDur" aria-label="Giriş videosunu durdur">Durdur</button>
     <div class="sinema-ilerleme" aria-hidden="true"><span></span></div>
   </div>
 </section>
@@ -207,8 +201,8 @@
 <script src="js/veri.js?v=24"></script>
 <script src="js/ortak.js?v=30"></script>
 <script src="js/villalar.js?v=24"></script>
-<script src="js/canliplan.js?v=31"></script>
-<script src="js/sinema.js?v=34"></script>
+<script src="js/canliplan.js?v=32"></script>
+<script src="js/sinema.js?v=36"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>

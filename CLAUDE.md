@@ -9,7 +9,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ## Sayfalar
 | Dosya | Sayfa | İçerik |
 |---|---|---|
-| `index.html` | Ana sayfa | Sinematik giriş (kaydırdıkça drone çekimi gündüzden geceye ilerler), yatay kaydırmalı 3 villa tipi, satış durumu, öne çıkan görseller |
+| `index.html` | Ana sayfa | Giriş: kendiliğinden döngüyle oynayan drone videosu (gündüz → gece), videoya göre değişen alt yazı, yatay kaydırmalı 3 villa tipi, satış durumu, öne çıkan görseller |
 | `proje.html` | Proje | Mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
 | `villalar.html` | Villalar | 3 villa tipi: 6'şar fotoğraflık kaydırmalı galeri (`VILLA_GORSELLERI`), kat planları, satış planı, fiyat |
 | `galeri.html` | Galeri | ~20 görsel, kategoriye göre filtre (dış cephe, iç mekân, havuz, sahil, gece) |
@@ -28,7 +28,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/villalar.js       # villa kartları, satış durumu planı (SVG), karşılaştırma tablosu
 ├── js/galeri.js         # galeri filtresi ve büyük görsel penceresi
 ├── js/hesaplama.js      # taksit hesabı ve bilgi formu (?villa=V09 / ?tip=lodos adres seçimi)
-├── js/sinema.js         # ana sayfa sinematik girişi: drone videosu kaydırma hedefine doğru oynatılır (kare atlatılmaz)
+├── js/sinema.js         # ana sayfa girişi: döngü videosu, videonun anına göre alt yazı, Durdur/Oynat
 ├── js/hareket.js        # kaydırmaya bağlı hareketler: görsel açılımları, yatay villa şeridi
 ├── js/canli.js          # Vaziyet Satış Paneli bağlantısı: canlı satış durumu ve form talepleri
 ├── js/supabase.js       # Supabase istemci kütüphanesi (npm'den alınmış sabit kopya)
@@ -62,10 +62,9 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Listelerde ve galeride `img/kucuk/`, büyük görünümde `img/buyuk/` kullanılır. Ekranın yarısından
   geniş görünen karolarda (ana sayfa vitrinindeki büyük karolar, galerideki geniş kareler) `img/buyuk/` kullanılabilir.
 - Görseller JPEG, ilk ekrandaki görsel hariç hepsinde `loading="lazy"`.
-- Sinematik giriş videolarıdır: `video/sinema-dikey.mp4` (telefon, 9:16) ve `video/sinema-yatay.mp4` (16:9), ayrıca
-  yukarı kaydırmada oynatılan ters kopyaları `…-geri.mp4` (ilk yukarı kaydırmada indirilir). Üretim: `araclar/sinema_video.sh`.
-  img/sinema/ karelerinden 24 fps, `-g 8 -bf 0` ile üretilir (geri atlamalar hızlı olsun). Video kare kare
-  atlatılmaz; kaydırma hedefinin gerisindeyse ileri oynatılır, böylece telefonun donanım çözücüsü çalışır.
+- Ana sayfa girişi tek videodur ve kendiliğinden oynar: `video/sinema-dongu-dikey.mp4` (telefon) ve
+  `video/sinema-dongu-yatay.mp4`. `araclar/sinema_dongu.sh` img/sinema/ karelerini 30 fps'e çıkarır, sonda geceyi
+  gündüze karıştırır (dikişsiz döngü). Alt yazıların saniyeleri index.html'deki data-bas/data-son alanlarındadır.
   Telefonda video 5 MB'ı geçmez.
 - Kaynak çekimler: Higgsfield Seedance 2.6, 1080p, 8 sn, gündüzden geceye tek çekim (16:9 ve 9:16).
 - Hareket azaltma tercihi açıksa sinematik giriş ve yatay şerit hareket etmez, içerik normal akışta görünür.

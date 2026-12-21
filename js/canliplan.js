@@ -128,6 +128,8 @@ function planKartGoster(no, odakla = true) {
   kart.dataset.no = no;
   document.querySelectorAll(".plan-isaret").forEach((x) => x.setAttribute("aria-expanded", x.dataset.no === no));
   kart.className = "plan-kart " + v.durum;
+  // Villa tipinin sayfasına (fotoğraflar, kat planı, özellikler) giden bağlantı her kartta bulunur
+  const incele = `<a class="yazi-bag" href="villalar.html#${v.tip}">Villayı inceleyin</a>`;
   kart.innerHTML = `
     <button class="plan-kart-kapat" type="button" aria-label="Kartı kapat"><span class="kapat-isaret" aria-hidden="true"></span></button>
     <img src="img/kucuk/${t.gorsel}.jpg" alt="" width="640" height="360">
@@ -137,12 +139,12 @@ function planKartGoster(no, odakla = true) {
       <p class="plan-kart-olcu">${t.oda}, ${t.kapali} m² kapalı alan, ${t.arsa} m² arsa</p>
       ${planArtirma && planArtirma.villa_no === v.no && planArtirma.durum === "acik" && new Date(planArtirma.bitis) > new Date() && v.durum === "satista"
         ? `<p class="plan-kart-not">Bu villa açık artırmada. ${planArtirma.en_yuksek ? `En yüksek teklif ${tl(planArtirma.en_yuksek)}.` : `Açık artırma ${tl(planArtirma.baslangic)} ile başlar.`}</p>
-           <a class="yazi-bag" href="villalar.html#acik-artirma">Teklif verin</a>`
+           <p class="plan-kart-baglantilar"><a class="yazi-bag" href="villalar.html#acik-artirma">Teklif verin</a>${incele}</p>`
         : v.durum === "satildi"
         ? `<p class="plan-kart-not">Bu villa satıldı. Aynı tipte satışta ${sayac("satista", v.tip)} villa var.</p>
-           <a class="yazi-bag" href="villalar.html#satis-durumu">${t.ad} villalarına bakın</a>`
+           <p class="plan-kart-baglantilar"><a class="yazi-bag" href="villalar.html#satis-durumu">Satıştaki ${t.ad} villaları</a>${incele}</p>`
         : `<p class="plan-kart-fiyat">${tl(t.fiyat)}</p>
-           <a class="yazi-bag" href="iletisim.html?villa=${v.no}#form">Bu villa için görüşme ayarlayın</a>`}
+           <p class="plan-kart-baglantilar"><a class="yazi-bag" href="iletisim.html?villa=${v.no}#form">Görüşme ayarlayın</a>${incele}</p>`}
     </div>`;
   kart.hidden = false;
   kart.querySelector(".plan-kart-kapat").addEventListener("click", () => planKartKapat(true));

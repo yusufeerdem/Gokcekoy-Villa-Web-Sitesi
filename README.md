@@ -66,7 +66,7 @@ Proje 8 adımda, her adım onaylandıktan sonra bir sonrakine geçilerek yapıld
 ## Teknik notlar
 
 - **Saf HTML, CSS ve JavaScript.** Framework ve derleme adımı yok; tek kütüphane veritabanı bağlantısı için Supabase istemcisi.
-- **Sinematik giriş:** Ana sayfada aşağı kaydırdıkça koyun drone çekimi kare kare ilerler ve gündüzden geceye döner (Higgsfield ile üretilen 1080p tek çekim; telefonda dikey, bilgisayarda yatay sürüm; WebP kareler tuvale çizilir, Apple ürün sayfalarındaki teknik). Villa tipleri yatay kayan bir şeritte gelir, görseller perde gibi açılır. Hareket azaltma tercihi olanlar için hareketsiz sürüm gösterilir.
+- **Sinematik giriş:** Ana sayfada koyun drone çekimi kendiliğinden döngüyle oynar, gündüzden geceye döner ve yeniden gündüze karışır; başlığın altındaki yazı videoyla birlikte değişir (Higgsfield ile üretilen tek çekim; telefonda dikey, bilgisayarda yatay sürüm; kareler hareket kestirimiyle 30 fps'e çıkarıldı). Villa tipleri yatay kayan bir şeritte gelir, görseller perde gibi açılır. Hareket azaltma tercihi olanlar için hareketsiz sürüm gösterilir.
 - **Canlı satış durumu:** Villaların satış durumu [Vaziyet Satış Paneli](https://yusufeerdem.github.io/vaziyet/)'nin veritabanından (Supabase) okunur ve canlı dinlenir. Panelde bir villa satıldı yapılınca bu site sayfa yenilenmeden güncellenir. Bağlantı kurulamazsa [`js/veri.js`](js/veri.js)'teki bilgiler kullanılır.
 - **Görüşme formu:** Gönderilen talepler panele düşer (portföy çalışmasıdır; gerçek bilgi girilmemesi formda belirtilir).
 - **Kat planları** SVG olarak kodla çizilir; sayfa, odaların toplamını villanın kapalı alanıyla karşılaştırarak kendini doğrular.
