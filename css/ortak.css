@@ -833,30 +833,36 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .plan-kilit, .plan-kilit body { overflow: hidden; }   /* kart penceresi açıkken arkadaki sayfa kaymaz */
 
 /* ---------- Ana sayfa girişi: kendiliğinden oynayan döngü video ----------
-   Tek ekran yüksekliğinde; başlık sabit, altındaki alt yazı videonun anına göre değişir. */
+   Video ekranın büyük kısmında açık kalır; yazılar alt kenarda, küçük ve sade bir blok. */
 .sinema { height: 100vh; height: 100svh; min-height: 560px; }
 .sinema-sahne { position: relative; height: 100%; }
-.sinema-yazi { opacity: 1; bottom: clamp(72px, 11vh, 120px); will-change: auto; }
-.sinema-altyazilar { display: grid; margin-top: 22px; max-width: 40ch; }
-.sinema-altyazi { grid-area: 1 / 1; margin: 0; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.5; opacity: 0; transform: translateY(8px);
+.sinema-karartma { background: linear-gradient(180deg, rgba(16,33,43,.45) 0%, rgba(16,33,43,0) 18%, rgba(16,33,43,0) 58%, rgba(16,33,43,.78) 100%); }
+.sinema-yazi { opacity: 1; bottom: clamp(32px, 7vh, 88px); will-change: auto; }
+.sinema-yazi .basi-ust { font-size: 14px; }
+.sinema-yazi h1 { font-size: clamp(40px, 6.4vw, 104px); max-width: 11ch; }
+.sinema-altyazilar { display: grid; margin-top: 14px; }
+.sinema-altyazi { grid-area: 1 / 1; margin: 0; font-size: clamp(16px, 1.4vw, 19px); font-weight: 500; opacity: 0; transform: translateY(6px);
   transition: opacity .3s ease, transform .3s ease; }
-.sinema-altyazi b { display: block; font: var(--baslik-agirlik) clamp(21px, 2.2vw, 30px)/1.15 var(--baslik); letter-spacing: -.03em; margin-bottom: 4px; }
-.sinema-altyazi.aktif { opacity: .92; transform: none; transition: opacity .7s ease .35s, transform .9s cubic-bezier(.2,.7,.1,1) .35s; }   /* önce eskisi söner, sonra yenisi gelir */
-.sinema .basi-dugmeler { margin-top: 28px; }
-.sinema-dur { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(18px, 3vh, 32px); z-index: 2; min-height: 40px; padding: 0 16px;
-  background: rgba(16, 33, 43, .45); color: var(--kirec); border: 1px solid rgba(243, 244, 242, .5); font: 500 14px var(--govde); cursor: pointer; }
-.sinema-dur:hover { background: var(--kirec); color: var(--murekkep); }
-/* Açılış: başlıktan sonra alt yazı ve düğmeler gelir */
-.hareketli .sinema .sinema-altyazilar, .hareketli .sinema .basi-dugmeler, .hareketli .sinema .sinema-dur { opacity: 0; transform: translateY(20px);
+.sinema-altyazi.aktif { opacity: .9; transform: none; transition: opacity .7s ease .35s, transform .9s cubic-bezier(.2,.7,.1,1) .35s; }   /* önce eskisi söner, sonra yenisi gelir */
+.sinema-baglantilar { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: 22px; }
+.sinema-baglantilar .dugme { padding: 13px 22px; }
+.sinema-film { color: var(--kirec); font-weight: 500; border-bottom: 1px solid rgba(243, 244, 242, .6); padding-bottom: 3px; }
+.sinema-film:hover { border-bottom-color: var(--kirec); }
+/* Açılış: başlıktan sonra alt yazı ve bağlantılar gelir */
+.hareketli .sinema .sinema-altyazilar, .hareketli .sinema .sinema-baglantilar { opacity: 0; transform: translateY(16px);
   transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.1,1); }
 .hareketli.sinema-hazir .sinema .sinema-altyazilar { opacity: 1; transform: none; transition-delay: 1.3s; }
-.hareketli.sinema-hazir .sinema .basi-dugmeler { opacity: 1; transform: none; transition-delay: 1.5s; }
-.hareketli.sinema-hazir .sinema .sinema-dur { opacity: 1; transform: none; transition-delay: 1.8s; }
+.hareketli.sinema-hazir .sinema .sinema-baglantilar { opacity: 1; transform: none; transition-delay: 1.5s; }
 .sinema.sabit .sinema-altyazi { opacity: 0; }
-.sinema.sabit .sinema-altyazi.aktif { opacity: .92; transform: none; transition: opacity .7s ease .35s, transform .9s cubic-bezier(.2,.7,.1,1) .35s; }   /* önce eskisi söner, sonra yenisi gelir */
+.sinema.sabit .sinema-altyazi.aktif { opacity: .9; transform: none; }
+/* Geniş ekranda yazı bloğu ekranın ortasına yakın başlar; karartma da orada başlasın (gündüz karesinde okunurluk) */
+@media (min-width: 760px) {
+  .sinema-karartma { background: linear-gradient(180deg, rgba(16,33,43,.45) 0%, rgba(16,33,43,0) 18%, rgba(16,33,43,0) 36%, rgba(16,33,43,.5) 52%, rgba(16,33,43,.82) 100%); }
+}
 @media (max-width: 759px) {
-  .sinema-yazi h1 { font-size: clamp(48px, 13vw, 64px); }
-  .sinema .basi-dugmeler { flex-direction: column; align-items: stretch; gap: 10px; }
-  .sinema-dur { bottom: auto; top: 96px; }
+  .sinema-yazi .basi-ust { font-size: 13px; }
+  .sinema-yazi h1 { font-size: clamp(36px, 10vw, 46px); }
+  .sinema-altyazi { font-size: 15px; }
+  .sinema-baglantilar { margin-top: 18px; }
 }
 .plan-kart-baglantilar { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; }

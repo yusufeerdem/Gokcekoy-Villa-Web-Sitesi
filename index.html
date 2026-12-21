@@ -14,13 +14,13 @@
   <link rel="preload" as="image" href="img/sinema/d/001.webp" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="image" href="img/sinema/y/001.webp" media="(orientation: landscape)" fetchpriority="high">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=51">
+  <link rel="stylesheet" href="css/ortak.css?v=53">
 </head>
 <body>
 <header data-ortak="menu"></header>
 <main>
 
-<!-- Sinematik giriş: kaydırdıkça koyun drone çekimi ilerler, gündüz geceye döner (js/sinema.js) -->
+<!-- Sinematik giriş: koyun drone çekimi kendiliğinden döngüyle oynar (gündüz → gece → gündüz) -->
 <section class="sinema" id="sinema" aria-label="Gökçekoy koyuna kuşbakışı">
   <div class="sinema-sahne">
     <!-- Videonun ilk karesi: video inene kadar ekran boş kalmasın diye hemen görünür -->
@@ -37,17 +37,16 @@
         <h1><span class="satir-kap"><span class="satir">Denizin en</span></span> <span class="satir-kap"><span class="satir">sakin hâli.</span></span></h1>
         <!-- Videodaki ana göre değişen alt yazılar: gündüz, gün batımı, gece -->
         <div class="sinema-altyazilar">
-          <p class="sinema-altyazi" data-bas="0" data-son="3"><b>Yamaçta üç sıra, <span data-proje="villaSayisi">24</span> villa.</b> Hiçbiri diğerinin manzarasını kapatmıyor.</p>
-          <p class="sinema-altyazi" data-bas="3" data-son="5.4"><b>Denize <span data-proje="denizeUzaklik">150</span> metre.</b> Özel plaj, ahşap iskele, zeytinlik.</p>
-          <p class="sinema-altyazi" data-bas="5.4" data-son="99"><b>Gün batınca koy kendi ışığıyla yanar.</b> Yıldızları kapatmayan alçak ışıklar.</p>
+          <p class="sinema-altyazi" data-bas="0" data-son="3">Yamaçta üç sıra, <span data-proje="villaSayisi">24</span> villa.</p>
+          <p class="sinema-altyazi" data-bas="3" data-son="5.4">Denize <span data-proje="denizeUzaklik">150</span> metre, özel plaj.</p>
+          <p class="sinema-altyazi" data-bas="5.4" data-son="99">Gün batınca koy kendi ışığıyla yanar.</p>
         </div>
-        <div class="basi-dugmeler">
+        <div class="sinema-baglantilar">
           <a href="villalar.html" class="dugme dugme-acik">Villaları inceleyin</a>
-          <a href="#filmKarti" class="dugme dugme-cizgi">Tanıtım filmini izleyin</a>
+          <a href="#filmKarti" class="sinema-film">Tanıtım filmi</a>
         </div>
       </div>
     </div>
-    <button class="sinema-dur" type="button" id="sinemaDur" aria-label="Giriş videosunu durdur">Durdur</button>
     <div class="sinema-ilerleme" aria-hidden="true"><span></span></div>
   </div>
 </section>
@@ -202,7 +201,7 @@
 <script src="js/ortak.js?v=30"></script>
 <script src="js/villalar.js?v=24"></script>
 <script src="js/canliplan.js?v=32"></script>
-<script src="js/sinema.js?v=36"></script>
+<script src="js/sinema.js?v=38"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>

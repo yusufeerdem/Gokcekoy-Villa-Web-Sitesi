@@ -2,7 +2,7 @@
 // Koyun drone çekimi kendiliğinden oynar ve döngüyle tekrar eder: gündüz → gün batımı → gece → yeniden gündüz.
 // Video: video/sinema-dongu-dikey.mp4 (telefon) ya da sinema-dongu-yatay.mp4; araclar/sinema_dongu.sh üretir.
 // Başlığın altındaki alt yazı videonun anına göre değişir (data-bas / data-son saniye).
-// Video yalnızca ekrandayken oynar; "Durdur" ile durdurulur. Hareket azaltma açıksa kendiliğinden oynamaz.
+// Video yalnızca ekrandayken oynar. Hareket azaltma açıksa kendiliğinden oynamaz, ilk kare görünür.
 
 (function () {
   const bolum = document.getElementById("sinema");
@@ -10,7 +10,6 @@
   const video = bolum.querySelector(".sinema-video");
   const altyazilar = [...bolum.querySelectorAll(".sinema-altyazi")];
   const cubuk = bolum.querySelector(".sinema-ilerleme span");
-  const durDugme = document.getElementById("sinemaDur");
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Ekran yönüne göre dikey (telefon) ya da yatay çekim; CSS'teki (orientation: portrait) ile aynı kural
@@ -46,26 +45,7 @@
   video.addEventListener("seeked", guncelle);
   guncelle();
 
-  // Durdur / Oynat
-  let kullaniciDurdurdu = azHareket;
-  const durumYaz = () => {
-    durDugme.textContent = video.paused ? "Oynat" : "Durdur";
-    durDugme.setAttribute("aria-label", video.paused ? "Giriş videosunu oynat" : "Giriş videosunu durdur");
-  };
-  video.addEventListener("play", durumYaz);
-  video.addEventListener("pause", durumYaz);
-  durDugme.addEventListener("click", () => {
-    if (video.paused) { kullaniciDurdurdu = false; video.play().catch(() => {}); }
-    else { kullaniciDurdurdu = true; video.pause(); }
-  });
-  durumYaz();
-
-  // Yalnızca ekrandayken oynat (pil ve işlemci boşuna harcanmasın); hareket azaltmada yalnızca kullanıcı Oynat'a basınca
-  new IntersectionObserver(([k]) => {
-    if (k.isIntersecting && !kullaniciDurdurdu) video.play().catch(() => {});
-    else if (!k.isIntersecting) video.pause();
-  }, { threshold: 0.2 }).observe(bolum);
-
+  // Hareket azaltma açıksa video kendiliğinden oynamaz, ilk kare görünür
   if (azHareket) { bolum.classList.add("sabit"); video.preload = "metadata"; return; }
 
   // Açılış başlığı kelime kelime belirir: her kelime bulanıktan netleşerek yükselir
@@ -82,4 +62,9 @@
     });
   });
 
+  // Yalnızca ekrandayken oynat (pil ve işlemci boşuna harcanmasın)
+  new IntersectionObserver(([k]) => {
+    if (k.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  }, { threshold: 0.2 }).observe(bolum);
 })();
