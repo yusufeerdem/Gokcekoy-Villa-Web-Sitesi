@@ -8,13 +8,20 @@
   const bolum = document.getElementById("sinema");
   if (!bolum) return;
   const tuval = bolum.querySelector("canvas");
-  const ctx = tuval.getContext("2d");
+  const ctx = tuval.getContext("2d", { alpha: false });
   const sahneler = [...bolum.querySelectorAll("[data-bas]")];
+  const ilkYazi = sahneler[0];
   const cubuk = bolum.querySelector(".sinema-ilerleme span");
   const dikey = window.innerHeight > window.innerWidth;
   const klasor = dikey ? "d" : "y";
   const KARE_SAYISI = +bolum.dataset[dikey ? "dikeyKare" : "yatayKare"];
-  const kareler = new Array(KARE_SAYISI);
+  // Kareler önce sıkıştırılmış hâlde (blob, ~60 KB) indirilir; yalnızca o anki konumun çevresindeki
+  // birkaç kare arka planda çözülüp (ImageBitmap) bellekte tutulur. Böylece çizim sırasında ana iş
+  // parçacığında görüntü çözme olmaz (telefonda takılmanın ana nedeni) ve bellek şişmez.
+  const bloblar = new Array(KARE_SAYISI);
+  const cozulmus = new Map();   // kare no → ImageBitmap
+  const cozuluyor = new Set();
+  const ONDE = 7, ARKADA = 4, TUT = 9;
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const yol = (i) => `img/sinema/${klasor}/${String(i + 1).padStart(3, "0")}.webp`;
@@ -30,13 +37,30 @@
   // Kareyi "cover" mantığıyla çiz: ekranı doldurur, taşan kısım kırpılır.
   // f kesirli bir kare numarasıdır (ör. 41.6): 41. kare çizilir, üstüne 42. kare %60 saydamlıkla bindirilir.
   // Böylece kare atlaması hissedilmez, geçiş yumuşak olur.
-  const hazir = (i) => kareler[i] && kareler[i].complete && kareler[i].naturalWidth;
+  const hazir = (i) => cozulmus.has(i);
+  function coz(i) {
+    if (i < 0 || i >= KARE_SAYISI || !bloblar[i] || cozulmus.has(i) || cozuluyor.has(i)) return;
+    cozuluyor.add(i);
+    createImageBitmap(bloblar[i]).then((bm) => {
+      cozuluyor.delete(i);
+      const merkez = Math.round(simdiki * (KARE_SAYISI - 1));
+      if (i !== 0 && Math.abs(i - merkez) > TUT) { bm.close(); return; }
+      cozulmus.set(i, bm);
+      if (Math.abs(i - merkez) < 3) ciz(simdiki * (KARE_SAYISI - 1), true);
+    }).catch(() => cozuluyor.delete(i));
+  }
+  // Konumun çevresindeki kareleri çöz, uzaktakileri bellekten at (ilk kare her zaman kalır)
+  function pencere(f) {
+    const m = Math.round(f);
+    for (let d = 0; d <= ONDE; d++) { coz(m + d); if (d <= ARKADA) coz(m - d); }
+    cozulmus.forEach((bm, i) => { if (i !== 0 && Math.abs(i - m) > TUT) { bm.close(); cozulmus.delete(i); } });
+  }
   // Fare kayması (yalnızca fareli cihazlarda): görüntü fareye göre birkaç piksel kayar, derinlik hissi verir
   let fareX = 0, fareY = 0, hedefFareX = 0, hedefFareY = 0;
   function kareCiz(img, alfa) {
     const W = tuval.width, H = tuval.height;
-    const olcek = Math.max(W / img.naturalWidth, H / img.naturalHeight) * 1.04;   // kayma payı için %4 büyük
-    const w = img.naturalWidth * olcek, h = img.naturalHeight * olcek;
+    const olcek = Math.max(W / img.width, H / img.height) * 1.04;   // kayma payı için %4 büyük
+    const w = img.width * olcek, h = img.height * olcek;
     ctx.globalAlpha = alfa;
     ctx.drawImage(img, (W - w) / 2 + fareX * W * 0.015, (H - h) / 2 + fareY * H * 0.015, w, h);
     ctx.globalAlpha = 1;
@@ -46,11 +70,15 @@
     if (!zorla && Math.abs(f - sonCizilen) < 0.01) return;
     let alt = Math.floor(f), ust = Math.min(KARE_SAYISI - 1, alt + 1);
     const oran = f - alt;
-    while (alt > 0 && !hazir(alt)) alt--;   // henüz yüklenmemişse en yakın yüklenmiş kare
-    if (!hazir(alt)) return;
+    pencere(f);
+    // Henüz çözülmemişse en yakın çözülmüş kare (önce geriye, sonra ileriye bakılır)
+    let k = alt;
+    while (k > 0 && !hazir(k)) k--;
+    if (!hazir(k)) { k = alt; while (k < KARE_SAYISI - 1 && !hazir(k)) k++; }
+    if (!hazir(k)) return;
     sonCizilen = f;
-    kareCiz(kareler[alt], 1);
-    if (oran > 0.02 && hazir(ust) && ust !== alt) kareCiz(kareler[ust], oran);
+    kareCiz(cozulmus.get(k), 1);
+    if (k === alt && oran > 0.02 && hazir(ust) && ust !== alt) kareCiz(cozulmus.get(ust), oran);
   }
 
   // Bölüm içinde ne kadar ilerlendiği (0–1)
@@ -70,7 +98,9 @@
       const ic = Math.min(1, (p - bas) / 0.06, (son - p) / 0.06);
       const gorunur = Math.max(0, Math.min(1, ic));
       s.style.opacity = gorunur;
-      s.style.transform = `translateY(${(1 - gorunur) * 24}px)`;
+      // İlk yazı kaydırmayla birlikte yukarı süzülür (durağan kalmaz), diğerleri aşağıdan gelir
+      const kayma = s === ilkYazi ? -Math.min(1, p / 0.2) * 90 : (1 - gorunur) * 24;
+      s.style.transform = `translateY(${kayma.toFixed(1)}px)`;
       const gizli = gorunur < 0.5;
       s.setAttribute("aria-hidden", String(gizli));
       s.inert = gizli;   // görünmeyen sahnedeki düğmeler klavye odağı almaz
@@ -101,40 +131,51 @@
   }
   function kaydirildi() { guncelle(); }
 
-  // İlk kareyi hemen, kalanları sırayla yükle (önce her 6. kare, sonra aradakiler: kaba-ince)
-  function yukle(i) {
-    if (kareler[i]) return;
-    const img = new Image();
-    img.decoding = "async";
-    img.src = yol(i);
-    img.onload = () => { if (Math.abs(simdiki * (KARE_SAYISI - 1) - i) < 6) ciz(simdiki * (KARE_SAYISI - 1), true); };
-    kareler[i] = img;
-  }
-  yukle(0);
-  kareler[0].onload = () => {
-    boyutla(); ciz(simdiki * (KARE_SAYISI - 1), true);
+  // İlk kareyi hemen, kalanları sırayla indir (önce her 6. kare, sonra aradakiler: kaba-ince)
+  const indir = (i) => fetch(yol(i)).then((c) => { if (!c.ok) throw 0; return c.blob(); })
+    .then((b) => { bloblar[i] = b; pencere(simdiki * (KARE_SAYISI - 1)); });
+  let acildi = false;
+  const ac = () => {
+    if (acildi) return; acildi = true;
     requestAnimationFrame(() => document.documentElement.classList.add("sinema-hazir"));   // açılış animasyonu başlar
     if (!azHareket) setTimeout(donguyuBaslat, 1200);   // açılıştan sonra boşta hareket
   };
+  indir(0).then(() => cozulmus.get(0) || createImageBitmap(bloblar[0])).then((bm) => {
+    if (cozulmus.get(0) !== bm) { const eski = cozulmus.get(0); if (eski) eski.close(); }
+    cozulmus.set(0, bm); boyutla(); ciz(simdiki * (KARE_SAYISI - 1), true); ac();
+    if (!azHareket) siradaki();
+  }).catch(() => { ac(); guncelle(); });   // kare gelmese de yazılar görünsün
   // İlk kare çok geç gelirse açılışı bekletme
-  setTimeout(() => document.documentElement.classList.add("sinema-hazir"), 2500);
-  kareler[0].onerror = guncelle;   // kare gelmese de yazılar görünsün
+  setTimeout(ac, 2500);
 
   if (azHareket) {
     bolum.classList.add("sabit");
     sahneler.forEach((sh) => { sh.removeAttribute("aria-hidden"); sh.inert = false; });
     return;
   }
+  // Açılış başlığı kelime kelime belirir: her kelime bulanıktan netleşerek yükselir
+  let gecikme = 0.55;
+  bolum.querySelectorAll("h1 .satir").forEach((satir) => {
+    const kelimeler = satir.textContent.trim().split(/\s+/);
+    satir.textContent = "";
+    kelimeler.forEach((k, i) => {
+      const span = document.createElement("span");
+      span.className = "kelime"; span.textContent = k;
+      span.style.transitionDelay = `${(gecikme += 0.14).toFixed(2)}s`;
+      if (i) satir.append(" ");
+      satir.append(span);
+    });
+  });
   hedef = simdiki = ilerleme();
   yazilariGuncelle(simdiki);   // ilk sahneyi hemen göster, diğerlerini gizle (kare beklenmeden)
   const sira = [];
   for (let i = 6; i < KARE_SAYISI; i += 6) sira.push(i);
   for (let i = 1; i < KARE_SAYISI; i++) if (i % 6) sira.push(i);
   let s = 0;
-  (function siradaki() {
-    for (let n = 0; n < 6 && s < sira.length; n++) yukle(sira[s++]);
-    if (s < sira.length) setTimeout(siradaki, 60);
-  })();
+  function siradaki() {
+    const parti = sira.slice(s, s + 6); s += parti.length;
+    Promise.allSettled(parti.map(indir)).then(() => { if (s < sira.length) siradaki(); });
+  }
 
   window.addEventListener("scroll", kaydirildi, { passive: true });
   // Fareli cihazlarda fare konumunu izle

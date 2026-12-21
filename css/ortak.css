@@ -680,3 +680,28 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .artirma-hizli button:hover { background: var(--murekkep); color: var(--kirec); }
 .artirma-hizli button:focus-visible { outline: 2px solid var(--ege); outline-offset: 2px; }
 @media (max-width: 759px) { .artirma-hizli div { grid-template-columns: 1fr 1fr; } }
+
+/* Telefonda alacakaranlık cümlesi ile "Üç villa" başlığı arasındaki boşluk daraltılır */
+@media (max-width: 759px) {
+  .alacakaranlik p { padding-bottom: 24px; }
+}
+
+/* Telefonda villa şeridi sayfa kaydırmasına bağlı değildir: parmakla yana kaydırılır (doğal, takılmasız).
+   Sağdaki panonun kenarı görünür kalır, kaydırılabildiği anlaşılır. */
+@media (max-width: 759px) {
+  .yatay { height: auto !important; }
+  .yatay-sahne { position: relative; height: auto; padding: 56px 0 64px; gap: 28px; }
+  .yatay-serit { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px;
+    overscroll-behavior-x: contain; scrollbar-width: none; transform: none !important; will-change: auto; }
+  .yatay-serit::-webkit-scrollbar { display: none; }
+  .yatay-pano { width: 84vw; height: 64svh; max-height: 560px; scroll-snap-align: start; }
+}
+
+/* Açılış başlığı: kelimeler sırayla bulanıktan netleşip yükselir (satır maskesi yerine) */
+.hareketli .sinema h1 .satir-kap { overflow: visible; }
+.hareketli .sinema h1 .satir { transform: none; }
+.hareketli .sinema h1 .kelime { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(12px);
+  transition: opacity 1s ease, transform 1.3s cubic-bezier(.2,.7,.1,1), filter 1.1s ease; }
+.hareketli.sinema-hazir .sinema h1 .kelime { opacity: 1; transform: none; filter: none; }
+.hareketli .sinema .basi-ust { letter-spacing: .3em; transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.7,.1,1), letter-spacing 1.8s cubic-bezier(.2,.7,.1,1); }
+.hareketli.sinema-hazir .sinema .basi-ust { letter-spacing: .02em; }

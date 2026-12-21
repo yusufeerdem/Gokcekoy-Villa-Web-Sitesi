@@ -150,6 +150,8 @@
 
   // ---------- 5. Yatay şerit ----------
   const yatay = document.getElementById("villaTipleri");
+  // Telefonda şerit parmakla yana kaydırılır (CSS); kaydırmaya bağlı hareket yalnızca geniş ekranda
+  const telefon = matchMedia("(max-width: 759px)");
   const serit = yatay && yatay.querySelector(".yatay-serit");
 
   // Tek kaydırma döngüsü: her karede yalnızca ekrandaki öğeler hesaplanır
@@ -181,7 +183,7 @@
       e.style.transform = `translate3d(0, ${(merkez * hiz).toFixed(1)}px, 0)`;
     });
 
-    if (serit) {
+    if (serit && !telefon.matches) {
       const r = yatay.getBoundingClientRect();
       const mesafe = yatay.offsetHeight - ekranH;
       const p = Math.min(1, Math.max(0, -r.top / mesafe));
@@ -194,7 +196,8 @@
 
   // Yatay şerit yüksekliği: 1 px dikey kaydırma = 1 px yatay kayma
   function boyutla() {
-    if (serit) yatay.style.height = `${window.innerHeight + Math.max(0, serit.scrollWidth - window.innerWidth)}px`;
+    if (serit && telefon.matches) { yatay.style.height = ""; serit.style.transform = ""; }
+    else if (serit) yatay.style.height = `${window.innerHeight + Math.max(0, serit.scrollWidth - window.innerWidth)}px`;
     guncelle();
   }
   // Telefonda adres çubuğu açılıp kapanınca yükseklik değişir; yalnızca genişlik değişince yeniden ölç
@@ -208,7 +211,7 @@
     const sahne = yatay.querySelector(".yatay-sahne");
     serit.addEventListener("focusin", (e) => {
       const pano = e.target.closest(".yatay-pano");
-      if (!pano) return;
+      if (!pano || telefon.matches) return;
       setTimeout(() => {
         sahne.scrollLeft = 0;
         const solBosluk = parseFloat(getComputedStyle(serit).paddingLeft) || 0;
