@@ -614,3 +614,27 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .alacakaranlik { position: relative; height: 90vh; height: 90svh; display: flex; align-items: flex-end;
   background: linear-gradient(to bottom, var(--gun-zemin, var(--kirec)) 0%, var(--tas) 22%, color-mix(in srgb, var(--tas) 45%, var(--ege)) 42%, var(--ege) 64%, var(--murekkep) 100%); }
 .alacakaranlik p { font: 400 clamp(32px, 4.6vw, 64px)/1.1 var(--baslik); letter-spacing: -.02em; color: var(--kirec); padding-bottom: clamp(48px, 8vh, 96px); max-width: 16ch; }
+
+/* ---------- Ana sayfa aralıkları ----------
+   Açık bölümler aynı zemin rengini paylaştığı için tek bir yüzey gibi görünür;
+   alt ve üst boşluklar üst üste binmesin diye bölüm araları daraltılır. */
+.manifesto-bolum { padding: 72px 0 40px; }
+.canli-plan-bolum { padding: 40px 0 32px; }
+.malzeme-bolum.gun-bolum { padding: 72px 0 40px; }
+.gunluk { padding-top: 64px; }
+.alacakaranlik { height: 64vh; height: 64svh; }
+/* Telefonda saat zaten fotoğrafın üstünde büyük yazıyor; adımların küçük saat etiketi tekrar olmasın */
+.hareketli .gunluk-adimlar li::before { display: none; }
+.gunluk-adimlar li { min-height: 40vh; min-height: 40svh; }
+.gunluk-adimlar li:last-child { min-height: 54svh; padding-top: 4svh; }
+@media (min-width: 760px) {
+  .manifesto-bolum { padding: 120px 0 56px; }
+  .canli-plan-bolum { padding: 56px 0 48px; }
+  .malzeme-bolum.gun-bolum { padding: 96px 0 56px; }
+  .gunluk { padding-top: 88px; }
+}
+@media (min-width: 1100px) {
+  .alacakaranlik { height: 80vh; }
+  .hareketli .gunluk-adimlar li::before { display: block; }
+  .gunluk-adimlar li { min-height: 70vh; }
+}
