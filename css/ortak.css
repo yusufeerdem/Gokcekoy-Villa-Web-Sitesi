@@ -792,3 +792,8 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 @media (max-width: 759px) { .logo-kiyi { font-size: 19px; letter-spacing: .28em; } }
 /* Geniş ekranda video ekran yüksekliğini aşmasın: genişlik yüksekliğe göre sınırlanır */
 @media (min-width: 760px) { .gunluk-video-alani.kapsayici { width: min(100% - 80px, 1280px, 76vh * 16 / 9); } }
+
+/* Sinematik giriş: ters video yalnızca yukarı kaydırılırken görünür */
+.sinema-geri { visibility: hidden; }
+.sinema.geri-yonde .sinema-geri { visibility: visible; }
+.sinema.geri-yonde .sinema-video:not(.sinema-geri) { visibility: hidden; }

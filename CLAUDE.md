@@ -62,7 +62,8 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Listelerde ve galeride `img/kucuk/`, büyük görünümde `img/buyuk/` kullanılır. Ekranın yarısından
   geniş görünen karolarda (ana sayfa vitrinindeki büyük karolar, galerideki geniş kareler) `img/buyuk/` kullanılabilir.
 - Görseller JPEG, ilk ekrandaki görsel hariç hepsinde `loading="lazy"`.
-- Sinematik giriş iki videodur: `video/sinema-dikey.mp4` (telefon, 9:16) ve `video/sinema-yatay.mp4` (16:9).
+- Sinematik giriş videolarıdır: `video/sinema-dikey.mp4` (telefon, 9:16) ve `video/sinema-yatay.mp4` (16:9), ayrıca
+  yukarı kaydırmada oynatılan ters kopyaları `…-geri.mp4` (ilk yukarı kaydırmada indirilir). Üretim: `araclar/sinema_video.sh`.
   img/sinema/ karelerinden 24 fps, `-g 8 -bf 0` ile üretilir (geri atlamalar hızlı olsun). Video kare kare
   atlatılmaz; kaydırma hedefinin gerisindeyse ileri oynatılır, böylece telefonun donanım çözücüsü çalışır.
   Telefonda video 5 MB'ı geçmez.
