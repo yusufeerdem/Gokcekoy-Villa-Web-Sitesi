@@ -166,6 +166,16 @@ async function artirmaGonder(e) {
   dugme.focus();
 }
 
+// Bölüm sonradan göründüğü için altındaki her şeyi aşağı iter. Adres #satis-durumu gibi alttaki bir bölümü
+// gösteriyorsa ve ziyaretçi henüz kendisi kaydırmadıysa o bölüme yeniden gidilir.
+let artirmaElle = false;
+["wheel", "touchmove", "keydown", "pointerdown"].forEach((o) => addEventListener(o, () => { artirmaElle = true; }, { once: true, passive: true }));
+function artirmaHedefeDon(bolum) {
+  const hedef = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!hedef || artirmaElle || !(bolum === hedef || bolum.compareDocumentPosition(hedef) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+  hedef.scrollIntoView({ behavior: "instant" });
+}
+
 async function artirmaBaslat() {
   const yer = document.getElementById("acikArtirma");
   if (!yer) return;
@@ -177,6 +187,7 @@ async function artirmaBaslat() {
   artirma = data[0];
   bolum.hidden = false;
   artirmaCiz();
+  artirmaHedefeDon(bolum);
   canliIstemci.channel("gokcekoy-artirma")
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "ihaleler", filter: `id=eq.${artirma.id}` }, (p) => {
       if (!artirmaGecerli(p.new)) return;
