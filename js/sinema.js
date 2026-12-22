@@ -1,5 +1,5 @@
 // Gökçekoy Villaları – ana sayfa girişi
-// Koyun drone çekimi kendiliğinden oynar ve döngüyle tekrar eder: gündüz → gün batımı → gece → yeniden gündüz.
+// Video kendiliğinden oynar ve döngüyle tekrar eder: koya havadan bakış → villanın içi ve teras → gün batımı ve gece → yeniden gündüz.
 // Video: video/sinema-dongu-dikey.mp4 (telefon) ya da sinema-dongu-yatay.mp4; araclar/sinema_dongu.sh üretir.
 // Başlığın altındaki alt yazı videonun anına göre değişir (data-bas / data-son saniye).
 // Video yalnızca ekrandayken oynar. Hareket azaltma açıksa kendiliğinden oynamaz, ilk kare görünür.
@@ -32,7 +32,8 @@
   // Alt yazı ve ilerleme çubuğu videonun anına göre; yalnızca değişince yazılır
   let aktif = -1;
   function guncelle(t = video.currentTime, sure = video.duration) {
-    const i = Math.max(0, altyazilar.findIndex((a) => t >= +a.dataset.bas && t < +a.dataset.son));
+    // data-yine: döngünün sonunda görüntü yeniden gündüze karışırken ilk yazı erkenden geri gelir
+    const i = Math.max(0, altyazilar.findIndex((a) => (t >= +a.dataset.bas && t < +a.dataset.son) || (a.dataset.yine && t >= +a.dataset.yine)));
     if (i !== aktif) {
       aktif = i;
       altyazilar.forEach((a, j) => a.classList.toggle("aktif", j === i));
@@ -72,7 +73,7 @@
     img.alt = ""; img.setAttribute("aria-hidden", "true");
     img.src = video.currentSrc || video.src;
     img.addEventListener("load", () => {
-      const sure = video.duration || 8.87;
+      const sure = video.duration || 14.43;
       video.replaceWith(img);
       // Görseldeki videonun anı okunamaz; alt yazılar aynı süreyle saate göre ilerler
       const bas = performance.now();

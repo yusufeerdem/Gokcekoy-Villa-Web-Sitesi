@@ -9,7 +9,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ## Sayfalar
 | Dosya | Sayfa | İçerik |
 |---|---|---|
-| `index.html` | Ana sayfa | Giriş: kendiliğinden döngüyle oynayan drone videosu (gündüz → gece), videoya göre değişen alt yazı, yatay kaydırmalı 3 villa tipi, satış durumu, öne çıkan görseller |
+| `index.html` | Ana sayfa | Giriş: kendiliğinden döngüyle oynayan video (havadan koy → villanın içi → gece), videoya göre değişen alt yazı, yatay kaydırmalı 3 villa tipi, satış durumu, öne çıkan görseller |
 | `proje.html` | Proje | Mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
 | `villalar.html` | Villalar | Giriş: villanın içinden terasa ve denize yürüyüş videosu (döngü); 3 villa tipi: 6'şar fotoğraflık kaydırmalı galeri (`VILLA_GORSELLERI`), kat planları, satış planı, fiyat |
 | `galeri.html` | Galeri | ~20 görsel, kategoriye göre filtre (dış cephe, iç mekân, havuz, sahil, gece) |
@@ -63,8 +63,8 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   geniş görünen karolarda (ana sayfa vitrinindeki büyük karolar, galerideki geniş kareler) `img/buyuk/` kullanılabilir.
 - Görseller JPEG, ilk ekrandaki görsel hariç hepsinde `loading="lazy"`.
 - Ana sayfa girişi tek videodur ve kendiliğinden oynar: `video/sinema-dongu-dikey.mp4` (telefon) ve
-  `video/sinema-dongu-yatay.mp4`. `araclar/sinema_dongu.sh` img/sinema/ karelerini 30 fps'e çıkarır, sonda geceyi
-  gündüze karıştırır (dikişsiz döngü). Alt yazıların saniyeleri index.html'deki data-bas/data-son alanlarındadır.
+  `video/sinema-dongu-yatay.mp4` (14,4 sn). `araclar/sinema_dongu.sh` drone karelerini 30 fps'e çıkarır, araya villa içi
+  çekimini (villa-ic kaynağı) geçişle koyar, sonda geceyi gündüze karıştırır (dikişsiz döngü). Alt yazıların saniyeleri index.html'deki data-bas/data-son alanlarındadır.
   Telefonda video 5 MB'ı geçmez.
 - Villalar sayfası girişi: `video/villa-ic-(dikey|yatay).mp4` (araclar/villa_ic_video.sh; kaynak Higgsfield Seedance 2.6,
   8 sn, 1080p, video-uretim/kaynak/ içinde, depoda yok). Sayfa başındaki `.basi-video` öğelerini js/ortak.js oynatır;
