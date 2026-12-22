@@ -173,7 +173,12 @@ let artirmaElle = false;
 function artirmaHedefeDon(bolum) {
   const hedef = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!hedef || artirmaElle || !(bolum === hedef || bolum.compareDocumentPosition(hedef) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
-  hedef.scrollIntoView({ behavior: "instant" });
+  // Yazı tipi ve görseller geldikçe sayfa boyu birkaç kez daha değişir: ilk 4 saniye hedef yerinde tutulur
+  const git = () => { if (!artirmaElle) hedef.scrollIntoView({ behavior: "instant" }); };
+  const gozcu = new ResizeObserver(git);
+  gozcu.observe(document.body);
+  setTimeout(git, 1200);
+  setTimeout(() => gozcu.disconnect(), 4000);
 }
 
 async function artirmaBaslat() {
