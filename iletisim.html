@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>İletişim – Gökçekoy Villaları</title>
   <meta name="description" content="Gökçekoy Villaları tanıtım filmi, taksit hesaplama ve görüşme formu.">
+  <link rel="canonical" href="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/iletisim.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Gökçekoy Villaları">
+  <meta property="og:title" content="İletişim – Gökçekoy Villaları">
+  <meta property="og:description" content="Gökçekoy Villaları tanıtım filmi, taksit hesaplama ve görüşme formu.">
+  <meta property="og:url" content="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/iletisim.html">
+  <meta property="og:image" content="https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/img/paylasim.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Akşam ışığında Gökçe villa ve özel havuzu">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/simge.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/simge-180.png">
   <meta name="theme-color" content="#10212B">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -14,7 +28,7 @@
   <link rel="preload" as="image" href="img/buyuk/gece-02.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="img/kucuk/gece-02.jpg">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=58">
+  <link rel="stylesheet" href="css/ortak.css?v=59">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -31,7 +45,7 @@
 <section class="bolum" id="film">
   <div class="kapsayici">
     <div class="bolum-baslik"><h2>Tanıtım filmi</h2><p>Altmış dört saniyelik film; sesi açarak izleyin.</p></div>
-    <div class="film"><video src="video/gokcekoy-tanitim.mp4" poster="img/video-kapak.jpg" controls playsinline preload="none"></video></div>
+    <div class="film"><video src="video/gokcekoy-tanitim.mp4?v=2" poster="img/video-kapak.jpg?v=2" controls playsinline preload="none"></video></div>
   </div>
 </section>
 
@@ -84,9 +98,9 @@
       </dl>
     </div>
     <form class="zarif-form" id="bilgiFormu" novalidate>
-      <label class="alan tam"><input type="text" name="ad" required minlength="2" maxlength="80" autocomplete="name" placeholder=" "><span>Ad soyad</span></label>
-      <label class="alan"><input type="tel" name="telefon" required maxlength="20" autocomplete="tel" placeholder=" "><span>Telefon</span></label>
-      <label class="alan"><input type="email" name="eposta" required maxlength="120" autocomplete="email" placeholder=" "><span>E-posta</span></label>
+      <div class="alan-kutu tam"><label class="alan"><input type="text" name="ad" required minlength="2" maxlength="80" autocomplete="name" placeholder=" " aria-describedby="hata-ad"><span>Ad soyad</span></label><p class="alan-hata" id="hata-ad" hidden></p></div>
+      <div class="alan-kutu"><label class="alan"><input type="tel" name="telefon" required maxlength="20" autocomplete="tel" placeholder=" " aria-describedby="hata-telefon"><span>Telefon</span></label><p class="alan-hata" id="hata-telefon" hidden></p></div>
+      <div class="alan-kutu"><label class="alan"><input type="email" name="eposta" required maxlength="120" autocomplete="email" placeholder=" " aria-describedby="hata-eposta"><span>E-posta</span></label><p class="alan-hata" id="hata-eposta" hidden></p></div>
       <label class="alan sabit tam"><select name="villa" id="formVilla"></select><span>İlgilendiğiniz villa</span></label>
       <label class="alan tam"><textarea name="mesaj" rows="3" maxlength="500" placeholder=" "></textarea><span>Mesajınız (isteğe bağlı)</span></label>
       <div class="tam form-alt">
@@ -103,7 +117,7 @@
 <script src="js/supabase.js?v=24"></script>
 <script src="js/veri.js?v=24"></script>
 <script src="js/ortak.js?v=33"></script>
-<script src="js/hesaplama.js?v=24"></script>
+<script src="js/hesaplama.js?v=25"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>

@@ -32,10 +32,17 @@ let sira = 0;
 
 function galeriyiCiz(kategori) {
   gorunen = kategori === "hepsi" ? GORSELLER : GORSELLER.filter((g) => g[1] === kategori);
-  // Her 5 görselden ilki iki sütun genişliğinde: dergi düzeni gibi ritim oluşturur
+  // Dergi düzeni: her altı görselden ilki büyük (2×2). Son satır boş kalmasın diye son görsel gerekirse uzar (2×1).
+  const n = gorunen.length;
+  const tur = (i) => {
+    if (n === 4) return i === 0 || i === 3 ? " uzun" : "";
+    if (n < 5) return "";
+    if (i % 6 === 0 && n - i >= 3) return " buyuk";
+    return i === n - 1 && n % 3 === 2 ? " uzun" : "";
+  };
   izgara.innerHTML = gorunen.map(([ad, , alt], i) =>
-    `<button class="galeri-oge${i % 5 === 0 ? " genis" : ""}" data-sira="${i}" aria-label="${alt} – büyüt">
-       <img src="img/${i % 5 === 0 ? "buyuk" : "kucuk"}/${ad}.jpg" alt="${alt}" loading="lazy">
+    `<button class="galeri-oge${tur(i)}" data-sira="${i}" aria-label="${alt} – büyüt">
+       <img src="img/${tur(i) ? "buyuk" : "kucuk"}/${ad}.jpg" alt="${alt}" loading="lazy">
      </button>`).join("");
   izgara.querySelectorAll(".galeri-oge").forEach((b) => b.addEventListener("click", () => ac(Number(b.dataset.sira))));
   filtreler.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kat === kategori)));

@@ -122,9 +122,17 @@ function villaKartlariniCiz() {
 // Her villa parseli yamaçtaki sırasına göre yerleştirilir: Poyraz üstte, Lodos ortada, Gökçe sahile yakın.
 const PLAN_SIRALARI = { poyraz: { y: 70, w: 120, h: 74 }, lodos: { y: 190, w: 96, h: 66 }, gokce: { y: 300, w: 78, h: 58 } };
 
-function satisPlaniniCiz(seciliNo) {
-  const yer = document.getElementById("satisPlani");
-  if (!yer) return;
+const planTelefonda = matchMedia("(max-width: 760px)");
+
+function parselCiz(v, x, y, w, h) {
+  return `<g class="parsel ${v.durum}" data-no="${v.no}" tabindex="0" role="button" aria-label="${v.no} ${VILLA_TIPLERI[v.tip].ad} ${DURUM_ADLARI[v.durum]}">
+              <rect x="${x}" y="${y}" width="${w}" height="${h}" />
+              <text x="${x + w / 2}" y="${y + h / 2 + 6}">${v.no}</text>
+            </g>`;
+}
+
+// Geniş ekran: her tip tek sıra, önünde kıyı, plaj ve iskele
+function genisPlan() {
   const W = 1000, H = 520;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gökçekoy Villaları satış durumu planı" xmlns="http://www.w3.org/2000/svg">
     <rect width="${W}" height="${H}" fill="#E6E7E1"/>
@@ -135,20 +143,38 @@ function satisPlaniniCiz(seciliNo) {
     <text x="40" y="490" class="plan-yer">Ege Denizi</text>
     <text x="370" y="472" class="plan-yer">Özel plaj</text>
     <path d="M30 175 C 300 165, 700 165, 970 175 M30 285 C 300 275, 700 275, 970 285" stroke="#F3F4F2" stroke-width="10" fill="none" opacity=".8"/>`;
-
   for (const [tip, sira] of Object.entries(PLAN_SIRALARI)) {
     const liste = VILLALAR.filter((v) => v.tip === tip);
     const bosluk = (W - 60 - liste.length * sira.w) / (liste.length - 1);
-    liste.forEach((v, i) => {
-      const x = 30 + i * (sira.w + bosluk);
-      s += `<g class="parsel ${v.durum}" data-no="${v.no}" tabindex="0" role="button" aria-label="${v.no} ${VILLA_TIPLERI[tip].ad} ${DURUM_ADLARI[v.durum]}">
-              <rect x="${x}" y="${sira.y}" width="${sira.w}" height="${sira.h}" />
-              <text x="${x + sira.w / 2}" y="${sira.y + sira.h / 2 + 6}">${v.no}</text>
-            </g>`;
-    });
+    s += liste.map((v, i) => parselCiz(v, 30 + i * (sira.w + bosluk), sira.y, sira.w, sira.h)).join("");
     s += `<text x="${W - 30}" y="${sira.y - 10}" class="plan-sira">${VILLA_TIPLERI[tip].ad}</text>`;
   }
-  yer.innerHTML = s + "</svg>";
+  return s + "</svg>";
+}
+
+// Telefon: her tip iki sıraya bölünür; bütün villalar ekrana sığar ve parmakla rahat seçilir
+function darPlan() {
+  const W = 350, kenar = 12, ara = 8, h = 46;
+  let y = 12, icerik = "";
+  for (const tip of Object.keys(PLAN_SIRALARI)) {
+    const liste = VILLALAR.filter((v) => v.tip === tip), sutun = Math.ceil(liste.length / 2);
+    const w = (W - 2 * kenar - (sutun - 1) * ara) / sutun;
+    icerik += `<text x="${kenar}" y="${y + 16}" class="plan-sira" style="text-anchor:start">${VILLA_TIPLERI[tip].ad}</text>`;
+    y += 28;
+    icerik += liste.map((v, i) => parselCiz(v, +(kenar + (i % sutun) * (w + ara)).toFixed(1), y + Math.floor(i / sutun) * (h + ara), +w.toFixed(1), h)).join("");
+    y += Math.ceil(liste.length / sutun) * (h + ara) + 14;
+  }
+  const H = y + 64;
+  return `<svg class="parsel-dar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gökçekoy Villaları satış durumu planı" xmlns="http://www.w3.org/2000/svg">
+    <rect width="${W}" height="${H}" fill="#E6E7E1"/>
+    <path d="M0 ${y + 14} C 70 ${y - 2}, 130 ${y + 26}, 200 ${y + 16} S 300 ${y}, ${W} ${y + 10} V ${H} H 0 Z" fill="#B9CDD4"/>
+    <text x="${kenar}" y="${H - 14}" class="plan-yer">Ege Denizi</text>${icerik}</svg>`;
+}
+
+function satisPlaniniCiz(seciliNo) {
+  const yer = document.getElementById("satisPlani");
+  if (!yer) return;
+  yer.innerHTML = planTelefonda.matches ? darPlan() : genisPlan();
 
   // Lejant ve sayaçlar
   document.getElementById("satisLejant").innerHTML = Object.entries(DURUM_ADLARI).map(([k, ad]) =>
@@ -191,9 +217,10 @@ function karsilastirmaTablosu() {
     ["Öne çıkan", (v) => v.ozellik], ["Konum", (v) => v.konum],
     ["Satışta", (v, k) => sayac("satista", k) + " villa"], ["Başlangıç fiyatı", (v) => tl(v.fiyat)],
   ];
-  yer.innerHTML = `<table class="tablo">
-    <thead><tr><th></th>${tipler.map(([, v]) => `<th>${v.ad}</th>`).join("")}</tr></thead>
-    <tbody>${satirlar.map(([ad, f]) => `<tr><th>${ad}</th>${tipler.map(([k, v]) => `<td>${f(v, k)}</td>`).join("")}</tr>`).join("")}</tbody>
+  // role: telefonda satırlar ızgaraya dönünce de ekran okuyucu tablo olarak okusun
+  yer.innerHTML = `<table class="tablo" role="table">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader"></th>${tipler.map(([, v]) => `<th role="columnheader" scope="col">${v.ad}</th>`).join("")}</tr></thead>
+    <tbody role="rowgroup">${satirlar.map(([ad, f]) => `<tr role="row"><th role="rowheader" scope="row">${ad}</th>${tipler.map(([k, v]) => `<td role="cell">${f(v, k)}</td>`).join("")}</tr>`).join("")}</tbody>
   </table>`;
 }
 
@@ -201,3 +228,4 @@ villaKartlariniCiz();
 galerileriHazirla();
 satisPlaniniCiz();
 karsilastirmaTablosu();
+planTelefonda.addEventListener("change", () => satisPlaniniCiz(document.querySelector("#satisPlani .parsel.secili")?.dataset.no));

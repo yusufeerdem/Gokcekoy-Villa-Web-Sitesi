@@ -46,7 +46,7 @@
   guncelle();
 
   // Hareket azaltma açıksa video kendiliğinden oynamaz, ilk kare görünür
-  if (azHareket) { bolum.classList.add("sabit"); video.preload = "metadata"; return; }
+  if (azHareket) { bolum.classList.add("sabit"); video.removeAttribute("autoplay"); video.preload = "metadata"; video.pause(); return; }
 
   // Açılış başlığı kelime kelime belirir: her kelime bulanıktan netleşerek yükselir
   let gecikme = 0.55;

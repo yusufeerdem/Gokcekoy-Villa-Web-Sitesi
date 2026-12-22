@@ -17,6 +17,13 @@ const planGenis = matchMedia("(min-width: 1100px)");
 const planPencere = () => !planGenis.matches;
 const planTelefon = matchMedia("(max-width: 759px)");
 
+// Villanın plandaki yeri (yüzde). Telefonda plan 3:2'dir: 1600 px'lik fotoğrafın ortadaki 1350 px'i görünür
+// ve kenarda kalan villalar planNumaralariAyir ile çerçevenin içine alınır.
+function planYeri(no) {
+  const [x, y] = PLAN_KONUMLARI[no] || [0, 0];
+  return planTelefon.matches ? [((x - 125) / 1350) * 100, y / 9] : [x / 16, y / 9];
+}
+
 // Telefonda fotoğraf küçük olduğu için birbirine çok yakın numaralar üst üste biner.
 // Numaralar villanın üzerine ortalanır, çakışanlar birbirinden birkaç piksel itilir (yalnızca telefonda).
 function planNumaralariAyir() {
@@ -27,18 +34,23 @@ function planNumaralariAyir() {
   const W = tuval.clientWidth, H = tuval.clientHeight;
   if (!W) return;
   const k = isaretler.map((b) => {
-    const [x, y] = PLAN_KONUMLARI[b.dataset.no];
+    const [x, y] = planYeri(b.dataset.no);
     // Telefonda numara villanın üzerine ortalıdır; tablette çizginin ucunda, villanın biraz üstündedir
     const yukari = planTelefon.matches ? 0 : b.offsetHeight / 2 + 14;
-    return { b, x: (x / 1600) * W, y: (y / 900) * H - yukari, w: b.offsetWidth + 3, h: b.offsetHeight + 3, dx: 0, dy: 0 };
+    return { b, x: (x / 100) * W, y: (y / 100) * H - yukari, w: b.offsetWidth + 3, h: b.offsetHeight + 3, dx: 0, dy: 0 };
   });
-  for (let tur = 0; tur < 60; tur++) {
+  const sinirla = (n) => {   // fotoğrafın dışına taşmasın
+    n.dx = Math.max(n.w / 2 + 2 - n.x, Math.min(W - n.w / 2 - 2 - n.x, n.dx));
+    n.dy = Math.max(n.h / 2 + 2 - n.y, Math.min(H - n.h / 2 - 2 - n.y, n.dy));
+  };
+  for (let tur = 0; tur < 200; tur++) {
     let degisti = false;
+    k.forEach(sinirla);
     for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) {
       const a = k[i], c = k[j];
       const ox = (a.w + c.w) / 2 - Math.abs((a.x + a.dx) - (c.x + c.dx));
       const oy = (a.h + c.h) / 2 - Math.abs((a.y + a.dy) - (c.y + c.dy));
-      if (ox <= 0 || oy <= 0) continue;
+      if (ox <= .1 || oy <= .1) continue;
       degisti = true;
       // Az çakışan eksende it: yatayda ya da dikeyde, yarısı bir numaraya yarısı ötekine
       if (ox < oy) { const s = (a.x + a.dx) <= (c.x + c.dx) ? -1 : 1; a.dx += s * ox / 2; c.dx -= s * ox / 2; }
@@ -47,7 +59,7 @@ function planNumaralariAyir() {
     if (!degisti) break;
   }
   k.forEach((n) => {
-    n.dx = Math.max(n.w / 2 - n.x, Math.min(W - n.w / 2 - n.x, n.dx));   // fotoğrafın dışına taşmasın
+    sinirla(n);
     n.b.style.setProperty("--kx", n.dx.toFixed(1) + "px");
     n.b.style.setProperty("--ky", n.dy.toFixed(1) + "px");
   });
@@ -69,10 +81,10 @@ function canliPlanCiz(degisenNo) {
   const odaktaki = document.activeElement?.closest?.(".plan-isaret")?.dataset.no;
 
   yer.innerHTML = VILLALAR.map((v) => {
-    const [x, y] = PLAN_KONUMLARI[v.no] || [0, 0];
+    const [x, y] = planYeri(v.no);
     const t = VILLA_TIPLERI[v.tip];
     return `<button type="button" class="plan-isaret ${v.durum}${v.no === degisenNo ? " degisti" : ""}${v.no === planSecili ? " secili" : ""}"
-      data-no="${v.no}" style="left:${(x / 16).toFixed(2)}%;top:${(y / 9).toFixed(2)}%"
+      data-no="${v.no}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%"
       aria-label="Villa ${v.no}, ${t.ad}, ${DURUM_ADLARI[v.durum]}" aria-expanded="${v.no === planSecili}" aria-controls="planKart">
       <span>${kisaNo(v.no)}</span></button>`;
   }).join("");
@@ -264,9 +276,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (planGenis.matches && !planSecili && !e.currentTarget.contains(e.relatedTarget)) planKartKapatGecikmeli();
   });
   // Ekran genişliği değişince kartın yerleşimi yenilenir
+  planTelefon.addEventListener("change", () => canliPlanCiz());
   planGenis.addEventListener("change", () => { if (!kart.hidden) planKartKapat(true, false); canliPlanCiz(); });
   let sonGenislik = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== sonGenislik) { sonGenislik = innerWidth; planNumaralariAyir(); } });
+  // Telefonda numaranın biraz yanına dokunulsa da en yakındaki villa açılır (28 px içinde)
+  document.getElementById("planTuval").addEventListener("click", (e) => {
+    if (!planTelefon.matches || e.target.closest(".plan-isaret")) return;
+    const [yakin, uzaklik] = [...document.querySelectorAll(".plan-isaret")].map((b) => {
+      const r = b.getBoundingClientRect();
+      return [b, Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2)];
+    }).sort((a, b) => a[1] - b[1])[0];
+    if (uzaklik <= 28) yakin.click();
+  });
   // Telefonda plan ilk açıldığında fotoğrafın ortası görünsün
   const kaydir = document.getElementById("planKaydir");
   const ortala = () => { kaydir.scrollLeft = (kaydir.scrollWidth - kaydir.clientWidth) / 2; };

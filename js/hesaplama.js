@@ -122,18 +122,28 @@ function hesapDurumlariniYenile() {
 const adrestekiVilla = VILLALAR.find((v) => v.no === adres.get("villa") && v.durum !== "satildi");
 if (adrestekiVilla) formVilla.value = adrestekiVilla.no;
 
+function alanUyarisi(alan, ileti) {
+  const yazi = document.getElementById(alan.getAttribute("aria-describedby"));
+  alan.classList.toggle("hatali", Boolean(ileti));
+  alan.setAttribute("aria-invalid", String(Boolean(ileti)));
+  yazi.textContent = ileti;
+  yazi.hidden = !ileti;
+}
+// Alan düzeltilmeye başlayınca uyarısı kalkar
+["ad", "telefon", "eposta"].forEach((ad) => form[ad].addEventListener("input", () => alanUyarisi(form[ad], "")));
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const hata = document.getElementById("formHata"), basari = document.getElementById("formBasari");
-  const zorunlu = [...form.querySelectorAll("[required]")];
-  const telefonGecerli = form.telefon.value.replace(/\D/g, "").length >= 10;
-  zorunlu.forEach((a) => { a.classList.toggle("hatali", !a.checkValidity()); a.setAttribute("aria-invalid", String(!a.checkValidity())); });
-  form.telefon.classList.toggle("hatali", !telefonGecerli);
-  form.telefon.setAttribute("aria-invalid", String(!telefonGecerli));
-  if (zorunlu.some((a) => !a.checkValidity()) || !telefonGecerli) {
-    hata.textContent = "Adınızı, 10 haneli telefon numaranızı ve e-posta adresinizi kontrol edin.";
-    hata.hidden = false; basari.hidden = true; return;
-  }
+  // Her alanın uyarısı kendi altında yazılır; odak ilk hatalı alana gider
+  const uyarilar = {
+    ad: form.ad.value.trim().length >= 2 ? "" : "Adınızı ve soyadınızı yazın.",
+    telefon: form.telefon.value.replace(/\D/g, "").length >= 10 ? "" : "Telefon numaranızı 10 haneli yazın.",
+    eposta: form.eposta.value.trim() && form.eposta.checkValidity() ? "" : "E-posta adresinizi ad@ornek.com biçiminde yazın.",
+  };
+  Object.entries(uyarilar).forEach(([ad, ileti]) => alanUyarisi(form[ad], ileti));
+  const ilkHata = Object.keys(uyarilar).find((ad) => uyarilar[ad]);
+  if (ilkHata) { hata.hidden = true; basari.hidden = true; form[ilkHata].focus(); return; }
   // Talebi veritabanına yaz; panel açıksa danışman aynı saniyede görür
   const dugme = form.querySelector('button[type="submit"]');
   dugme.disabled = true;

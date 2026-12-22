@@ -62,6 +62,8 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Listelerde ve galeride `img/kucuk/`, büyük görünümde `img/buyuk/` kullanılır. Ekranın yarısından
   geniş görünen karolarda (ana sayfa vitrinindeki büyük karolar, galerideki geniş kareler) `img/buyuk/` kullanılabilir.
 - Görseller JPEG, ilk ekrandaki görsel hariç hepsinde `loading="lazy"`.
+- Tanıtım filmi `video/gokcekoy-tanitim.mp4` yaklaşık 16 MB'tır (H.264, CRF 27, ses kopya); kapağı yazısız `img/video-kapak.jpg`.
+- Bağlantı paylaşım görseli `img/paylasim.jpg` (1200×630), sekme simgesi `img/simge.svg` ve `img/simge-180.png`; her sayfanın `<head>`indeki og etiketleri bunları kullanır.
 - Ana sayfa girişi tek videodur ve kendiliğinden oynar: `video/sinema-dongu-dikey.mp4` (telefon) ve
   `video/sinema-dongu-yatay.mp4` (14,4 sn). `araclar/sinema_dongu.sh` drone karelerini 30 fps'e çıkarır, araya villa içi
   çekimini (villa-ic kaynağı) geçişle koyar, sonda geceyi gündüze karıştırır (dikişsiz döngü). Alt yazıların saniyeleri index.html'deki data-bas/data-son alanlarındadır.
@@ -77,6 +79,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Tasarım dili **mimari dergi**: büyük fotoğraflar, görsel ve metin yan yana (`.yayin`), ince çizgiler,
   keskin köşeler. Gölgeli kart, yuvarlak köşe, emoji ve büyük harfli etiket kullanılmaz.
 - Metin hiçbir zaman iki görselin arasına sıkışmaz; her metnin kendi alanı ve boşluğu olur.
+- Telefonda kat planı, satış planı ve karşılaştırma tablosu yana kaydırılmaz: odalar numaralanıp altta listelenir, parseller iki sıraya bölünür.
 - Önce mobil tasarla; 760 px ve 1100 px kırılma noktaları. Klavye odağı görünür, hareket azaltma tercihi uygulanır.
 
 ## Taksit hesaplama
