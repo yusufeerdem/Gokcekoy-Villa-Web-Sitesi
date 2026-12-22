@@ -876,3 +876,5 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 @media (max-width: 759px) {
   .sayfa-basi:has(.basi-video)::after { background: linear-gradient(180deg, rgba(16, 33, 43, .5) 0%, rgba(16, 33, 43, .12) 20%, rgba(16, 33, 43, .42) 40%, rgba(16, 33, 43, .62) 62%, rgba(16, 33, 43, .85) 100%); }
 }
+/* Alt bilgideki büyük logo dar telefonda kenara dayanmasın */
+@media (max-width: 759px) { .alt-bilgi .logo-kiyi { font-size: clamp(26px, 8.5vw, 36px); letter-spacing: .26em; } }

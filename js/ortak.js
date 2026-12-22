@@ -24,11 +24,8 @@ function menuyuOlustur() {
     `<a href="${m.dosya}"${m.dosya === aktifSayfa ? ' class="aktif" aria-current="page"' : ""}>${m.ad}</a>`
   ).join("");
   yer.className = "ust-menu";
-  // Ana sayfada logo yalnızca "Gökçekoy": kıyı yazı tipiyle, geniş aralıklı büyük harfler
-  const anaSayfa = aktifSayfa === "index.html";
-  const logo = anaSayfa
-    ? `<a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a>`
-    : `<a href="index.html" class="logo">Gökçekoy <span>villaları</span></a>`;
+  // Logo her sayfada yalnızca "Gökçekoy": kıyı yazı tipiyle, geniş aralıklı büyük harfler
+  const logo = `<a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a>`;
   const ok = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>`;
   const tamListe = MENU.map((m, i) =>
     `<li style="--sira:${i}"><a href="${m.dosya}"${m.dosya === aktifSayfa ? ' class="aktif" aria-current="page"' : ""}>` +
@@ -109,7 +106,7 @@ function altBilgiyiOlustur() {
   yer.innerHTML = `
     <div class="kapsayici alt-izgara">
       <div>
-        <a href="index.html" class="logo">Gökçekoy <span>villaları</span></a>
+        <a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a>
         <p>Denizin en sakin hâli.</p>
       </div>
       <nav aria-label="Alt menü">${MENU.map((m) => `<a href="${m.dosya}">${m.ad}</a>`).join("")}</nav>
