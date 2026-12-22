@@ -11,17 +11,23 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
-  <link rel="preload" as="image" href="img/buyuk/dis-04.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="img/kucuk/dis-04.jpg">
+  <link rel="preload" as="image" href="img/peyzaj-dikey.jpg" media="(orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/peyzaj-yatay.jpg" media="(orientation: landscape)" fetchpriority="high">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=56">
+  <link rel="stylesheet" href="css/ortak.css?v=57">
 </head>
 <body>
 <header data-ortak="menu"></header>
 <main>
 
 <section class="sayfa-basi">
-  <img fetchpriority="high" style="background-image: url(img/kucuk/dis-04.jpg)" src="img/buyuk/dis-04.jpg" alt="Gökçekoy Villaları'na kuşbakışı">
+  <!-- Villaların arasındaki taş yollarda yürüyüş; ilk kare hemen görünür, video kendiliğinden döngüyle oynar (js/ortak.js) -->
+  <picture>
+    <source media="(orientation: portrait)" srcset="img/peyzaj-dikey.jpg">
+    <img fetchpriority="high" src="img/peyzaj-yatay.jpg" alt="Zeytin ağaçları ve lavantalar arasında villalara uzanan taş yolda yürüyen bir aile">
+  </picture>
+  <video class="basi-video" muted playsinline autoplay loop preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"
+    data-yatay="video/peyzaj-yatay.mp4" data-dikey="video/peyzaj-dikey.mp4"></video>
   <div class="kapsayici">
     <p class="basi-ust">Proje</p>
     <h1>Yamaca saygı,<br>manzaraya öncelik</h1>

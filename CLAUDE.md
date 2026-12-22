@@ -10,7 +10,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 | Dosya | Sayfa | İçerik |
 |---|---|---|
 | `index.html` | Ana sayfa | Giriş: kendiliğinden döngüyle oynayan video (havadan koy → villanın içi → gece), videoya göre değişen alt yazı, yatay kaydırmalı 3 villa tipi, satış durumu, öne çıkan görseller |
-| `proje.html` | Proje | Mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
+| `proje.html` | Proje | Giriş: villaların arasındaki taş yollarda yürüyen aile videosu (döngü); mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
 | `villalar.html` | Villalar | Giriş: villanın içinden terasa ve denize yürüyüş videosu (döngü); 3 villa tipi: 6'şar fotoğraflık kaydırmalı galeri (`VILLA_GORSELLERI`), kat planları, satış planı, fiyat |
 | `galeri.html` | Galeri | ~20 görsel, kategoriye göre filtre (dış cephe, iç mekân, havuz, sahil, gece) |
 | `konum.html` | Konum | Kodla çizilmiş bölge haritası (SVG), yakındaki yerler ve mesafeler |
@@ -66,9 +66,9 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   `video/sinema-dongu-yatay.mp4` (14,4 sn). `araclar/sinema_dongu.sh` drone karelerini 30 fps'e çıkarır, araya villa içi
   çekimini (villa-ic kaynağı) geçişle koyar, sonda geceyi gündüze karıştırır (dikişsiz döngü). Alt yazıların saniyeleri index.html'deki data-bas/data-son alanlarındadır.
   Telefonda video 5 MB'ı geçmez.
-- Villalar sayfası girişi: `video/villa-ic-(dikey|yatay).mp4` (araclar/villa_ic_video.sh; kaynak Higgsfield Seedance 2.6,
+- Sayfa başı videoları: villalar.html `video/villa-ic-*.mp4`, proje.html `video/peyzaj-*.mp4` (araclar/basi_video.sh <ad>; kaynak Higgsfield Seedance 2.6,
   8 sn, 1080p, video-uretim/kaynak/ içinde, depoda yok). Sayfa başındaki `.basi-video` öğelerini js/ortak.js oynatır;
-  ilk kare `img/villa-ic-*.jpg` hemen görünür. iPhone Düşük Güç Modu'nda video `<img>` olarak gösterilir.
+  ilk kare `img/<ad>-*.jpg` hemen görünür. iPhone Düşük Güç Modu'nda video `<img>` olarak gösterilir.
 - Kaynak çekimler: Higgsfield Seedance 2.6, 1080p, 8 sn, gündüzden geceye tek çekim (16:9 ve 9:16).
 - Hareket azaltma tercihi açıksa sinematik giriş ve yatay şerit hareket etmez, içerik normal akışta görünür.
 

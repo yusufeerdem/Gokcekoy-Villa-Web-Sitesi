@@ -873,3 +873,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .sayfa-basi > .basi-video.oynuyor, .sayfa-basi > img.basi-video { opacity: 1; }
 /* Videolu sayfa başında yazının arkası daha koyu: parlak pencere ve gökyüzü karelerinde de okunur */
 .sayfa-basi:has(.basi-video)::after { background: linear-gradient(180deg, rgba(16, 33, 43, .5) 0%, rgba(16, 33, 43, .12) 22%, rgba(16, 33, 43, .38) 42%, rgba(16, 33, 43, .5) 60%, rgba(16, 33, 43, .78) 100%); }
+@media (max-width: 759px) {
+  .sayfa-basi:has(.basi-video)::after { background: linear-gradient(180deg, rgba(16, 33, 43, .5) 0%, rgba(16, 33, 43, .12) 20%, rgba(16, 33, 43, .42) 40%, rgba(16, 33, 43, .62) 62%, rgba(16, 33, 43, .85) 100%); }
+}
