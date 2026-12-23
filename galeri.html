@@ -28,10 +28,11 @@
   <link rel="preload" as="image" href="img/buyuk/havuz-01.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="img/kucuk/havuz-01.jpg">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=63">
+  <link rel="stylesheet" href="css/ortak.css?v=65">
 </head>
 <body>
-<header data-ortak="menu"></header>
+<!-- JavaScript kapalıysa da logo, sayfa bağlantıları ve zorunlu not görünsün; ortak.js bunların üzerine yazar -->
+<header data-ortak="menu"><div class="kapsayici ust-menu-ic"><a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a></div></header>
 <main>
 
 <section class="sayfa-basi">
@@ -56,10 +57,10 @@
   <button class="isik-dugme isik-ok sag" id="isikSonraki" aria-label="Sonraki">›</button>
 </div>
 </main>
-<footer data-ortak="alt"></footer>
+<footer data-ortak="alt" class="alt-bilgi"><div class="kapsayici alt-izgara"><div><a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a></div><nav aria-label="Alt menü"><a href="index.html">Ana Sayfa</a><a href="proje.html">Proje</a><a href="villalar.html">Villalar</a><a href="galeri.html">Galeri</a><a href="konum.html">Konum</a><a href="iletisim.html">İletişim</a></nav></div><p class="kapsayici alt-not">Hayali bir projedir. Görseller yapay zekâ ile üretilmiştir; fiyatlar ve bilgiler gerçek değildir.</p></footer>
 <script src="js/supabase.js?v=24"></script>
 <script src="js/veri.js?v=24"></script>
-<script src="js/ortak.js?v=35"></script>
+<script src="js/ortak.js?v=36"></script>
 <script src="js/galeri.js?v=25"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>

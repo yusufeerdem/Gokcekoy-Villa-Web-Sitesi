@@ -8,7 +8,7 @@
 # Gece donmaz: drone çekimi sona doğru yavaşlayarak uzatılır (ara kare yalnızca burada üretilir).
 # Zamanlar (sn): 0–3 havadan · 2–9 villanın içi · 8–13,4 gün batımı ve gece · 12,4–13,4 başa karışım.
 # Alt yazı saniyeleri index.html'deki data-bas / data-son alanlarındadır; bu dosya değişirse onlar da güncellenir.
-# Video drone'un 1. saniyesinden başlar; kapak görseli bu yüzden img/sinema/(y|d)/013.webp karesidir.
+# Video drone'un 1. saniyesinden başlar; kapak görseli bu yüzden img/sinema-kapak-(yatay|dikey).webp karesidir (drone çekiminin 13. karesi).
 set -e
 cd "$(dirname "$0")/.."
 GECICI=$(mktemp -d)

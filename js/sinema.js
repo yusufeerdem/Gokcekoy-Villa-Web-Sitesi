@@ -16,7 +16,7 @@
   const dikey = window.innerHeight >= window.innerWidth;
   video.muted = true;   // sessiz video, telefonda kullanıcı dokunmadan oynatılabilir
   if (!video.src) video.src = dikey ? video.dataset.dikey : video.dataset.yatay;   // olağan durumda index.html'deki satır içi kod çoktan verdi
-  video.poster = dikey ? "img/sinema/d/013.webp" : "img/sinema/y/013.webp";
+  video.poster = dikey ? "img/sinema-kapak-dikey.webp" : "img/sinema-kapak-yatay.webp";
 
   // Açılış: ilk kare görseli gelince (ya da en geç 2,5 sn sonra) başlık belirir
   let acildi = false;

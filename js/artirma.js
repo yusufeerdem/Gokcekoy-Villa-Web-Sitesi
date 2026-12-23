@@ -44,7 +44,9 @@ function artirmaKalanYaz() {
 function artirmaCiz(yeniTeklif) {
   const yer = document.getElementById("acikArtirma");
   if (!yer || !artirma) return;
-  const v = VILLALAR.find((x) => x.no === artirma.villa_no), t = VILLA_TIPLERI[v ? v.tip : "poyraz"];
+  const v = VILLALAR.find((x) => x.no === artirma.villa_no), tip = v ? v.tip : "poyraz", t = VILLA_TIPLERI[tip];
+  // Görsel ve metin villanın tipinden gelir (galerinin ikinci karesi: Poyraz'da sonsuzluk havuzu)
+  const [gorsel, gorselAd] = VILLA_GORSELLERI[tip][1];
   const acik = artirmaAcik(artirma), asgari = artirmaAsgari(artirma);
 
   // Önce çizim: kalıcı iskelet bir kez kurulur
@@ -52,11 +54,11 @@ function artirmaCiz(yeniTeklif) {
     yer.dataset.kuruldu = "1";
     yer.innerHTML = `
       <div class="artirma">
-        <img class="yayin-gorsel" src="img/buyuk/havuz-01.jpg" alt="${t.ad} villanın gün batımında sonsuzluk havuzu" loading="lazy">
+        <img class="yayin-gorsel" src="img/buyuk/${gorsel}.jpg" alt="${t.ad} villa: ${gorselAd.toLocaleLowerCase("tr-TR")}" loading="lazy">
         <div class="artirma-metin">
           <p class="artirma-ust">Açık artırma</p>
-          <h2 id="artirmaBaslik">${kacis(artirma.villa_no)}, en üst kademedeki ${t.ad}</h2>
-          <p class="artirma-aciklama">${t.oda}, ${t.kapali} m² kapalı alan, ${t.arsa} m² arsa. ${t.ozellik}.
+          <h2 id="artirmaBaslik">${kacis(artirma.villa_no)}, ${t.ad} ${t.oda}</h2>
+          <p class="artirma-aciklama">${t.konum}. ${t.kapali} m² kapalı alan, ${t.arsa} m² arsa. ${t.ozellik}.
             Açık artırma liste fiyatından başlar; her teklif bir öncekinden en az ${artirmaTl(artirma.min_artis)} yüksek olmalıdır.</p>
           <dl class="artirma-durum">
             <div><dt>En yüksek teklif</dt><dd id="artirmaEnYuksek"></dd></div>
@@ -67,8 +69,8 @@ function artirmaCiz(yeniTeklif) {
             <label class="alan"><input type="text" name="ad" required minlength="2" maxlength="80" autocomplete="name" placeholder=" "><span>Ad soyad</span></label>
             <label class="alan"><input type="tel" name="telefon" required maxlength="20" autocomplete="tel" placeholder=" "><span>Telefon</span></label>
             <fieldset class="artirma-hizli">
-              <legend>Tek dokunuşla artırın</legend>
-              <div>${ARTIS_ADIMLARI.map((a) => `<button type="button" data-artis="${a}"><span>+${artirmaTl(a)}</span><small></small></button>`).join("")}</div>
+              <legend>Hızlı tutar seçin</legend>
+              <div>${ARTIS_ADIMLARI.map((a) => `<button type="button" data-artis="${a}" aria-pressed="false"><span>+${artirmaTl(a)}</span><small></small></button>`).join("")}</div>
             </fieldset>
             <label class="alan sabit"><input type="text" name="tutar" inputmode="numeric" required aria-describedby="artirmaIpucu"><span>Ya da tutarı kendiniz yazın (₺)</span></label>
             <p class="artirma-ipucu" id="artirmaIpucu"></p>
@@ -85,17 +87,19 @@ function artirmaCiz(yeniTeklif) {
         </div>
       </div>`;
     document.getElementById("artirmaFormu").addEventListener("submit", artirmaGonder);
-    // Artırma düğmesi: en yüksek teklifin (yoksa başlangıç fiyatının) üzerine ekler ve teklifi hemen gönderir.
-    // Ad ve telefon boşsa form önce onları ister; tutar yine de kutuya yazılmış olur.
+    // Artırma düğmesi: en yüksek teklifin (yoksa başlangıç fiyatının) üzerine ekleyip tutarı kutuya yazar.
+    // Teklif kendiliğinden gitmez; ziyaretçi "Teklif verin" düğmesine basınca gönderilir (yanlışlıkla teklif olmasın).
     document.querySelectorAll(".artirma-hizli button").forEach((b) => b.addEventListener("click", () => {
       const f = document.getElementById("artirmaFormu");
       const taban = Number(artirma.en_yuksek || artirma.baslangic);
       f.tutar.value = (taban + Number(b.dataset.artis)).toLocaleString("tr-TR");
-      f.requestSubmit();
+      document.querySelectorAll(".artirma-hizli button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.getElementById("artirmaIpucu").textContent = `${f.tutar.value} ₺ yazıldı. Göndermek için "Teklif verin" düğmesine basın.`;
     }));
     // Tutar yazılırken binlik ayırıcı ekle (68500000 -> 68.500.000)
     const tutar = document.querySelector("#artirmaFormu [name=tutar]");
     tutar.addEventListener("input", () => {
+      document.querySelectorAll(".artirma-hizli button").forEach((x) => x.setAttribute("aria-pressed", "false"));
       const sayi = tutar.value.replace(/\D/g, "");
       tutar.value = sayi ? Number(sayi).toLocaleString("tr-TR") : "";
     });
@@ -112,7 +116,7 @@ function artirmaCiz(yeniTeklif) {
   const taban = Number(artirma.en_yuksek || artirma.baslangic);
   document.querySelectorAll(".artirma-hizli button").forEach((b) => {
     b.querySelector("small").textContent = artirmaTl(taban + Number(b.dataset.artis));
-    b.setAttribute("aria-label", `${artirmaTl(taban + Number(b.dataset.artis))} teklif verin`);
+    b.setAttribute("aria-label", `Tutara ${artirmaTl(taban + Number(b.dataset.artis))} yazın`);
   });
   const tutar = document.querySelector("#artirmaFormu [name=tutar]");
   // Kutu boşsa ya da yazılı tutar artık yetersizse en düşük geçerli tutarı öner
@@ -155,7 +159,11 @@ async function artirmaGonder(e) {
   dugme.disabled = true; dugme.textContent = "Gönderiliyor";
   const { data, error } = await canliIstemci.rpc("teklif_ver", { p_ihale: artirma.id, p_ad: ad, p_telefon: telefon, p_tutar: tutar });
   dugme.disabled = false; dugme.textContent = "Teklif verin";
-  if (error) return goster(error.message || "Teklif gönderilemedi. Tekrar deneyin.", /en az|yüksek|katı/.test(error.message) ? "tutar" : null);
+  if (error) {
+    // Veritabanının kendi kural iletileri (en az tutar, süre vb.) Türkçedir ve gösterilir; bağlantı hataları gösterilmez
+    const kural = /en az|yüksek|katı|süre|sona|bekleyin|teklif/i.test(error.message || "") && !/fetch|network|TypeError/i.test(error.message || "");
+    return goster(kural ? error.message : "Teklif gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.", /en az|yüksek|katı/.test(error.message || "") ? "tutar" : null);
+  }
   // Canlı yayını beklemeden ekranı hemen güncelle (canlı yayın birkaç yüz milisaniye sonra aynı bilgiyi getirir)
   const maske = ad.split(/\s+/).map((k) => k[0] + "***").join(" ");
   artirma = { ...artirma, en_yuksek: data.en_yuksek, teklif_sayisi: data.teklif_sayisi, bitis: data.bitis,
@@ -192,6 +200,11 @@ async function artirmaBaslat() {
   artirma = data[0];
   bolum.hidden = false;
   artirmaCiz();
+  // Satış planındaki bilgi kutusu da açık artırmadaki villayı bilsin
+  if (typeof satisPlaniniCiz === "function") {
+    const secili = document.querySelector("#satisPlani .parsel.secili");
+    satisPlaniniCiz(secili && secili.dataset.no !== artirma.villa_no ? secili.dataset.no : undefined);
+  }
   artirmaHedefeDon(bolum);
   canliIstemci.channel("gokcekoy-artirma")
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "ihaleler", filter: `id=eq.${artirma.id}` }, (p) => {

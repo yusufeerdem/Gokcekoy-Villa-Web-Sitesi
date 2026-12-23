@@ -18,16 +18,16 @@ function sec(grup, secili) {
 // Villa tipi sekmeleri: yalnızca satışta villası olan tipler seçilebilir
 function tipSekmeleriniCiz() {
   tipSekmeleri.innerHTML = Object.entries(VILLA_TIPLERI).map(([kod, t]) =>
-    `<button type="button" data-tip="${kod}" ${sayac("satista", kod) ? "" : "disabled"}>${t.ad}</button>`).join("");
+    `<button type="button" data-tip="${kod}" ${satistaSay(kod) ? "" : "disabled"}>${t.ad}</button>`).join("");
 }
 tipSekmeleriniCiz();
 
 function villalariGoster(tip, istenenNo) {
   // Bu tipte satışta villa kalmadıysa satışta villası olan ilk tipe geç
-  if (!sayac("satista", tip)) tip = Object.keys(VILLA_TIPLERI).find((k) => sayac("satista", k)) || tip;
+  if (!satistaSay(tip)) tip = Object.keys(VILLA_TIPLERI).find((k) => satistaSay(k)) || tip;
   durum.tip = tip;
   sec(tipSekmeleri, tipSekmeleri.querySelector(`[data-tip="${tip}"]`));
-  const bos = VILLALAR.filter((v) => v.tip === tip && v.durum === "satista");
+  const bos = VILLALAR.filter((v) => v.tip === tip && v.durum === "satista" && v.no !== hesapArtirmaNo);
   villaCipleri.innerHTML = bos.map((v) => `<button type="button" data-no="${v.no}">${v.no}</button>`).join("");
   const ilk = villaCipleri.querySelector(`[data-no="${istenenNo}"]`) || villaCipleri.querySelector("button");
   if (!ilk) {   // projede satışta villa kalmadı: eski fiyat ve taksit ekranda kalmasın
@@ -63,7 +63,9 @@ function hesapla() {
   if (faiz.value.trim() === "" || isNaN(faizSayi) || faizSayi < 0 || faizSayi > 10) {
     uyari.textContent = "Faiz oranını 0 ile 10 arasında bir sayı olarak girin (ör. 1,99).";
     faiz.setAttribute("aria-invalid", "true");
-    document.getElementById("sonucTaksit").textContent = "–";
+    // Önceki hesaptan kalan rakamlar ekranda yanlış izlenim bırakmasın: bütün sonuçlar temizlenir
+    ["sonucTaksit", "sonucKredi", "sonucToplam"].forEach((id) => { document.getElementById(id).textContent = "–"; });
+    document.getElementById("sonucAlt").textContent = "";
     return;
   }
   uyari.textContent = notMetni;
@@ -83,14 +85,35 @@ function hesapla() {
   document.getElementById("sonucToplam").textContent = tl(taksit * n + pesin);
 }
 
+// Açık artırmadaki villa liste fiyatıyla satılmaz; hesaplayıcıda seçilemez (veritabanından okunur)
+var hesapArtirmaNo = null;   // var: üstteki fonksiyonlar sayfa açılırken bundan önce çağrılabilir
+// Hesaplayıcıda seçilebilecek villa sayısı: satışta olan ve açık artırmada olmayanlar
+function satistaSay(tip) {
+  return VILLALAR.filter((v) => v.durum === "satista" && v.no !== hesapArtirmaNo && (!tip || v.tip === tip)).length;
+}
+async function hesapArtirmasiniOku() {
+  if (typeof canliIstemci === "undefined" || !canliIstemci) return;
+  const { data } = await canliIstemci.from("ihaleler").select("villa_no, durum, bitis").order("id", { ascending: false }).limit(1);
+  const a = data && data[0];
+  if (!a || a.durum !== "acik" || new Date(a.bitis) <= new Date() || !/^V\d{2}$/.test(String(a.villa_no))) return;
+  hesapArtirmaNo = a.villa_no;
+  const onceki = durum.villa;
+  // Ziyaretçi bu villayı adresle istediyse nedenini söyleyen not kalıcı olur (hesapla() notMetni'ni yazar)
+  if (adres.get("villa") === hesapArtirmaNo)
+    notMetni = `Villa ${hesapArtirmaNo} açık artırmada; teklif için Villalar sayfasındaki açık artırma bölümüne bakın. Hesaplama aynı tipte satıştaki bir villa için yapıldı.`;
+  tipSekmeleriniCiz();
+  villalariGoster(durum.tip, onceki === hesapArtirmaNo ? null : onceki);
+}
+document.addEventListener("DOMContentLoaded", hesapArtirmasiniOku);
+
 // Adresten gelen seçim: ?villa=V09 (satıştaysa) veya ?tip=lodos.
 // Rezerve ya da satılmış bir villa istenirse aynı tipteki satıştaki villa seçilir ve bunu açıklayan bir not gösterilir.
 let notMetni = "";
 const adrestekiNo = VILLALAR.find((v) => v.no === adres.get("villa"));
 const istenen = adrestekiNo && adrestekiNo.durum === "satista" ? adrestekiNo : null;
-let istenenTip = istenen ? istenen.tip : (VILLA_TIPLERI[adres.get("tip")] && sayac("satista", adres.get("tip")) ? adres.get("tip") : "gokce");
+let istenenTip = istenen ? istenen.tip : (VILLA_TIPLERI[adres.get("tip")] && satistaSay(adres.get("tip")) ? adres.get("tip") : "gokce");
 if (adrestekiNo && !istenen) {
-  istenenTip = sayac("satista", adrestekiNo.tip) ? adrestekiNo.tip : istenenTip;
+  istenenTip = satistaSay(adrestekiNo.tip) ? adrestekiNo.tip : istenenTip;
   notMetni = `Villa ${adrestekiNo.no} ${DURUM_ADLARI[adrestekiNo.durum].toLowerCase()}; hesaplama aynı tipte satıştaki bir villa için yapıldı.`;
 }
 sec(vadeSekmeleri, vadeSekmeleri.querySelector('[data-vade="36"]'));
@@ -115,8 +138,10 @@ function hesapDurumlariniYenile() {
   villalariGoster(durum.tip, onceki);
   formVillalariniDoldur();
   if (onceki && durum.villa && onceki !== durum.villa) {
+    const yeniDurum = VILLALAR.find((v) => v.no === onceki)?.durum;
+    const ne = yeniDurum === "rezerve" ? "az önce rezerve edildi" : yeniDurum === "satildi" ? "az önce satıldı" : "artık seçilemiyor";
     document.getElementById("hesapUyari").textContent =
-      `Villa ${onceki} az önce satıldı; hesaplama Villa ${durum.villa} için yapıldı.`;
+      `Villa ${onceki} ${ne}; hesaplama Villa ${durum.villa} için yapıldı.`;
   }
 }
 const adrestekiVilla = VILLALAR.find((v) => v.no === adres.get("villa") && v.durum !== "satildi");

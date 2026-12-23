@@ -110,7 +110,8 @@ strong, b { font-weight: 500; }
 .sayfa-basi > img, .sayfa-basi > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Büyük görsel inene kadar küçük sürümü aynı görselin arka planında görünür; paralaks ikisine birlikte uygulanır */
 .sayfa-basi > img { background-size: cover; background-position: center; }
-.sayfa-basi::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 33, 43, .45) 0%, rgba(16, 33, 43, 0) 30%, rgba(16, 33, 43, 0) 50%, rgba(16, 33, 43, .7) 100%); }
+/* Karartma: başlığın durduğu alt yarı, gün batımı gökyüzü gibi açık fotoğraflarda da okunacak kadar koyu (4,5:1) */
+.sayfa-basi::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 33, 43, .45) 0%, rgba(16, 33, 43, .12) 22%, rgba(16, 33, 43, .46) 42%, rgba(16, 33, 43, .72) 62%, rgba(16, 33, 43, .88) 100%); }
 .sayfa-basi .kapsayici { position: relative; z-index: 1; padding: 160px 0 72px; }
 .basi-ust { font-size: 15px; font-weight: 400; opacity: .85; margin-bottom: 18px; letter-spacing: .02em; }
 .basi-alt { max-width: 520px; margin-top: 22px; font-size: 19px; opacity: .9; }
@@ -260,8 +261,13 @@ strong, b { font-weight: 500; }
 .galeri-oge img { position: absolute; inset: 0; }   /* yüksekliği fotoğraf değil satır belirler */
 .isik-kutusu { position: fixed; inset: 0; z-index: 100; background: rgba(16, 33, 43, .97); display: flex; align-items: center; justify-content: center; padding: 24px; }
 .isik-kutusu[hidden] { display: none; }
+/* JavaScript kapalıyken sayfadaki sade yedek üst bilgi: logo koyu ve akışta durur */
+header[data-ortak]:not(.ust-menu) { padding: 20px 0; }
+header[data-ortak]:not(.ust-menu) .logo { color: var(--murekkep); }
 .isik-kutusu figure { max-width: 1400px; width: 100%; text-align: center; }
-.isik-kutusu img { max-height: 82vh; margin: 0 auto; }
+/* Görsel, kenardaki 52 px'lik düğmelere binmesin: iki yanda düğme payı (22 + 52 + 14 px) bırakılır */
+.isik-kutusu img { max-height: 82vh; max-width: min(100%, calc(100vw - 176px)); margin: 0 auto; }
+@media (max-width: 759px) { .isik-kutusu img { max-width: 100%; max-height: 70vh; } }
 .isik-kutusu figcaption { color: var(--kirec); opacity: .75; margin-top: 16px; font-size: 15px; }
 .isik-dugme { position: absolute; width: 52px; height: 52px; border: 1px solid rgba(243, 244, 242, .35); border-radius: 50%; background: none; color: var(--kirec); font: 300 26px var(--govde); cursor: pointer; line-height: 1; }
 .isik-dugme:hover { background: var(--kirec); color: var(--murekkep); }
@@ -275,6 +281,12 @@ strong, b { font-weight: 500; }
 .harita-deniz { font: var(--baslik-agirlik) 16px var(--baslik); fill: var(--murekkep); opacity: .8; text-anchor: middle; }
 .harita-yer circle { fill: var(--murekkep); }
 .harita-yer text { font: 400 14px var(--govde); fill: var(--murekkep); text-anchor: middle; }
+/* Telefonda ve tablette harita 600 birimlik çizimi ~350–400 px'e küçültür: yazılar orantılı büyütülür (ekranda ~12 px) */
+@media (max-width: 1099px) {
+  .harita-yer text, .harita-yazi { font-size: 21px; }
+  .harita-deniz { font-size: 24px; }
+  .harita-yer circle { r: 9px; }
+}
 .mesafeler { border-top: 1px solid var(--murekkep); margin: 30px 0 20px; }
 .mesafeler div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 18px 0; border-bottom: var(--cizgi); }
 .mesafeler dt { color: var(--gri); }
@@ -692,6 +704,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   font: 500 16px var(--govde); cursor: pointer; transition: background .2s, color .2s; text-align: center; }
 .artirma-hizli button small { font-size: 12px; font-weight: 400; opacity: .7; font-variant-numeric: tabular-nums; }
 .artirma-hizli button:hover { background: var(--murekkep); color: var(--kirec); }
+.artirma-hizli button[aria-pressed="true"] { background: var(--murekkep); color: var(--kirec); }
 .artirma-hizli button:focus-visible { outline: 2px solid var(--ege); outline-offset: 2px; }
 @media (max-width: 759px) { .artirma-hizli div { grid-template-columns: 1fr 1fr; } }
 
@@ -856,7 +869,8 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
    Video ekranın büyük kısmında açık kalır; yazılar alt kenarda, küçük ve sade bir blok. */
 .sinema { height: 100vh; height: 100svh; min-height: 560px; }
 .sinema-sahne { position: relative; height: 100%; }
-.sinema-karartma { background: linear-gradient(180deg, rgba(16,33,43,.45) 0%, rgba(16,33,43,0) 18%, rgba(16,33,43,0) 58%, rgba(16,33,43,.78) 100%); }
+/* Telefonda başlık ekranın alt yarısında: karartma ortadan başlar, açık taş ve havuz karelerinde de okunur */
+.sinema-karartma { background: linear-gradient(180deg, rgba(16,33,43,.45) 0%, rgba(16,33,43,0) 18%, rgba(16,33,43,.12) 36%, rgba(16,33,43,.62) 54%, rgba(16,33,43,.88) 100%); }
 .sinema-yazi { opacity: 1; bottom: clamp(32px, 7vh, 88px); will-change: auto; }
 .sinema-yazi .basi-ust { font-size: 14px; }
 .sinema-yazi h1 { font-size: clamp(40px, 6.4vw, 104px); max-width: 11ch; }
@@ -877,7 +891,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .sinema.sabit .sinema-altyazi.aktif { opacity: .9; transform: none; }
 /* Geniş ekranda yazı bloğu ekranın ortasına yakın başlar; karartma da orada başlasın (gündüz karesinde okunurluk) */
 @media (min-width: 760px) {
-  .sinema-karartma { background: linear-gradient(180deg, rgba(16,33,43,.45) 0%, rgba(16,33,43,0) 18%, rgba(16,33,43,0) 36%, rgba(16,33,43,.5) 52%, rgba(16,33,43,.82) 100%); }
+  .sinema-karartma { background: linear-gradient(180deg, rgba(16,33,43,.45) 0%, rgba(16,33,43,0) 18%, rgba(16,33,43,.2) 34%, rgba(16,33,43,.62) 50%, rgba(16,33,43,.86) 100%); }
 }
 @media (max-width: 759px) {
   .sinema-yazi .basi-ust { font-size: 13px; }

@@ -14,9 +14,9 @@ kural dosyaları, bir marka skill'i ve bir denetçi ajan kullanılarak üretildi
 
 | Sayfa | İçerik |
 |---|---|
-| [Ana sayfa](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/) | Arka planda döngülü video, canlı satış durumu, üç villa tipi, fotoğraf vitrini |
-| [Proje](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/proje.html) | Mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
-| [Villalar](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html) | Her villa için 6 fotoğraflık kaydırmalı galeri, kodla çizilmiş kat planları, tıklanabilir satış planı, karşılaştırma tablosu |
+| [Ana sayfa](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/) | Kendiliğinden dönen giriş videosu ve sahneye göre değişen alt yazılar, tanıtım filmi, canlı satış planı (kuşbakışı fotoğraf üzerinde numaralı villalar), malzemeler, "Gökçekoy'da bir gün", üç villa tipi, fotoğraf mozaiği |
+| [Proje](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/proje.html) | Villaların arasında yürüyen aile videosu, mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
+| [Villalar](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html) | Villanın içinden denize yürüyüş videosu, canlı açık artırma, her villa için 6 fotoğraflık kaydırmalı galeri, kodla çizilmiş kat planları, tıklanabilir satış planı, karşılaştırma tablosu |
 | [Galeri](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/galeri.html) | 20 fotoğraf, kategori filtresi, büyük görünüm (klavye ve kaydırma destekli) |
 | [Konum](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/konum.html) | Kodla çizilmiş bölge haritası ve mesafeler |
 | [İletişim](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/iletisim.html) | 64 saniyelik tanıtım filmi, taksit hesaplayıcı, görüşme formu |
@@ -66,14 +66,15 @@ Proje 8 adımda, her adım onaylandıktan sonra bir sonrakine geçilerek yapıld
 ## Teknik notlar
 
 - **Saf HTML, CSS ve JavaScript.** Framework ve derleme adımı yok; tek kütüphane veritabanı bağlantısı için Supabase istemcisi.
-- **Sinematik giriş:** Ana sayfada koyun drone çekimi kendiliğinden döngüyle oynar, gündüzden geceye döner ve yeniden gündüze karışır; başlığın altındaki yazı videoyla birlikte değişir (Higgsfield ile üretilen tek çekim; telefonda dikey, bilgisayarda yatay sürüm; kareler hareket kestirimiyle 30 fps'e çıkarıldı). Villa tipleri yatay kayan bir şeritte gelir, görseller perde gibi açılır. Hareket azaltma tercihi olanlar için hareketsiz sürüm gösterilir.
+- **Giriş videoları:** Ana sayfada havadan koy, villanın içi, gün batımı ve gece tek bir döngüde kendiliğinden oynar; başlığın altındaki yazı sahneye göre değişir. Proje ve Villalar sayfalarının girişinde de döngü videoları var. Hepsi Higgsfield ile üretildi, kaynaktaki 24 fps'te kalır; telefonda dikey (5 MB'ın altında), bilgisayarda yatay sürüm açılır. iPhone Düşük Güç Modu'nda video yine görsel olarak oynar. Hareket azaltma tercihi olanlar için hareketsiz sürüm gösterilir.
 - **Canlı satış durumu:** Villaların satış durumu [Vaziyet Satış Paneli](https://yusufeerdem.github.io/vaziyet/)'nin veritabanından (Supabase) okunur ve canlı dinlenir. Panelde bir villa satıldı yapılınca bu site sayfa yenilenmeden güncellenir. Bağlantı kurulamazsa [`js/veri.js`](js/veri.js)'teki bilgiler kullanılır.
 - **Görüşme formu:** Gönderilen talepler panele düşer (portföy çalışmasıdır; gerçek bilgi girilmemesi formda belirtilir).
+- **Açık artırma:** Villalar sayfasında bir villa için canlı açık artırma var. En düşük tutar, en az artış, bitiş zamanı ve aynı anda gelen tekliflerin kontrolü veritabanında yapılır; teklif sahiplerinin adı ve telefonu yalnızca paneldeki yetkiliye görünür. Hızlı tutar düğmeleri yalnızca tutarı yazar, teklif "Teklif verin" ile gönderilir.
 - **Kat planları** SVG olarak kodla çizilir; sayfa, odaların toplamını villanın kapalı alanıyla karşılaştırarak kendini doğrular.
 - **Sayfalar arası seçim:** `iletisim.html?villa=V09` adresi hesaplayıcıyı ve formu o villayla açar.
-- **Performans:** Listelerde 640 px, büyük görünümde 1600 px görsel; görseller tembel yüklenir; telefonda arka plan videosu yerine kapak görseli gösterilir.
-- **Yazı tipi** (Plus Jakarta Sans, değişken) sitenin kendi `fonts/` klasöründen yüklenir; dış sunucuya istek yoktur.
-- **Önbellek:** CSS ve JS bağlantılarında sürüm numarası (`?v=14`) vardır; dosya değişince artırılır, ziyaretçi eski kopyayı görmez.
+- **Performans:** Listelerde 640 px, büyük görünümde 1600 px görsel; görseller tembel yüklenir; videonun ilk karesi görsel olarak hemen görünür, video arkasından gelir.
+- **Yazı tipleri** (metin için Plus Jakarta Sans, logo ve menü için Marcellus) sitenin kendi `fonts/` klasöründen yüklenir; dış sunucuya istek yoktur.
+- **Önbellek:** CSS ve JS bağlantılarında sürüm numarası (`ortak.css?v=64` gibi) vardır; dosya değişince artırılır, ziyaretçi eski kopyayı görmez.
 - **Erişilebilirlik:** Klavye ile gezinme, görünür odak, ekran okuyucu etiketleri, hareket azaltma tercihi.
 
 ## Bir villa satıldığında
@@ -90,10 +91,10 @@ Ardından skill'deki satış durumu cümlesi de güncellenir (denetçi ajan ikis
 ├── .claude/skills/gokcekoy-marka  # marka skill'i
 ├── .claude/agents/gokcekoy-denetci.md
 ├── css/                           # fontlar.css, ortak.css
-├── js/                            # veri, ortak parçalar, villalar, kat planları, galeri, hesaplama
-├── fonts/                         # Plus Jakarta Sans (woff2)
+├── js/                            # veri, ortak parçalar, villalar, kat planları, galeri, hesaplama, canlı plan, açık artırma
+├── fonts/                         # Plus Jakarta Sans ve Marcellus (woff2)
 ├── img/buyuk, img/kucuk           # 20 görsel, iki boyutta
-├── video/                         # tanıtım filmi, "bir gün" videosu ve arka plan videosu
+├── video/                         # tanıtım filmi, giriş videoları, "bir gün" videosu
 ├── video-uretim/render.py         # tanıtım filmi montaj kodu
 ├── gorsel-plani.md                # 20 görselin istemleri
 └── docs/                          # README görselleri

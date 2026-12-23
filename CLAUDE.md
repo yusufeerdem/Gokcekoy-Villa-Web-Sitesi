@@ -9,9 +9,9 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ## Sayfalar
 | Dosya | Sayfa | İçerik |
 |---|---|---|
-| `index.html` | Ana sayfa | Giriş: kendiliğinden döngüyle oynayan video (havadan koy → villanın içi → gece), videoya göre değişen alt yazı, yatay kaydırmalı 3 villa tipi, satış durumu, öne çıkan görseller |
+| `index.html` | Ana sayfa | Giriş: kendiliğinden döngüyle oynayan video (havadan koy → villanın içi → gece), videoya göre değişen alt yazı; tanıtım filmi ve manifesto; canlı satış planı (kuşbakışı fotoğraf, numaralı villalar, villa kartı); malzemeler; "Gökçekoy'da bir gün"; akşam şeridi; yatay kaydırmalı 3 villa tipi; fotoğraf mozaiği; kapanış. Bölüm sırası sabahtan geceye ilerleyen gün rengine göredir |
 | `proje.html` | Proje | Giriş: villaların arasındaki taş yollarda yürüyen aile videosu (döngü); mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
-| `villalar.html` | Villalar | Giriş: villanın içinden terasa ve denize yürüyüş videosu (döngü); 3 villa tipi: 6'şar fotoğraflık kaydırmalı galeri (`VILLA_GORSELLERI`), kat planları, satış planı, fiyat |
+| `villalar.html` | Villalar | Giriş: villanın içinden terasa ve denize yürüyüş videosu (döngü); canlı açık artırma (`#acik-artirma`); karşılaştırma tablosu (`#karsilastir`); 3 villa tipi: 6'şar fotoğraflık kaydırmalı galeri (`VILLA_GORSELLERI`), kat planları, satış planı, fiyat |
 | `galeri.html` | Galeri | ~20 görsel, kategoriye göre filtre (dış cephe, iç mekân, havuz, sahil, gece) |
 | `konum.html` | Konum | Kodla çizilmiş bölge haritası (SVG), yakındaki yerler ve mesafeler |
 | `iletisim.html` | İletişim | Tanıtım videosu, iletişim formu, taksit hesaplayıcı |
@@ -19,7 +19,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ## Klasör yapısı
 ```
 ├── index.html, proje.html, villalar.html, galeri.html, konum.html, iletisim.html
-├── css/fontlar.css      # Plus Jakarta Sans değişken yazı tipi (fonts/ klasöründen)
+├── css/fontlar.css      # Plus Jakarta Sans (metin) ve Marcellus (logo, menü) yazı tipleri (fonts/ klasöründen)
 ├── css/ortak.css        # tüm sayfaların ortak tasarımı
 ├── fonts/               # yazı tipi dosyaları (woff2), Google'a bağlantı gerekmez
 ├── js/veri.js           # villa tipleri ve 24 villanın satış durumu (tek veri kaynağı)
@@ -31,10 +31,12 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/sinema.js         # ana sayfa girişi: kendiliğinden oynayan döngü videosu, videonun anına göre alt yazı
 ├── js/hareket.js        # kaydırmaya bağlı hareketler: görsel açılımları, yatay villa şeridi
 ├── js/canli.js          # Vaziyet Satış Paneli bağlantısı: canlı satış durumu ve form talepleri
+├── js/canliplan.js      # ana sayfa canlı satış planı: fotoğraf üstünde numaralar, villa kartı (telefonda alttan pencere)
+├── js/artirma.js        # Villalar sayfası açık artırma: canlı durum, teklif formu (kurallar veritabanındaki teklif_ver işlevinde)
 ├── js/supabase.js       # Supabase istemci kütüphanesi (npm'den alınmış sabit kopya)
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
-├── img/sinema/          # sinematik giriş kaynak kareleri (y/ yatay, d/ dikey; 97'şer WebP); 013 kareleri video kapağıdır (video o andan başlar)
+├── img/sinema-kapak-*.webp  # ana sayfa giriş videosunun kapağı (yatay/dikey); video bu kareden başlar
 ├── video/               # tanıtım filmi; gunluk.mp4 "Gökçekoy'da bir gün" videosu (araclar/gunluk_video.sh ile üretilir; sahne i, i*3. sn)
 ├── video-uretim/        # tanıtım filmi montaj kodu (ham kaynaklar depoda yok)
 └── docs/                # README görselleri; tasarım değişince yeniden çekilir
@@ -42,10 +44,11 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 
 ## Ortak parçalar
 - Üst menü ve alt bilgi **yalnızca** `js/ortak.js` içinde tanımlanır; sayfalara oradan eklenir.
+  Sayfalardaki `<header>` içinde logo, `<footer>` içinde sayfa bağlantıları ve hayali proje notu, yalnızca JavaScript kapalıyken görünen sade bir yedek olarak durur; ortak.js bunun üzerine yazar. Menü bağlantısı değişirse bu yedekler de güncellenir.
   Bir menü bağlantısı değişirse tek yerde değiştirilir.
 - Aktif sayfanın menü bağlantısı vurgulanır.
 - Her sayfa aynı `<head>` düzenini kullanır: başlık, açıklama, `css/fontlar.css`, `css/ortak.css`.
-- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=26`). Bu dosyalardan biri değişince
+- CSS ve JS bağlantılarında sürüm numarası vardır (`ortak.css?v=64` gibi). Bu dosyalardan biri değişince
   numara tüm sayfalarda bir artırılır; böylece ziyaretçilerin tarayıcısı eski kopyayı kullanmaz.
 
 ## Veri ve satış durumu
@@ -75,7 +78,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Hareket azaltma tercihi açıksa sinematik giriş ve yatay şerit hareket etmez, içerik normal akışta görünür.
 
 ## Tasarım kuralları
-- Renk, yazı tipi ve üslup `gokcekoy-marka` skill'indedir; başka renk ekleme.
+- Renk, yazı tipi ve üslup `gokcekoy-marka` skill'indedir; başka renk ekleme. Marcellus yalnızca logo ve menü bağlantılarında kullanılır.
 - Tasarım dili **mimari dergi**: büyük fotoğraflar, görsel ve metin yan yana (`.yayin`), ince çizgiler,
   keskin köşeler. Gölgeli kart, yuvarlak köşe, emoji ve büyük harfli etiket kullanılmaz.
 - Metin hiçbir zaman iki görselin arasına sıkışmaz; her metnin kendi alanı ve boşluğu olur.

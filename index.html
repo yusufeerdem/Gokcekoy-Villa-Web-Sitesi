@@ -25,13 +25,15 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
-  <link rel="preload" as="image" href="img/sinema/d/013.webp" media="(orientation: portrait)" fetchpriority="high">
-  <link rel="preload" as="image" href="img/sinema/y/013.webp" media="(orientation: landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/sinema-kapak-dikey.webp" media="(orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/sinema-kapak-yatay.webp" media="(orientation: landscape)" fetchpriority="high">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=63">
+  <link rel="stylesheet" href="css/ortak.css?v=65">
+  <noscript><style>.sinema-video { display: none; }</style></noscript>
 </head>
 <body>
-<header data-ortak="menu"></header>
+<!-- JavaScript kapalıysa da logo, sayfa bağlantıları ve zorunlu not görünsün; ortak.js bunların üzerine yazar -->
+<header data-ortak="menu"><div class="kapsayici ust-menu-ic"><a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a></div></header>
 <main>
 
 <!-- Sinematik giriş: koyun drone çekimi kendiliğinden döngüyle oynar (gündüz → gece → gündüz) -->
@@ -39,8 +41,8 @@
   <div class="sinema-sahne">
     <!-- Videonun ilk karesi: video inene kadar ekran boş kalmasın diye hemen görünür -->
     <picture class="sinema-kapak" aria-hidden="true">
-      <source media="(orientation: portrait)" srcset="img/sinema/d/013.webp">
-      <img src="img/sinema/y/013.webp" alt="" fetchpriority="high">
+      <source media="(orientation: portrait)" srcset="img/sinema-kapak-dikey.webp">
+      <img src="img/sinema-kapak-yatay.webp" alt="" fetchpriority="high">
     </picture>
     <!-- Havadan koy → villanın içi → gün batımı ve gece; kendiliğinden ve döngüyle oynar (araclar/sinema_dongu.sh) -->
     <video class="sinema-video" muted playsinline loop preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"
@@ -59,10 +61,10 @@
         <h1><span class="satir-kap"><span class="satir">Denizin en</span></span> <span class="satir-kap"><span class="satir">sakin hâli.</span></span></h1>
         <!-- Videodaki ana göre değişen alt yazılar: havadan, villanın içi, deniz, gece -->
         <div class="sinema-altyazilar">
-          <p class="sinema-altyazi" data-bas="0" data-son="2.5" data-yine="12.4">Yamaçta üç sıra, <span data-proje="villaSayisi">24</span> villa.</p>
+          <p class="sinema-altyazi" data-bas="0" data-son="2.5" data-yine="12.9">Yamaçta üç sıra, <span data-proje="villaSayisi">24</span> villa.</p>
           <p class="sinema-altyazi" data-bas="2.5" data-son="6.5">Her villada özel havuz, denize açılan salon.</p>
           <p class="sinema-altyazi" data-bas="6.5" data-son="8.6">Denize <span data-proje="denizeUzaklik">150</span> metre, ufka uzanan havuz.</p>
-          <p class="sinema-altyazi" data-bas="8.6" data-son="12.4">Gün batınca koy kendi ışığıyla yanar.</p>
+          <p class="sinema-altyazi" data-bas="8.6" data-son="12.9">Gün batınca koy kendi ışığıyla yanar.</p>
         </div>
         <div class="sinema-baglantilar">
           <a href="villalar.html" class="dugme dugme-acik">Villaları inceleyin</a>
@@ -89,7 +91,7 @@
       <figcaption><strong>Tanıtım filmi</strong><span>64 saniye, sesi açarak izleyin</span></figcaption>
     </figure>
     <div class="manifesto-metin">
-      <p class="manifesto" data-kelime>Gökçekoy, Ege'nin rüzgâr almayan bir koyunda, yamaca üç sıra hâlinde yerleşmiş yirmi dört villadan oluşur. Her villa denizi görür; hiçbiri diğerinin manzarasını kapatmaz. Burada zamanı saat değil, güneşin taşlara düşen ışığı söyler.</p>
+      <p class="manifesto" data-kelime>Gökçekoy, Ege'nin rüzgâr almayan bir koyunda, yamaca üç sıra hâlinde yerleşmiş <span data-proje="villaSayisi">24</span> villadan oluşur. Her villa denizi görür; hiçbiri diğerinin manzarasını kapatmaz. Burada zamanı saat değil, güneşin taşlara düşen ışığı söyler.</p>
       <p class="manifesto-bag"><a class="yazi-bag" href="proje.html">Projenin hikâyesini okuyun</a></p>
     </div>
   </div>
@@ -105,9 +107,9 @@
         <p class="plan-alt">Koya yukarıdan bakın ve bir villanın numarasına dokunun. Satış ofisi bir villayı sattığında bu plan, sayfa yenilenmeden aynı anda değişir.</p>
       </div>
       <dl class="plan-sayaclar">
-        <div class="satista"><dt>Satışta</dt><dd id="sayiSatista">0</dd></div>
-        <div class="rezerve"><dt>Rezerve</dt><dd id="sayiRezerve">0</dd></div>
-        <div class="satildi"><dt>Satıldı</dt><dd id="sayiSatildi">0</dd></div>
+        <div class="satista"><dt>Satışta</dt><dd id="sayiSatista">12</dd></div>
+        <div class="rezerve"><dt>Rezerve</dt><dd id="sayiRezerve">3</dd></div>
+        <div class="satildi"><dt>Satıldı</dt><dd id="sayiSatildi">9</dd></div>
       </dl>
     </div>
     <div class="plan-sahne">
@@ -122,7 +124,7 @@
     </div>
     <div class="plan-alt-satir">
       <p class="plan-son" id="planSon">Numaraların rengi villanın durumunu gösterir: koyu mavi satışta, zeytin rezerve, açık taş satıldı.</p>
-      <a class="yazi-bag" href="villalar.html#satis-durumu">Villaları karşılaştırın</a>
+      <a class="yazi-bag" href="villalar.html#karsilastir">Villaları karşılaştırın</a>
     </div>
   </div>
 </section>
@@ -145,7 +147,7 @@
   <div class="kapsayici gunluk-izgara">
   <div class="gunluk-ust">
     <h2 id="gunlukBaslik" data-satir>Gökçekoy'da bir gün</h2>
-    <p>Sabahın ilk ışığından gece yıldızlarına, koyda bir günün akışı.</p>
+    <p>Saat saat, koyda bir günün akışı.</p>
   </div>
     <div class="gunluk-cerceve">
       <video class="gunluk-video" src="video/gunluk.mp4" poster="img/gunluk-kapak.jpg" muted playsinline loop preload="metadata"
@@ -168,7 +170,7 @@
 </section>
 <!-- Alacakaranlık: açık zemin Ege mavisinden gece mürekkebine iner -->
 <section class="alacakaranlik" aria-label="Akşam">
-  <div class="kapsayici"><p data-satir>Güneş batar, koy ışıklarını yakar.</p></div>
+  <div class="kapsayici"><p data-satir>Akşam olur, koyda yalnızca dalga sesi kalır.</p></div>
 </section>
 
 <!-- Üç villa tipi: dikey kaydırdıkça yatay ilerler (js/hareket.js) -->
@@ -186,7 +188,7 @@
 <!-- Galeri mozaiği: sütunlar farklı hızlarda kayar -->
 <section class="bolum bolum-koyu mozaik-bolum" aria-labelledby="mozaikBaslik">
   <div class="kapsayici">
-    <div class="bolum-baslik"><h2 id="mozaikBaslik" data-satir>Bir günün bütün ışıkları</h2><p>Sabahtan geceye yirmi fotoğraf.</p></div>
+    <div class="bolum-baslik"><h2 id="mozaikBaslik" data-satir>Fotoğraflarla Gökçekoy</h2><p>Sabahtan geceye yirmi fotoğraf.</p></div>
     <div class="mozaik">
       <div class="mozaik-sutun" data-paralaks-sutun="-0.06">
         <a href="galeri.html"><img decoding="async" src="img/kucuk/dis-04.jpg" alt="Koyun ve villaların kuşbakışı görünümü" loading="lazy" fetchpriority="low"></a>
@@ -209,7 +211,7 @@
 <section class="kapanis" aria-labelledby="kapanisBaslik">
   <img decoding="async" src="img/buyuk/gece-03.jpg" alt="" loading="lazy" fetchpriority="low" data-paralaks="0.2">
   <div class="kapsayici kapanis-ic">
-    <h2 id="kapanisBaslik" data-satir>Denizin en sakin hâli.</h2>
+    <h2 id="kapanisBaslik" data-satir>Koyu yerinde görün.</h2>
     <p>Satış ofisimiz her gün 10.00 ile 19.00 arasında açık. Villaları yerinde gezmek için bir görüşme ayarlayın.</p>
     <div class="basi-dugmeler">
       <a href="iletisim.html#form" class="dugme dugme-acik">Görüşme ayarlayın</a>
@@ -218,13 +220,13 @@
   </div>
 </section>
 </main>
-<footer data-ortak="alt"></footer>
+<footer data-ortak="alt" class="alt-bilgi"><div class="kapsayici alt-izgara"><div><a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a></div><nav aria-label="Alt menü"><a href="index.html">Ana Sayfa</a><a href="proje.html">Proje</a><a href="villalar.html">Villalar</a><a href="galeri.html">Galeri</a><a href="konum.html">Konum</a><a href="iletisim.html">İletişim</a></nav></div><p class="kapsayici alt-not">Hayali bir projedir. Görseller yapay zekâ ile üretilmiştir; fiyatlar ve bilgiler gerçek değildir.</p></footer>
 <script src="js/supabase.js?v=24"></script>
 <script src="js/veri.js?v=24"></script>
-<script src="js/ortak.js?v=35"></script>
-<script src="js/villalar.js?v=26"></script>
+<script src="js/ortak.js?v=36"></script>
+<script src="js/villalar.js?v=28"></script>
 <script src="js/canliplan.js?v=33"></script>
-<script src="js/sinema.js?v=44"></script>
+<script src="js/sinema.js?v=45"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>

@@ -38,7 +38,7 @@ function menuyuOlustur() {
       <button class="menu-dugme" type="button" aria-controls="tamMenu" aria-expanded="false">
         <span class="menu-dugme-yazi">Menü</span><span class="menu-cizgiler" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
-      <nav class="menu" aria-label="Ana menü">${baglantilar}<a href="iletisim.html#form" class="dugme">Görüşme ayarla</a></nav>
+      <nav class="menu" aria-label="Ana menü">${baglantilar}<a href="iletisim.html#form" class="dugme">Görüşme ayarlayın</a></nav>
     </div>
     <div class="tam-menu" id="tamMenu" role="dialog" aria-modal="true" aria-label="Menü" hidden>
       <div class="kapsayici tam-menu-ic">

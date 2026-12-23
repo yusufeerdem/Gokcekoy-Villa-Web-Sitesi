@@ -75,7 +75,7 @@ function odaYazisi(ad, alan, cx, cy, genislikPx) {
           <text x="${cx}" y="${bas + satirlar.length * 22 + 2}" class="plan-alan">${alan} m²</text>`;
 }
 
-function katSvg(kat) {
+function katSvg(kat, etiket = "Kat planı") {
   // Dış alanlar (teras, havuz) evin önünde, yani planın altında çizilir; y ekseni aşağı doğru artar
   const enAlt = Math.min(0, ...kat.dis.map(([, , y]) => y));
   const gen = Math.max(kat.genislik, ...kat.dis.map(([, x, , w]) => x + w));
@@ -83,7 +83,7 @@ function katSvg(kat) {
   const yc = (y, d) => (pay + kat.derinlik - y - d) * OLCEK;   // ev üstte, dış alanlar (negatif y) altta
   const W = (gen + pay * 2) * OLCEK, H = (kat.derinlik - enAlt + pay * 2 + 1.2) * OLCEK;
   const x = (m) => (m + pay) * OLCEK;
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Kat planı" xmlns="http://www.w3.org/2000/svg">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${etiket}" xmlns="http://www.w3.org/2000/svg">`;
 
   // Telefonda oda adları sığmaz: her alana numara yazılır, adları planın altındaki listededir (odaListesi)
   let no = 0;
@@ -120,20 +120,36 @@ function katPlanlariniCiz() {
   document.querySelectorAll(".kat-plani[data-tip]").forEach((kutu) => {
     const tip = kutu.dataset.tip, katlar = KAT_PLANLARI[tip], adlar = Object.keys(katlar);
     const toplam = adlar.reduce((t, k) => t + katAlani(katlar[k]), 0);
+    const tipAd = VILLA_TIPLERI[tip].ad, kok = `kat-${tip}`;
+    const etiket = (k) => `${tipAd} villa kat planı, ${k}`;
+    // Sekme yapısı: sekmeler (tab) tek bir panele (tabpanel) bağlıdır; ok tuşlarıyla sekmeler arasında gezilir
     kutu.innerHTML = `
-      <div class="kat-sekmeler" role="tablist">
-        ${adlar.map((k, i) => `<button role="tab" aria-selected="${i === 0}" data-kat="${k}">${k}, ${katAlani(katlar[k])} m²</button>`).join("")}
+      <div class="kat-sekmeler" role="tablist" aria-label="${tipAd} katları">
+        ${adlar.map((k, i) => `<button role="tab" id="${kok}-${i}" aria-selected="${i === 0}" aria-controls="${kok}-panel" tabindex="${i === 0 ? 0 : -1}" data-kat="${k}">${k}, ${katAlani(katlar[k])} m²</button>`).join("")}
       </div>
-      <div class="kat-cizim">${katSvg(katlar[adlar[0]])}</div>
-      <ul class="kat-odalar">${odaListesi(katlar[adlar[0]])}</ul>
+      <div id="${kok}-panel" role="tabpanel" aria-labelledby="${kok}-0" tabindex="0">
+        <div class="kat-cizim">${katSvg(katlar[adlar[0]], etiket(adlar[0]))}</div>
+        <ul class="kat-odalar">${odaListesi(katlar[adlar[0]])}</ul>
+      </div>
       <p class="kat-toplam">Toplam kapalı alan: <strong>${toplam} m²</strong>
          ${toplam === VILLA_TIPLERI[tip].kapali ? "" : " (Uyarı: veri.js ile uyuşmuyor)"}</p>`;
-    kutu.querySelectorAll(".kat-sekmeler button").forEach((d) =>
-      d.addEventListener("click", () => {
-        kutu.querySelectorAll(".kat-sekmeler button").forEach((b) => b.setAttribute("aria-selected", String(b === d)));
-        kutu.querySelector(".kat-cizim").innerHTML = katSvg(katlar[d.dataset.kat]);
-        kutu.querySelector(".kat-odalar").innerHTML = odaListesi(katlar[d.dataset.kat]);
-      }));
+    const sekmeler = [...kutu.querySelectorAll(".kat-sekmeler button")], panel = kutu.querySelector('[role="tabpanel"]');
+    const sec = (d, odakla) => {
+      sekmeler.forEach((b) => { b.setAttribute("aria-selected", String(b === d)); b.tabIndex = b === d ? 0 : -1; });
+      panel.setAttribute("aria-labelledby", d.id);
+      kutu.querySelector(".kat-cizim").innerHTML = katSvg(katlar[d.dataset.kat], etiket(d.dataset.kat));
+      kutu.querySelector(".kat-odalar").innerHTML = odaListesi(katlar[d.dataset.kat]);
+      if (odakla) d.focus();
+    };
+    sekmeler.forEach((d, i) => {
+      d.addEventListener("click", () => sec(d));
+      d.addEventListener("keydown", (e) => {
+        const yon = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (yon) { e.preventDefault(); sec(sekmeler[(i + yon + sekmeler.length) % sekmeler.length], true); }
+        else if (e.key === "Home") { e.preventDefault(); sec(sekmeler[0], true); }
+        else if (e.key === "End") { e.preventDefault(); sec(sekmeler[sekmeler.length - 1], true); }
+      });
+    });
   });
 }
 katPlanlariniCiz();

@@ -36,7 +36,7 @@ Bu tablolar dışında rakam uydurma; yeni bilgi gerekirse kullanıcıya sor.
 | Taş | `#CFCAC0` | İnce çizgiler, "satıldı" durumu |
 
 **Onaylı tonlar** (paletin türevleri; yalnızca belirtilen yerlerde):
-- Gri metin `#5B666C`: ikincil metinler (Mürekkep'in açık tonu, kireç zeminde kontrast 5,6:1)
+- Gri metin `#5B666C`: ikincil metinler (Mürekkep'in açık tonu, kireç zeminde kontrast 5,3:1)
 - Açık zeytin `#A9AA80`: koyu zeminde "rezerve" durumu
 - Ana sayfa gün tonları (kireç ile taşın karışımı, kaydırdıkça zemin): `#EEECE7`, `#E5E2DB`; alacakaranlık şeridinde taş ile Ege'nin karışımı
 - Harita ve plan tonları: kara `#E6E7E1`, deniz `#B9CDD4`, kum `#E9E2D3`, teras `#ECEBE6`, bahçe `#D9DACB`, iskele `#8A6A4A`
@@ -47,9 +47,11 @@ Kullanma: krem zemin + kiremit vurgu (şablon görünümü verir), gölgeli yuva
 ## 3. Yazı tipleri
 - Tek aile: **Plus Jakarta Sans** (değişken, 200–800)
 - Başlıklar, rakamlar, fiyatlar: 600; harf aralığı -0,045em, kelime aralığı +0,08em; satır aralığı sıkı (1,02)
-- Gövde 400; menü, buton, logo yanı 500; uzun vurgulu paragraflar (manifesto) 500
+- Gövde 400; buton 500; uzun vurgulu paragraflar (manifesto) 500
 - Büyük harfli etiket yok; başlıklar cümle düzeninde
-- Tek istisna, logo: her sayfada (menü, telefon menüsü, alt bilgi) yalnızca "GÖKÇEKOY", **Marcellus** 400, büyük harf, harf aralığı .32em
+- İki istisna **Marcellus** 400 (kullanıcının seçimi, 23 Aralık 2026):
+  - Logo: her sayfada (menü, telefon menüsü, alt bilgi) yalnızca "GÖKÇEKOY", büyük harf, harf aralığı .32em
+  - Menü bağlantıları: üst menüdeki sayfa adları ve telefon menüsündeki büyük sayfa adları (cümle düzeninde, büyük harf değil)
 - Dosyalar sitenin kendi `fonts/` klasöründen yüklenir.
 - Büyük harfle yazılmış küçük etiketler ve "A · B · C" gibi noktalı diziler kullanılmaz; düz cümle yazılır.
 

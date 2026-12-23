@@ -28,10 +28,11 @@
   <link rel="preload" as="image" href="img/buyuk/sahil-03.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="img/kucuk/sahil-03.jpg">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=63">
+  <link rel="stylesheet" href="css/ortak.css?v=65">
 </head>
 <body>
-<header data-ortak="menu"></header>
+<!-- JavaScript kapalıysa da logo, sayfa bağlantıları ve zorunlu not görünsün; ortak.js bunların üzerine yazar -->
+<header data-ortak="menu"><div class="kapsayici ust-menu-ic"><a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a></div></header>
 <main>
 
 <section class="sayfa-basi">
@@ -62,7 +63,7 @@
         <g class="harita-yer"><circle cx="460" cy="105" r="7"/><text x="460" y="128">Marina</text></g>
         <g class="harita-yer"><circle cx="140" cy="118" r="7"/><text x="140" y="104">Kasaba merkezi</text></g>
         <g class="harita-yer"><circle cx="70" cy="60" r="7"/><text x="70" y="46">Hastane</text></g>
-        <g class="harita-yer"><circle cx="560" cy="40" r="7"/><text x="540" y="26">Havalimanı →</text></g>
+        <g class="harita-yer"><circle cx="560" cy="40" r="7"/><text x="588" y="26" style="text-anchor:end">Havalimanı →</text></g>
         <g class="harita-yer"><circle cx="420" cy="190" r="7"/><text x="420" y="214">Golf sahası</text></g>
         <text x="300" y="420" class="harita-deniz">Ege Denizi</text>
         <!-- pusula -->
@@ -91,15 +92,15 @@
     <div class="malzemeler">
       <figure><img decoding="async" src="img/kucuk/sahil-01.jpg" alt="Özel çakıl plaj" loading="lazy"><figcaption><h3>Özel plaj</h3><p>Yalnızca site sakinlerine açık çakıl plaj.</p></figcaption></figure>
       <figure><img decoding="async" src="img/kucuk/sahil-02.jpg" alt="Ahşap iskele" loading="lazy"><figcaption><h3>İskele</h3><p>Küçük tekneler ve sabah yüzmeleri için.</p></figcaption></figure>
-      <figure><img decoding="async" src="img/kucuk/sahil-03.jpg" alt="Sahil yolu" loading="lazy"><figcaption><h3>Yürüyüş yolu</h3><p>Zeytinler ve lavantalar arasından sahile inen taş yol.</p></figcaption></figure>
+      <figure><img decoding="async" src="img/kucuk/dis-05.jpg" alt="Begonvillerin gölgesinde taş döşeli yol ve villa girişi" loading="lazy"><figcaption><h3>Yürüyüş yolu</h3><p>Villaların arasından geçip zeytinler ve lavantalarla sahile inen taş yol.</p></figcaption></figure>
     </div>
   </div>
 </section>
 </main>
-<footer data-ortak="alt"></footer>
+<footer data-ortak="alt" class="alt-bilgi"><div class="kapsayici alt-izgara"><div><a href="index.html" class="logo logo-kiyi" aria-label="Gökçekoy Villaları, ana sayfa">Gökçekoy</a></div><nav aria-label="Alt menü"><a href="index.html">Ana Sayfa</a><a href="proje.html">Proje</a><a href="villalar.html">Villalar</a><a href="galeri.html">Galeri</a><a href="konum.html">Konum</a><a href="iletisim.html">İletişim</a></nav></div><p class="kapsayici alt-not">Hayali bir projedir. Görseller yapay zekâ ile üretilmiştir; fiyatlar ve bilgiler gerçek değildir.</p></footer>
 <script src="js/supabase.js?v=24"></script>
 <script src="js/veri.js?v=24"></script>
-<script src="js/ortak.js?v=35"></script>
+<script src="js/ortak.js?v=36"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>

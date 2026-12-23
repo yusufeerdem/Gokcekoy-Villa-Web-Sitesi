@@ -108,8 +108,8 @@ function villaKartlariniCiz() {
           </dl>
           <div class="villa-durum" data-durum-tip="${kod}"></div>
           <div class="eylem">
-            <a class="dugme dugme-koyu" href="iletisim.html?tip=${kod}#hesaplama">Taksit hesapla</a>
-            <a class="yazi-bag" href="#plan-${kod}">Kat planını gör</a>
+            <a class="dugme dugme-koyu" href="iletisim.html?tip=${kod}#hesaplama">Taksit hesaplayın</a>
+            <a class="yazi-bag" href="#plan-${kod}">Kat planını görün</a>
           </div>
         </div>
       </article>`;
@@ -171,6 +171,11 @@ function darPlan() {
     <text x="${kenar}" y="${H - 14}" class="plan-yer">Ege Denizi</text>${icerik}</svg>`;
 }
 
+// Villa şu an açık artırmada mı? (artirma.js yüklüyse ve artırma açıksa)
+function artirmadaMi(no) {
+  return typeof artirma !== "undefined" && artirma && typeof artirmaAcik === "function" && artirmaAcik(artirma) && artirma.villa_no === no;
+}
+
 function satisPlaniniCiz(seciliNo) {
   const yer = document.getElementById("satisPlani");
   if (!yer) return;
@@ -196,15 +201,18 @@ function satisPlaniniCiz(seciliNo) {
         ${v.durum === "satildi" ? "" : `<dt>Başlangıç fiyatı</dt><dd class="fiyat">${tl(t.fiyat)}</dd>`}
       </dl>
       ${v.durum === "satildi"
-        ? `<p class="not">Bu villa satıldı. Aynı tipte satışta ${sayac("satista", v.tip)} villa var.</p>`
-        : `<a class="dugme dugme-koyu" href="iletisim.html?villa=${v.no}#form">Bu villa için görüşme ayarla</a>`}`;
+        ? `<p class="not">Bu villa satıldı. Aynı tipte satışta ${VILLALAR.filter((x) => x.tip === v.tip && x.durum === "satista" && !artirmadaMi(x.no)).length} villa var.</p>`
+        : artirmadaMi(v.no)
+          ? `<p class="not">Bu villa açık artırmada; liste fiyatı açık artırmanın başlangıç tutarıdır.</p>
+             <a class="dugme dugme-koyu" href="#acik-artirma">Açık artırmaya gidin</a>`
+          : `<a class="dugme dugme-koyu" href="iletisim.html?villa=${v.no}#form">Bu villa için görüşme ayarlayın</a>`}`;
   };
   yer.querySelectorAll(".parsel").forEach((p) => {
     p.addEventListener("click", () => goster(p.dataset.no));
     p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goster(p.dataset.no); } });
   });
-  // Önceden seçili villa varsa onu, yoksa ilk satıştaki villayı göster
-  goster(seciliNo || (VILLALAR.find((v) => v.durum === "satista") || VILLALAR[0]).no);
+  // Önceden seçili villa varsa onu, yoksa açık artırmada olmayan ilk satıştaki villayı göster
+  goster(seciliNo || (VILLALAR.find((v) => v.durum === "satista" && !artirmadaMi(v.no)) || VILLALAR[0]).no);
 }
 
 // ---------- Karşılaştırma tablosu ----------

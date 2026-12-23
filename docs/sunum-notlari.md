@@ -81,7 +81,7 @@ Mesaj: Tasarım tek seferde değil, geri bildirimlerle adım adım olgunlaştı.
 - Telefonda dikey, bilgisayarda yatay sürüm
 - iPhone Düşük Güç Modu'nda video engellenince yedek yöntemle yine oynuyor
 - Açılışta boş ekran yok: videonun ilk karesi hemen görünüyor
-Görseller: `img/sinema/y/001.webp`, `img/villa-ic-yatay.jpg`, `img/peyzaj-yatay.jpg`
+Görseller: `img/sinema-kapak-yatay.webp`, `img/villa-ic-yatay.jpg`, `img/peyzaj-yatay.jpg`
 
 ## 10. Canlı satış planı
 - Ana sayfada kuşbakışı fotoğrafın üzerinde numaralı villalar
