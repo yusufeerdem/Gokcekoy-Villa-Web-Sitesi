@@ -481,7 +481,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 /* ---------- Gökçekoy'da bir gün ---------- */
 .gunluk { background: var(--beyaz); padding: clamp(88px, 12vh, 140px) 0 clamp(40px, 8vh, 96px); }
 .gunluk-ust { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
-.gunluk-ust h2 { font-size: clamp(40px, 6vw, 88px); }
+.gunluk-ust h2 { font-size: clamp(40px, 6vw, 88px); text-wrap: balance; }
 .gunluk-ust p { color: var(--gri); max-width: 34ch; }
 
 /* ---------- Malzemeler (paralaks) ---------- */
@@ -634,9 +634,9 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
    kireç beyazından (sabah) taşın sıcak tonlarına (ikindi) taşır. Günlük bölümünün
    ardından alacakaranlık şeridi Ege mavisinden gece mürekkebine iner. */
 .gun-bolum { background: var(--gun-zemin, var(--kirec)); }
-.alacakaranlik { position: relative; height: 90vh; height: 90svh; display: flex; align-items: flex-end;
-  background: linear-gradient(to bottom, var(--gun-zemin, var(--kirec)) 0%, var(--tas) 22%, color-mix(in srgb, var(--tas) 45%, var(--ege)) 42%, var(--ege) 64%, var(--murekkep) 100%); }
-.alacakaranlik p { font: var(--baslik-agirlik) clamp(32px, 4.6vw, 64px)/1.1 var(--baslik); letter-spacing: -.04em; word-spacing: .06em; color: var(--kirec); padding-bottom: clamp(48px, 8vh, 96px); max-width: 16ch; }
+.alacakaranlik { position: relative; height: clamp(200px, 25svh, 270px); display: flex; align-items: flex-end;
+  background: linear-gradient(to bottom, var(--gun-zemin, var(--kirec)) 0%, color-mix(in srgb, var(--tas) 45%, var(--ege)) 24%, var(--ege) 48%, var(--murekkep) 100%); }
+.alacakaranlik p { font: var(--baslik-agirlik) clamp(32px, 4.6vw, 64px)/1.1 var(--baslik); letter-spacing: -.04em; word-spacing: .06em; color: var(--kirec); padding-bottom: clamp(20px, 3vh, 32px); max-width: 24ch; text-wrap: balance; }
 
 /* ---------- Ana sayfa aralıkları ----------
    Açık bölümler aynı zemin rengini paylaştığı için tek bir yüzey gibi görünür;
@@ -645,7 +645,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .canli-plan-bolum { padding: 40px 0 32px; }
 .malzeme-bolum.gun-bolum { padding: 72px 0 40px; }
 .gunluk { padding-top: 64px; }
-.alacakaranlik { height: 64vh; height: 64svh; }
 @media (min-width: 760px) {
   .manifesto-bolum { padding: 120px 0 56px; }
   .canli-plan-bolum { padding: 56px 0 48px; }
@@ -653,7 +652,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .gunluk { padding-top: 88px; }
 }
 @media (min-width: 1100px) {
-  .alacakaranlik { height: 80vh; }
 }
 
 /* ---------- Açık artırma (Villalar sayfası) ---------- */
@@ -699,7 +697,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 
 /* Telefonda alacakaranlık cümlesi ile "Üç villa" başlığı arasındaki boşluk daraltılır */
 @media (max-width: 759px) {
-  .alacakaranlik p { padding-bottom: 24px; }
 }
 
 /* Telefonda villa şeridi sayfa kaydırmasına bağlı değildir: parmakla yana kaydırılır (doğal, takılmasız).
@@ -761,7 +758,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
    açık renkte daha kısa bekler ve hemen maviye döner */
 @media (max-width: 759px) {
   .gunluk { padding-bottom: 8px; }
-  .alacakaranlik { height: 50svh; background: linear-gradient(to bottom, var(--gun-zemin, var(--kirec)) 0%, var(--tas) 10%, color-mix(in srgb, var(--tas) 45%, var(--ege)) 30%, var(--ege) 58%, var(--murekkep) 100%); }
 }
 /* Tablette de 22.00'dan sonra uzun boşluk kalmasın */
 @media (min-width: 760px) and (max-width: 1099px) {
@@ -806,8 +802,18 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 /* Ana sayfa logosu: kıyı yazı tipi, geniş aralıklı büyük harfler */
 .logo-kiyi { font-family: "Marcellus", var(--baslik); font-weight: 400; text-transform: uppercase; letter-spacing: .32em; font-size: 22px; margin-right: -.32em; }
 @media (max-width: 759px) { .logo-kiyi { font-size: 19px; letter-spacing: .28em; } }
-/* Geniş ekranda video ekran yüksekliğini aşmasın: genişlik yüksekliğe göre sınırlanır */
-@media (min-width: 760px) { .gunluk-video-alani.kapsayici { width: min(100% - 80px, 1280px, 76vh * 16 / 9); } }
+/* Geniş ekranda video solda, başlık, saatler ve sahnenin yazısı sağda */
+@media (min-width: 960px) {
+  .gunluk { padding-bottom: 72px; }
+  .gunluk-izgara { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; column-gap: clamp(32px, 4.5vw, 72px); }
+  .gunluk-cerceve { grid-area: 1 / 1 / 4 / 2; aspect-ratio: 4 / 3; }
+  .gunluk-ust { grid-area: 1 / 2; display: block; margin-bottom: clamp(24px, 3vw, 48px); }
+  .gunluk-ust h2 { font-size: clamp(36px, 4.2vw, 60px); margin-bottom: 16px; }
+  .gunluk-saatler { grid-area: 2 / 2; }
+  .gunluk-adimlar { grid-area: 3 / 2; }
+  .gunluk-adimlar h3 { font-size: clamp(24px, 2.2vw, 32px); }
+  .gunluk-saat { font-size: clamp(40px, 5vw, 72px); }
+}
 
 /* Ana sayfa girişi: ilk kare hemen görünür, video yüklenince üstüne gelir (önce lacivert ekran görünmez) */
 .sinema-kapak, .sinema-kapak img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }

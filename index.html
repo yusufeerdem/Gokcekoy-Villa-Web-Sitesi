@@ -28,7 +28,7 @@
   <link rel="preload" as="image" href="img/sinema/d/013.webp" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="image" href="img/sinema/y/013.webp" media="(orientation: landscape)" fetchpriority="high">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=62">
+  <link rel="stylesheet" href="css/ortak.css?v=63">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -140,13 +140,13 @@
   </div>
 </section>
 
-<!-- Gökçekoy'da bir gün: soldaki görsel sabit kalır ve saate göre değişir, sağdaki metinler akar (js/hareket.js) -->
+<!-- Gökçekoy'da bir gün: geniş ekranda video solda, başlık ve saatler sağda; telefonda alt alta (js/hareket.js) -->
 <section class="gunluk gun-bolum" id="gunluk" aria-labelledby="gunlukBaslik">
-  <div class="kapsayici gunluk-ust">
+  <div class="kapsayici gunluk-izgara">
+  <div class="gunluk-ust">
     <h2 id="gunlukBaslik" data-satir>Gökçekoy'da bir gün</h2>
     <p>Sabahın ilk ışığından gece yıldızlarına, koyda bir günün akışı.</p>
   </div>
-  <div class="kapsayici gunluk-video-alani">
     <div class="gunluk-cerceve">
       <video class="gunluk-video" src="video/gunluk.mp4" poster="img/gunluk-kapak.jpg" muted playsinline loop preload="metadata"
         aria-label="Gökçekoy'da bir gün: sabahtan geceye altı sahne"></video>
