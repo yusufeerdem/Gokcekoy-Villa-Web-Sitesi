@@ -25,10 +25,10 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
-  <link rel="preload" as="image" href="img/peyzaj-dikey.jpg?v=2" media="(orientation: portrait)" fetchpriority="high">
-  <link rel="preload" as="image" href="img/peyzaj-yatay.jpg?v=2" media="(orientation: landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/peyzaj-dikey.jpg?v=3" media="(orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/peyzaj-yatay.jpg?v=3" media="(orientation: landscape)" fetchpriority="high">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=60">
+  <link rel="stylesheet" href="css/ortak.css?v=61">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -37,11 +37,19 @@
 <section class="sayfa-basi">
   <!-- Villaların arasındaki taş yollarda yürüyüş; ilk kare hemen görünür, video kendiliğinden döngüyle oynar (js/ortak.js) -->
   <picture>
-    <source media="(orientation: portrait)" srcset="img/peyzaj-dikey.jpg?v=2">
-    <img fetchpriority="high" src="img/peyzaj-yatay.jpg?v=2" alt="Zeytin ağaçları ve lavantalar arasında villalara uzanan taş yolda yürüyen bir aile">
+    <source media="(orientation: portrait)" srcset="img/peyzaj-dikey.jpg?v=3">
+    <img fetchpriority="high" src="img/peyzaj-yatay.jpg?v=3" alt="Zeytin ağaçları ve lavantalar arasında villalara uzanan taş yolda yürüyen bir aile">
   </picture>
   <video class="basi-video" muted playsinline loop preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"
-    data-yatay="video/peyzaj-yatay.mp4?v=2" data-dikey="video/peyzaj-dikey.mp4?v=2"></video>
+    data-yatay="video/peyzaj-yatay.mp4?v=3" data-dikey="video/peyzaj-dikey.mp4?v=3"></video>
+  <script>
+    // Video, öteki dosyalar beklenmeden burada başlatılır; gerisini js/ortak.js yönetir
+    (function (v) {
+      v.muted = true;
+      v.src = innerHeight >= innerWidth ? v.dataset.dikey : v.dataset.yatay;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(function () {});
+    })(document.currentScript.previousElementSibling);
+  </script>
   <div class="kapsayici">
     <h1>Yamaca saygı,<br>manzaraya öncelik</h1>
     <p class="basi-alt">Üç kademede yerleşen <span data-proje="villaSayisi">24</span> villa; tek bir köy gibi.</p>
@@ -57,7 +65,7 @@
         <p>Düz çatılar ve derin saçaklar yazın gölge, kışın güneş sağlar. Çerçevesiz camlar iç mekânı terasa ve havuza bağlar.</p>
       </div>
     </div>
-    <img decoding="async" class="yayin-gorsel" src="img/buyuk/dis-02.jpg" alt="Yamaçtaki Lodos villa" loading="lazy">
+    <img decoding="async" class="yayin-gorsel" src="img/buyuk/dis-02.jpg" alt="Yamaçtaki Lodos villa" loading="lazy" fetchpriority="low">
   </div>
 </section>
 
@@ -65,9 +73,9 @@
   <div class="kapsayici">
     <div class="bolum-baslik"><h2>Malzeme</h2><p>Üç malzeme, her yerde aynı dil. Zamanla eskimeyen, aksine güzelleşen yüzeyler.</p></div>
     <div class="malzemeler">
-      <figure><img decoding="async" src="img/kucuk/dis-05.jpg" alt="Beyaz badanalı taş duvar ve ahşap kapı" loading="lazy"><figcaption><h3>Doğal taş</h3><p>Yöresel taş, kireç badanayla. Yazın serin, kışın ılık.</p></figcaption></figure>
-      <figure><img decoding="async" src="img/kucuk/ic-05.jpg" alt="Meşe masa ve pergola" loading="lazy"><figcaption><h3>Masif meşe</h3><p>Pergolalarda, kapılarda ve zeminlerde.</p></figcaption></figure>
-      <figure><img decoding="async" src="img/kucuk/ic-02.jpg" alt="Traverten mutfak adası" loading="lazy"><figcaption><h3>Traverten</h3><p>Mutfak adalarında ve banyolarda; Ege'nin kum rengi.</p></figcaption></figure>
+      <figure><img decoding="async" src="img/kucuk/dis-05.jpg" alt="Beyaz badanalı taş duvar ve ahşap kapı" loading="lazy" fetchpriority="low"><figcaption><h3>Doğal taş</h3><p>Yöresel taş, kireç badanayla. Yazın serin, kışın ılık.</p></figcaption></figure>
+      <figure><img decoding="async" src="img/kucuk/ic-05.jpg" alt="Meşe masa ve pergola" loading="lazy" fetchpriority="low"><figcaption><h3>Masif meşe</h3><p>Pergolalarda, kapılarda ve zeminlerde.</p></figcaption></figure>
+      <figure><img decoding="async" src="img/kucuk/ic-02.jpg" alt="Traverten mutfak adası" loading="lazy" fetchpriority="low"><figcaption><h3>Traverten</h3><p>Mutfak adalarında ve banyolarda; Ege'nin kum rengi.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -102,7 +110,7 @@
 <footer data-ortak="alt"></footer>
 <script src="js/supabase.js?v=24"></script>
 <script src="js/veri.js?v=24"></script>
-<script src="js/ortak.js?v=34"></script>
+<script src="js/ortak.js?v=35"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>

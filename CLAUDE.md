@@ -65,11 +65,11 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Tanıtım filmi `video/gokcekoy-tanitim.mp4` yaklaşık 16 MB'tır (H.264, CRF 27, ses kopya); kapağı yazısız `img/video-kapak.jpg`.
 - Bağlantı paylaşım görseli `img/paylasim.jpg` (1200×630), sekme simgesi `img/simge.svg` ve `img/simge-180.png`; her sayfanın `<head>`indeki og etiketleri bunları kullanır.
 - Ana sayfa girişi tek videodur ve kendiliğinden oynar: `video/sinema-dongu-dikey.mp4` (telefon) ve
-  `video/sinema-dongu-yatay.mp4` (14,4 sn). `araclar/sinema_dongu.sh` özgün 24 fps çekimleri kare hızını değiştirmeden birleştirir (30'a çıkarmak hareketi takıyordu), araya villa içi
+  `video/sinema-dongu-yatay.mp4` (13,4 sn). `araclar/sinema_dongu.sh` özgün 24 fps çekimleri kare hızını değiştirmeden birleştirir (30'a çıkarmak hareketi takıyordu), araya villa içi
   çekimini (villa-ic kaynağı) geçişle koyar, sonda geceyi gündüze karıştırır (dikişsiz döngü). Alt yazıların saniyeleri index.html'deki data-bas/data-son alanlarındadır.
   Telefonda video 5 MB'ı geçmez.
 - Sayfa başı videoları: villalar.html `video/villa-ic-*.mp4`, proje.html `video/peyzaj-*.mp4` (araclar/basi_video.sh <ad>; kaynak Higgsfield Seedance 2.6,
-  8 sn, 1080p, video-uretim/kaynak/ içinde, depoda yok). Kare hızı kaynaktaki 24'te kalır (30'a çıkarmak kare tekrarı yapıyordu). Sayfa başındaki `.basi-video` öğelerini js/ortak.js biraz indikten sonra oynatır;
+  8 sn, 1080p, video-uretim/kaynak/ içinde, depoda yok). Kare hızı kaynaktaki 24'te kalır (30'a çıkarmak kare tekrarı yapıyordu). Sayfa başındaki `.basi-video` öğeleri sayfadaki satır içi kodla hemen başlar (ana sayfa da böyle), gerisini js/ortak.js yönetir;
   ilk kare `img/<ad>-*.jpg` hemen görünür. iPhone Düşük Güç Modu'nda video `<img>` olarak gösterilir.
 - Kaynak çekimler: Higgsfield Seedance 2.6, 1080p, 8 sn, gündüzden geceye tek çekim (16:9 ve 9:16).
 - Hareket azaltma tercihi açıksa sinematik giriş ve yatay şerit hareket etmez, içerik normal akışta görünür.

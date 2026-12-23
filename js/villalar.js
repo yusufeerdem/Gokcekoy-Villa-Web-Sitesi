@@ -25,7 +25,7 @@ function kaydirmaliGaleri(kod, ad) {
       <div class="galeri-serit" tabindex="0" aria-label="${ad} villa fotoğrafları, kaydırarak gezin">
         ${liste.map(([dosya, alt], i) => `
           <figure class="galeri-kare">
-            <img src="img/buyuk/${dosya}.jpg" alt="${alt}" loading="lazy">
+            <img src="img/buyuk/${dosya}.jpg" alt="${alt}" loading="lazy" fetchpriority="low" decoding="async">
             <figcaption>${alt}</figcaption>
           </figure>`).join("")}
       </div>
@@ -70,7 +70,7 @@ function villaKartlariniCiz() {
       // Ana sayfadaki yatay kaydırmalı şerit: her villa tipi ekran boyunda bir pano
       yer.innerHTML = tipler.map(([kod, v], i) => `
         <article class="yatay-pano">
-          <img src="img/buyuk/${v.gorsel}.jpg" alt="${v.ad} villa dış görünüm" loading="lazy">
+          <img src="img/buyuk/${v.gorsel}.jpg" alt="${v.ad} villa dış görünüm" loading="lazy" fetchpriority="low">
           <div class="yatay-pano-yazi">
             <p class="yatay-sira">${i + 1} / ${tipler.length}, ${v.konum.toLowerCase()}</p>
             <h3>${v.ad}</h3>
@@ -84,7 +84,7 @@ function villaKartlariniCiz() {
     if (yer.dataset.villaKartlari === "kisa") {
       yer.innerHTML = tipler.map(([kod, v]) => `
         <a href="villalar.html#${kod}">
-          <img src="img/kucuk/${v.gorsel}.jpg" alt="${v.ad} villa dış görünüm" loading="lazy">
+          <img src="img/kucuk/${v.gorsel}.jpg" alt="${v.ad} villa dış görünüm" loading="lazy" fetchpriority="low">
           <h3>${v.ad}</h3>
           <p>${v.oda}, ${v.kapali} m², ${v.ozellik.toLowerCase()}</p>
           <p class="fiyat">${tl(v.fiyat)}’den başlayan</p>

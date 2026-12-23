@@ -28,7 +28,7 @@
   <link rel="preload" as="image" href="img/sinema/d/013.webp" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="image" href="img/sinema/y/013.webp" media="(orientation: landscape)" fetchpriority="high">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=60">
+  <link rel="stylesheet" href="css/ortak.css?v=61">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -43,17 +43,26 @@
       <img src="img/sinema/y/013.webp" alt="" fetchpriority="high">
     </picture>
     <!-- Havadan koy → villanın içi → gün batımı ve gece; kendiliğinden ve döngüyle oynar (araclar/sinema_dongu.sh) -->
-    <video class="sinema-video" muted playsinline loop preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <video class="sinema-video" muted playsinline loop preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"
+      data-yatay="video/sinema-dongu-yatay.mp4?v=3" data-dikey="video/sinema-dongu-dikey.mp4?v=3"></video>
+    <script>
+      // Video, öteki dosyalar beklenmeden burada başlatılır; gerisini js/sinema.js yönetir
+      (function (v) {
+        v.muted = true;
+        v.src = innerHeight >= innerWidth ? v.dataset.dikey : v.dataset.yatay;
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(function () {});
+      })(document.currentScript.previousElementSibling);
+    </script>
     <div class="sinema-karartma" aria-hidden="true"></div>
     <div class="kapsayici sinema-yazilar">
       <div class="sinema-yazi">
         <h1><span class="satir-kap"><span class="satir">Denizin en</span></span> <span class="satir-kap"><span class="satir">sakin hâli.</span></span></h1>
         <!-- Videodaki ana göre değişen alt yazılar: havadan, villanın içi, deniz, gece -->
         <div class="sinema-altyazilar">
-          <p class="sinema-altyazi" data-bas="0" data-son="2.5" data-yine="13.4">Yamaçta üç sıra, <span data-proje="villaSayisi">24</span> villa.</p>
+          <p class="sinema-altyazi" data-bas="0" data-son="2.5" data-yine="12.4">Yamaçta üç sıra, <span data-proje="villaSayisi">24</span> villa.</p>
           <p class="sinema-altyazi" data-bas="2.5" data-son="6.5">Her villada özel havuz, denize açılan salon.</p>
-          <p class="sinema-altyazi" data-bas="6.5" data-son="9.6">Denize <span data-proje="denizeUzaklik">150</span> metre, ufka uzanan havuz.</p>
-          <p class="sinema-altyazi" data-bas="9.6" data-son="13.4">Gün batınca koy kendi ışığıyla yanar.</p>
+          <p class="sinema-altyazi" data-bas="6.5" data-son="8.6">Denize <span data-proje="denizeUzaklik">150</span> metre, ufka uzanan havuz.</p>
+          <p class="sinema-altyazi" data-bas="8.6" data-son="12.4">Gün batınca koy kendi ışığıyla yanar.</p>
         </div>
         <div class="sinema-baglantilar">
           <a href="villalar.html" class="dugme dugme-acik">Villaları inceleyin</a>
@@ -104,7 +113,7 @@
     <div class="plan-sahne">
       <div class="plan-kaydir" id="planKaydir">
         <div class="plan-tuval" id="planTuval">
-          <img decoding="async" src="img/buyuk/dis-04.jpg" alt="Gökçekoy koyuna kuşbakışı: yamaçta üç kademe hâlinde 24 villa, önde özel plaj" loading="lazy">
+          <img decoding="async" src="img/buyuk/dis-04.jpg" alt="Gökçekoy koyuna kuşbakışı: yamaçta üç kademe hâlinde 24 villa, önde özel plaj" loading="lazy" fetchpriority="low">
           <div class="plan-isaretler" id="planIsaretler"></div>
         </div>
       </div>
@@ -123,9 +132,9 @@
   <div class="kapsayici">
     <div class="bolum-baslik"><h2 id="malzemeBaslik" data-satir>Ege'nin ışığıyla tasarlandı</h2><p>Beyaz badanalı taş, meşe ve keten. Yerel malzeme, sade çizgiler, büyük cam açılımlar.</p></div>
     <div class="malzemeler-izgara">
-      <figure class="malzeme m1"><div class="cerceve"><img decoding="async" src="img/buyuk/dis-05.jpg" alt="Begonvilli giriş avlusu ve badanalı taş duvar" loading="lazy" data-paralaks="0.12"></div><figcaption><strong>Badanalı taş</strong>Yazın serin, kışın ılık kalan kalın duvarlar.</figcaption></figure>
-      <figure class="malzeme m2"><div class="cerceve"><img decoding="async" src="img/buyuk/ic-01.jpg" alt="Çerçevesiz camlı salon" loading="lazy" data-paralaks="0.18"></div><figcaption><strong>Meşe ve keten</strong>Doğal dokular, gün ışığını yumuşatan perdeler.</figcaption></figure>
-      <figure class="malzeme m3"><div class="cerceve"><img decoding="async" src="img/buyuk/ic-04.jpg" alt="Taş küvetli ebeveyn banyosu" loading="lazy" data-paralaks="0.1"></div><figcaption><strong>Traverten</strong>Tek parça taş küvet, denize açılan banyo.</figcaption></figure>
+      <figure class="malzeme m1"><div class="cerceve"><img decoding="async" src="img/buyuk/dis-05.jpg" alt="Begonvilli giriş avlusu ve badanalı taş duvar" loading="lazy" fetchpriority="low" data-paralaks="0.12"></div><figcaption><strong>Badanalı taş</strong>Yazın serin, kışın ılık kalan kalın duvarlar.</figcaption></figure>
+      <figure class="malzeme m2"><div class="cerceve"><img decoding="async" src="img/buyuk/ic-01.jpg" alt="Çerçevesiz camlı salon" loading="lazy" fetchpriority="low" data-paralaks="0.18"></div><figcaption><strong>Meşe ve keten</strong>Doğal dokular, gün ışığını yumuşatan perdeler.</figcaption></figure>
+      <figure class="malzeme m3"><div class="cerceve"><img decoding="async" src="img/buyuk/ic-04.jpg" alt="Taş küvetli ebeveyn banyosu" loading="lazy" fetchpriority="low" data-paralaks="0.1"></div><figcaption><strong>Traverten</strong>Tek parça taş küvet, denize açılan banyo.</figcaption></figure>
     </div>
     <p class="malzeme-bag"><a class="yazi-bag" href="proje.html">Projenin mimarisini okuyun</a></p>
   </div>
@@ -180,16 +189,16 @@
     <div class="bolum-baslik"><h2 id="mozaikBaslik" data-satir>Bir günün bütün ışıkları</h2><p>Sabahtan geceye yirmi fotoğraf.</p></div>
     <div class="mozaik">
       <div class="mozaik-sutun" data-paralaks-sutun="-0.06">
-        <a href="galeri.html"><img decoding="async" src="img/kucuk/dis-04.jpg" alt="Koyun ve villaların kuşbakışı görünümü" loading="lazy"></a>
-        <a href="galeri.html"><img decoding="async" src="img/kucuk/ic-02.jpg" alt="Traverten adalı mutfak" loading="lazy"></a>
+        <a href="galeri.html"><img decoding="async" src="img/kucuk/dis-04.jpg" alt="Koyun ve villaların kuşbakışı görünümü" loading="lazy" fetchpriority="low"></a>
+        <a href="galeri.html"><img decoding="async" src="img/kucuk/ic-02.jpg" alt="Traverten adalı mutfak" loading="lazy" fetchpriority="low"></a>
       </div>
       <div class="mozaik-sutun" data-paralaks-sutun="0.08">
-        <a href="galeri.html"><img decoding="async" src="img/kucuk/havuz-03.jpg" alt="Zeytin ağaçlı özel havuz" loading="lazy"></a>
-        <a href="galeri.html"><img decoding="async" src="img/kucuk/gece-01.jpg" alt="Mavi saatte aydınlatılmış villa" loading="lazy"></a>
+        <a href="galeri.html"><img decoding="async" src="img/kucuk/havuz-03.jpg" alt="Zeytin ağaçlı özel havuz" loading="lazy" fetchpriority="low"></a>
+        <a href="galeri.html"><img decoding="async" src="img/kucuk/gece-01.jpg" alt="Mavi saatte aydınlatılmış villa" loading="lazy" fetchpriority="low"></a>
       </div>
       <div class="mozaik-sutun" data-paralaks-sutun="-0.03">
-        <a href="galeri.html"><img decoding="async" src="img/kucuk/havuz-04.jpg" alt="Havuz ve terasa tepeden bakış" loading="lazy"></a>
-        <a href="galeri.html"><img decoding="async" src="img/kucuk/dis-01.jpg" alt="Gün batımında Gökçe villa" loading="lazy"></a>
+        <a href="galeri.html"><img decoding="async" src="img/kucuk/havuz-04.jpg" alt="Havuz ve terasa tepeden bakış" loading="lazy" fetchpriority="low"></a>
+        <a href="galeri.html"><img decoding="async" src="img/kucuk/dis-01.jpg" alt="Gün batımında Gökçe villa" loading="lazy" fetchpriority="low"></a>
       </div>
     </div>
     <p class="mozaik-bag"><a class="dugme dugme-acik" href="galeri.html">Galerinin tamamını görün</a></p>
@@ -198,7 +207,7 @@
 
 <!-- Kapanış: gece koyu, slogan ve görüşme çağrısı -->
 <section class="kapanis" aria-labelledby="kapanisBaslik">
-  <img decoding="async" src="img/buyuk/gece-03.jpg" alt="" loading="lazy" data-paralaks="0.2">
+  <img decoding="async" src="img/buyuk/gece-03.jpg" alt="" loading="lazy" fetchpriority="low" data-paralaks="0.2">
   <div class="kapsayici kapanis-ic">
     <h2 id="kapanisBaslik" data-satir>Denizin en sakin hâli.</h2>
     <p>Satış ofisimiz her gün 10.00 ile 19.00 arasında açık. Villaları yerinde gezmek için bir görüşme ayarlayın.</p>
@@ -212,10 +221,10 @@
 <footer data-ortak="alt"></footer>
 <script src="js/supabase.js?v=24"></script>
 <script src="js/veri.js?v=24"></script>
-<script src="js/ortak.js?v=34"></script>
-<script src="js/villalar.js?v=25"></script>
+<script src="js/ortak.js?v=35"></script>
+<script src="js/villalar.js?v=26"></script>
 <script src="js/canliplan.js?v=33"></script>
-<script src="js/sinema.js?v=43"></script>
+<script src="js/sinema.js?v=44"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>

@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (azHareket) { video.remove(); return; }   // ilk kare görseli kalır
     const dikey = innerHeight >= innerWidth;
     video.muted = true;
-    video.src = dikey ? video.dataset.dikey : video.dataset.yatay;
+    if (!video.src) video.src = dikey ? video.dataset.dikey : video.dataset.yatay;   // olağan durumda sayfadaki satır içi kod çoktan verdi
     let gorselde = false;
     const gorseleGec = () => {
       if (gorselde) return; gorselde = true;
@@ -152,18 +152,14 @@ document.addEventListener("DOMContentLoaded", () => {
       img.addEventListener("load", () => video.replaceWith(img), { once: true });
       img.addEventListener("error", () => { gorselde = false; }, { once: true });   // desteklenmiyorsa ilk kare görseli kalır
     };
-    // Biraz indikten sonra başlar: canplaythrough gelince ya da en geç 1,2 sn sonra; baştaki takılmayı önler
-    let hazir = false, ekranda = false;
-    const hazirOl = () => { if (hazir) return; hazir = true; if (ekranda) oynat(); };
-    video.addEventListener("canplaythrough", hazirOl, { once: true });
-    setTimeout(hazirOl, 1200);
     const oynat = () => {
-      if (gorselde || !hazir) return;
+      if (gorselde) return;
       const p = video.play();
       if (p) p.catch((h) => { if (h && h.name === "NotAllowedError") gorseleGec(); });
     };
-    video.addEventListener("playing", () => video.classList.add("oynuyor"), { once: true });
+    if (!video.paused && video.readyState > 2) video.classList.add("oynuyor");
+    else video.addEventListener("playing", () => video.classList.add("oynuyor"), { once: true });
     addEventListener("touchend", oynat, { once: true, passive: true });   // ilk dokunuşta bir kez daha dene
-    new IntersectionObserver(([k]) => { ekranda = k.isIntersecting; if (ekranda) oynat(); else if (!gorselde) video.pause(); }, { threshold: 0.1 }).observe(video);
+    new IntersectionObserver(([k]) => { if (k.isIntersecting) oynat(); else if (!gorselde) video.pause(); }, { threshold: 0.1 }).observe(video);
   });
 });

@@ -6,7 +6,7 @@
 #   drone-(yatay|dikey).mp4 ve villa-ic-(yatay|dikey).mp4; işler 2405b824, bb3b9ea5, 2b592088, ffe50463.
 # Kare hızı 24'te kalır: 12 ya da 24 fps kaynak 30'a çıkarılınca adımlar eşit olmuyor ve hareket takılıyordu.
 # Gece donmaz: drone çekimi sona doğru yavaşlayarak uzatılır (ara kare yalnızca burada üretilir).
-# Zamanlar (sn): 0–3 havadan · 2–10 villanın içi · 9–14,4 gün batımı ve gece · 13,4–14,4 başa karışım.
+# Zamanlar (sn): 0–3 havadan · 2–9 villanın içi · 8–13,4 gün batımı ve gece · 12,4–13,4 başa karışım.
 # Alt yazı saniyeleri index.html'deki data-bas / data-son alanlarındadır; bu dosya değişirse onlar da güncellenir.
 # Video drone'un 1. saniyesinden başlar; kapak görseli bu yüzden img/sinema/(y|d)/013.webp karesidir.
 set -e
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 GECICI=$(mktemp -d)
 K=video-uretim/kaynak
 for ad in yatay dikey; do
-  if [ $ad = yatay ]; then en=1280; boy=720; else en=720; boy=1280; fi
+  if [ $ad = yatay ]; then en=1280; boy=720; hiz=1800k; else en=720; boy=1280; hiz=1400k; fi   # hemen başlayabilsin diye telefon sürümü hafiftir
   ffmpeg -v error -y -i $K/drone-$ad.mp4 -an \
     -vf "scale=$en:$boy:flags=lanczos,trim=start_frame=100,setpts=PTS-STARTPTS,minterpolate=fps=96:mi_mode=mci:mc_mode=aobmc:vsbmc=1,format=yuv420p" \
     -c:v libx264 -preset veryfast -crf 6 "$GECICI/g96.mp4"
@@ -47,9 +47,9 @@ P
 [1:v]fps=24,settb=1/24[gece];\
 [2:v]trim=start_frame=24,setpts=PTS-STARTPTS,scale=$en:$boy:flags=lanczos,fps=24,format=yuv420p,settb=1/24[ic];\
 [hava][ic]xfade=transition=fade:duration=1:offset=2[x1];\
-[x1][gece]xfade=transition=fade:duration=1:offset=9[x2];\
-[x2][bas]xfade=transition=fade:duration=1:offset=13.375[v]" \
-    -map "[v]" -an -c:v libx264 -preset slow -crf 24 -maxrate 2200k -bufsize 2200k -g 48 -pix_fmt yuv420p -movflags +faststart "$cikti.yeni.mp4"
+[x1][gece]xfade=transition=fade:duration=1:offset=8[x2];\
+[x2][bas]xfade=transition=fade:duration=1:offset=12.375[v]" \
+    -map "[v]" -an -c:v libx264 -preset slow -crf 25 -maxrate $hiz -bufsize $hiz -g 48 -pix_fmt yuv420p -movflags +faststart "$cikti.yeni.mp4"
   mv "$cikti.yeni.mp4" "$cikti"
 done
 rm -rf "$GECICI"
