@@ -69,7 +69,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
   çekimini (villa-ic kaynağı) geçişle koyar, sonda geceyi gündüze karıştırır (dikişsiz döngü). Alt yazıların saniyeleri index.html'deki data-bas/data-son alanlarındadır.
   Telefonda video 5 MB'ı geçmez.
 - Sayfa başı videoları: villalar.html `video/villa-ic-*.mp4`, proje.html `video/peyzaj-*.mp4` (araclar/basi_video.sh <ad>; kaynak Higgsfield Seedance 2.6,
-  8 sn, 1080p, video-uretim/kaynak/ içinde, depoda yok). Sayfa başındaki `.basi-video` öğelerini js/ortak.js oynatır;
+  8 sn, 1080p, video-uretim/kaynak/ içinde, depoda yok). Kare hızı kaynaktaki 24'te kalır (30'a çıkarmak kare tekrarı yapıyordu). Sayfa başındaki `.basi-video` öğelerini js/ortak.js biraz indikten sonra oynatır;
   ilk kare `img/<ad>-*.jpg` hemen görünür. iPhone Düşük Güç Modu'nda video `<img>` olarak gösterilir.
 - Kaynak çekimler: Higgsfield Seedance 2.6, 1080p, 8 sn, gündüzden geceye tek çekim (16:9 ve 9:16).
 - Hareket azaltma tercihi açıksa sinematik giriş ve yatay şerit hareket etmez, içerik normal akışta görünür.
