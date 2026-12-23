@@ -34,7 +34,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── js/supabase.js       # Supabase istemci kütüphanesi (npm'den alınmış sabit kopya)
 ├── img/buyuk/           # 1600 px görseller (büyük görünüm)
 ├── img/kucuk/           # 640 px görseller (listeler ve önizlemeler)
-├── img/sinema/          # sinematik giriş kaynak kareleri (y/ yatay, d/ dikey; 97'şer WebP); 001 kareleri video kapağıdır
+├── img/sinema/          # sinematik giriş kaynak kareleri (y/ yatay, d/ dikey; 97'şer WebP); 013 kareleri video kapağıdır (video o andan başlar)
 ├── video/               # tanıtım filmi; gunluk.mp4 "Gökçekoy'da bir gün" videosu (araclar/gunluk_video.sh ile üretilir; sahne i, i*3. sn)
 ├── video-uretim/        # tanıtım filmi montaj kodu (ham kaynaklar depoda yok)
 └── docs/                # README görselleri; tasarım değişince yeniden çekilir
@@ -65,7 +65,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Tanıtım filmi `video/gokcekoy-tanitim.mp4` yaklaşık 16 MB'tır (H.264, CRF 27, ses kopya); kapağı yazısız `img/video-kapak.jpg`.
 - Bağlantı paylaşım görseli `img/paylasim.jpg` (1200×630), sekme simgesi `img/simge.svg` ve `img/simge-180.png`; her sayfanın `<head>`indeki og etiketleri bunları kullanır.
 - Ana sayfa girişi tek videodur ve kendiliğinden oynar: `video/sinema-dongu-dikey.mp4` (telefon) ve
-  `video/sinema-dongu-yatay.mp4` (14,4 sn). `araclar/sinema_dongu.sh` drone karelerini 30 fps'e çıkarır, araya villa içi
+  `video/sinema-dongu-yatay.mp4` (14,4 sn). `araclar/sinema_dongu.sh` özgün 24 fps çekimleri kare hızını değiştirmeden birleştirir (30'a çıkarmak hareketi takıyordu), araya villa içi
   çekimini (villa-ic kaynağı) geçişle koyar, sonda geceyi gündüze karıştırır (dikişsiz döngü). Alt yazıların saniyeleri index.html'deki data-bas/data-son alanlarındadır.
   Telefonda video 5 MB'ı geçmez.
 - Sayfa başı videoları: villalar.html `video/villa-ic-*.mp4`, proje.html `video/peyzaj-*.mp4` (araclar/basi_video.sh <ad>; kaynak Higgsfield Seedance 2.6,

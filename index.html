@@ -25,10 +25,10 @@
     // Hareket tercihi sayfa çizilmeden önce belirlenir; açılış animasyonu titremeden başlar
     document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hareketsiz" : "hareketli");
   </script>
-  <link rel="preload" as="image" href="img/sinema/d/001.webp" media="(orientation: portrait)" fetchpriority="high">
-  <link rel="preload" as="image" href="img/sinema/y/001.webp" media="(orientation: landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/sinema/d/013.webp" media="(orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/sinema/y/013.webp" media="(orientation: landscape)" fetchpriority="high">
   <link rel="stylesheet" href="css/fontlar.css?v=29">
-  <link rel="stylesheet" href="css/ortak.css?v=59">
+  <link rel="stylesheet" href="css/ortak.css?v=60">
 </head>
 <body>
 <header data-ortak="menu"></header>
@@ -39,11 +39,11 @@
   <div class="sinema-sahne">
     <!-- Videonun ilk karesi: video inene kadar ekran boş kalmasın diye hemen görünür -->
     <picture class="sinema-kapak" aria-hidden="true">
-      <source media="(orientation: portrait)" srcset="img/sinema/d/001.webp">
-      <img src="img/sinema/y/001.webp" alt="" fetchpriority="high">
+      <source media="(orientation: portrait)" srcset="img/sinema/d/013.webp">
+      <img src="img/sinema/y/013.webp" alt="" fetchpriority="high">
     </picture>
     <!-- Havadan koy → villanın içi → gün batımı ve gece; kendiliğinden ve döngüyle oynar (araclar/sinema_dongu.sh) -->
-    <video class="sinema-video" muted playsinline autoplay loop preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <video class="sinema-video" muted playsinline loop preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <div class="sinema-karartma" aria-hidden="true"></div>
     <div class="kapsayici sinema-yazilar">
       <div class="sinema-yazi">
@@ -215,7 +215,7 @@
 <script src="js/ortak.js?v=33"></script>
 <script src="js/villalar.js?v=25"></script>
 <script src="js/canliplan.js?v=33"></script>
-<script src="js/sinema.js?v=42"></script>
+<script src="js/sinema.js?v=43"></script>
 <script src="js/hareket.js?v=31"></script>
 <script src="js/canli.js?v=24"></script>
 </body>

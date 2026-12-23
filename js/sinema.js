@@ -15,8 +15,8 @@
   // Ekran yönüne göre dikey (telefon) ya da yatay çekim; CSS'teki (orientation: portrait) ile aynı kural
   const dikey = window.innerHeight >= window.innerWidth;
   video.muted = true;   // sessiz video, telefonda kullanıcı dokunmadan oynatılabilir
-  video.src = dikey ? "video/sinema-dongu-dikey.mp4" : "video/sinema-dongu-yatay.mp4";
-  video.poster = dikey ? "img/sinema/d/001.webp" : "img/sinema/y/001.webp";
+  video.src = dikey ? "video/sinema-dongu-dikey.mp4?v=2" : "video/sinema-dongu-yatay.mp4?v=2";
+  video.poster = dikey ? "img/sinema/d/013.webp" : "img/sinema/y/013.webp";
 
   // Açılış: ilk kare görseli gelince (ya da en geç 2,5 sn sonra) başlık belirir
   let acildi = false;
@@ -46,7 +46,7 @@
   guncelle();
 
   // Hareket azaltma açıksa video kendiliğinden oynamaz, ilk kare görünür
-  if (azHareket) { bolum.classList.add("sabit"); video.removeAttribute("autoplay"); video.preload = "metadata"; video.pause(); return; }
+  if (azHareket) { bolum.classList.add("sabit"); video.preload = "metadata"; video.pause(); return; }
 
   // Açılış başlığı kelime kelime belirir: her kelime bulanıktan netleşerek yükselir
   let gecikme = 0.55;
@@ -73,7 +73,7 @@
     img.alt = ""; img.setAttribute("aria-hidden", "true");
     img.src = video.currentSrc || video.src;
     img.addEventListener("load", () => {
-      const sure = video.duration || 14.43;
+      const sure = video.duration || 14.375;
       video.replaceWith(img);
       // Görseldeki videonun anı okunamaz; alt yazılar aynı süreyle saate göre ilerler
       const bas = performance.now();
@@ -82,17 +82,24 @@
     }, { once: true });
     img.addEventListener("error", () => { gorselde = false; }, { once: true });   // tarayıcı desteklemiyorsa video ilk karede kalır
   }
-  const oynat = () => {
-    if (gorselde) return;
+  // İlk oynatma, video takılmadan akacak kadar inince başlar; o ana kadar aynı görüntüdeki kapak durur.
+  // Tarayıcı oynatmadan önce indirmiyorsa en geç 1,2 saniyede yine de denenir.
+  let hazir = false, gorunur = false;
+  const hazirOl = () => { if (hazir) return; hazir = true; if (gorunur) oynat(); };
+  if (video.readyState >= 4) hazirOl(); else video.addEventListener("canplaythrough", hazirOl, { once: true });
+  setTimeout(hazirOl, 1200);
+  function oynat() {
+    if (gorselde || !hazir) return;
     const p = video.play();
     if (p) p.catch((h) => { if (h && h.name === "NotAllowedError") gorseleGec(); });
-  };
+  }
   // İlk dokunuşta bir kez daha dene (bazı tarayıcılar dokunuştan sonra izin verir)
   addEventListener("touchend", oynat, { once: true, passive: true });
 
   // Yalnızca ekrandayken oynat (pil ve işlemci boşuna harcanmasın)
   new IntersectionObserver(([k]) => {
-    if (k.isIntersecting) oynat();
+    gorunur = k.isIntersecting;
+    if (gorunur) oynat();
     else if (!gorselde) video.pause();
   }, { threshold: 0.2 }).observe(bolum);
 })();

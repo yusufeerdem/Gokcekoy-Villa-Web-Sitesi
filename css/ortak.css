@@ -716,6 +716,8 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .hareketli .sinema h1 .kelime { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(12px);
   transition: opacity 1s ease, transform 1.3s cubic-bezier(.2,.7,.1,1), filter 1.1s ease; }
 .hareketli.sinema-hazir .sinema h1 .kelime { opacity: 1; transform: none; filter: none; }
+/* Telefonda bulanıklık yok: büyük yazıyı her karede yeniden çizdirip açılıştaki videoyu takıyordu */
+@media (max-width: 759px) { .hareketli .sinema h1 .kelime { filter: none; transition: opacity 1s ease, transform 1.3s cubic-bezier(.2,.7,.1,1); } }
 .hareketli .sinema .basi-ust { letter-spacing: .3em; transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.7,.1,1), letter-spacing 1.8s cubic-bezier(.2,.7,.1,1); }
 .hareketli.sinema-hazir .sinema .basi-ust { letter-spacing: .02em; }
 
