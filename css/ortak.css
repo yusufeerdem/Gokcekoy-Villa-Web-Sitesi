@@ -55,6 +55,7 @@ strong, b { font-weight: 500; }
 .logo { white-space: nowrap; flex: none; font-family: var(--baslik); font-weight: var(--baslik-agirlik); font-size: 28px; letter-spacing: -.04em; word-spacing: .06em; }
 .logo span { font-family: var(--govde); font-size: 16px; font-weight: 500; margin-left: 3px; opacity: .9; letter-spacing: .02em; }
 .menu { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 500; }
+.menu a:not(.dugme) { font: 400 16px/1.4 'Marcellus', serif; letter-spacing: .03em; }
 .menu a { white-space: nowrap; }
 .menu a:not(.dugme) { opacity: .88; transition: opacity .2s; position: relative; }
 .menu a:not(.dugme):hover, .menu a.aktif { opacity: 1; }
@@ -77,7 +78,7 @@ strong, b { font-weight: 500; }
 .tam-menu-ust { display: flex; align-items: center; justify-content: space-between; height: 84px; }
 .tam-menu-kapat { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; background: none; color: var(--kirec);
   border: 1px solid rgba(243, 244, 242, .35); font: 500 15px var(--govde); cursor: pointer; transition: background .2s, color .2s; }
-.tam-menu-kapat:hover { background: var(--kirec); color: var(--murekkep); }
+@media (hover: hover) { .tam-menu-kapat:hover { background: var(--kirec); color: var(--murekkep); } }
 .kapat-isaret { position: relative; width: 14px; height: 14px; }
 .kapat-isaret::before, .kapat-isaret::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 1.5px; background: currentColor; transform: rotate(45deg); }
 .kapat-isaret::after { transform: rotate(-45deg); }
@@ -85,11 +86,12 @@ strong, b { font-weight: 500; }
   padding-bottom: 20px; border-bottom: 1px solid rgba(243, 244, 242, .14); }
 .tam-menu-durum b { width: 8px; height: 8px; background: var(--zeytin-acik); flex: none; }
 .tam-menu-liste { list-style: none; margin: 0; padding: 0; }
-.tam-menu-liste a { display: grid; grid-template-columns: 40px 1fr 24px; align-items: center; gap: 8px; padding: 18px 12px 18px 4px;
+.tam-menu-liste a { display: grid; grid-template-columns: 40px 1fr 24px; align-items: center; gap: 4px; min-height: 58px; padding: 14px 12px 14px 4px;
   border-bottom: 1px solid rgba(243, 244, 242, .1); transition: background .25s, padding .25s; }
-.tam-menu-no { font-size: 13px; font-weight: 500; color: var(--zeytin-acik); font-variant-numeric: tabular-nums; }
-.tam-menu-ad { font: var(--baslik-agirlik) clamp(30px, 8.6vw, 40px)/1.05 var(--baslik); letter-spacing: var(--baslik-aralik); word-spacing: var(--baslik-kelime); }
-.tam-menu-liste svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .6; transition: transform .25s, opacity .25s; }
+.tam-menu-no { font-size: 12px; font-weight: 500; color: var(--zeytin-acik); font-variant-numeric: tabular-nums; }
+/* Menü adları logoyla aynı yazı tipinde: Marcellus, ince ve küçük */
+.tam-menu-ad { font: 400 22px/1.2 'Marcellus', serif; letter-spacing: .03em; }
+.tam-menu-liste svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .6; transition: transform .25s, opacity .25s; }
 .tam-menu-liste a:hover, .tam-menu-liste a.aktif { background: rgba(243, 244, 242, .06); padding-left: 12px; }
 .tam-menu-liste a:hover svg, .tam-menu-liste a.aktif svg { opacity: 1; transform: translateX(3px); }
 .tam-menu-liste a.aktif .tam-menu-no { color: var(--kirec); }
@@ -356,6 +358,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 @media (max-width: 1100px) {
   .bolum { padding: 104px 0; }
   .menu { gap: 18px; font-size: 14px; }
+  .menu a:not(.dugme) { font-size: 15px; }
   .menu .dugme { padding: 9px 14px; }
   .ust-menu-ic { gap: 24px; }
   .yayin { gap: 48px; }
@@ -749,6 +752,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 /* 761–900 px: masaüstü menüsü tek satıra sığsın */
 @media (min-width: 761px) and (max-width: 900px) {
   .menu { gap: 13px; font-size: 13.5px; }
+  .menu a:not(.dugme) { font-size: 14px; letter-spacing: .01em; }
   .ust-menu-ic .logo { font-size: 24px; }
   .ust-menu-ic .logo span { font-size: 14px; }
 }
