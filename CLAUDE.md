@@ -24,7 +24,9 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 ├── fonts/               # yazı tipi dosyaları (woff2), Google'a bağlantı gerekmez
 ├── js/veri.js           # villa tipleri ve 24 villanın satış durumu (tek veri kaynağı)
 ├── js/ortak.js          # menü ve alt bilgi (tek yerden), ortak davranışlar
-├── js/katplani.js      # kodla çizilen kat planları (SVG); oda alanlarının toplamı veri.js'teki kapalı alana eşit olmalı
+├── js/planlar.js        # kat planı ölçüleri, numara yerleri; oda alanlarının toplamı veri.js'teki kapalı alana eşit olmalı
+├── js/katplani.js       # kat planı bölümü: 3B çizim, numaralar, oda listesi, büyük görünüm
+├── araclar/kat_plani.py # planları js/planlar.js'ten 3B çizer (Blender); eşya ve kapılar kat_plani_esya.py'de. Ölçü değişince yeniden çizilir, plan_kaydet.py ile img/planlar'a yazılır
 ├── js/villalar.js       # villa kartları, satış durumu planı (SVG), karşılaştırma tablosu
 ├── js/galeri.js         # galeri filtresi ve büyük görsel penceresi
 ├── js/hesaplama.js      # taksit hesabı ve bilgi formu (?villa=V09 / ?tip=lodos adres seçimi)
@@ -82,7 +84,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 - Tasarım dili **mimari dergi**: büyük fotoğraflar, görsel ve metin yan yana (`.yayin`), ince çizgiler,
   keskin köşeler. Gölgeli kart, yuvarlak köşe, emoji ve büyük harfli etiket kullanılmaz.
 - Metin hiçbir zaman iki görselin arasına sıkışmaz; her metnin kendi alanı ve boşluğu olur.
-- Telefonda kat planı, satış planı ve karşılaştırma tablosu yana kaydırılmaz: odalar numaralanıp altta listelenir, parseller iki sıraya bölünür.
+- Telefonda kat planı, satış planı ve karşılaştırma tablosu yana kaydırılmaz: kat planında numaraların karşılığı altta listelenir, parseller iki sıraya bölünür.
 - Önce mobil tasarla; 760 px ve 1100 px kırılma noktaları. Klavye odağı görünür, hareket azaltma tercihi uygulanır.
 
 ## Taksit hesaplama

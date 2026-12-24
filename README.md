@@ -16,7 +16,7 @@ kural dosyaları, bir marka skill'i ve bir denetçi ajan kullanılarak üretildi
 |---|---|
 | [Ana sayfa](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/) | Kendiliğinden dönen giriş videosu ve sahneye göre değişen alt yazılar, tanıtım filmi, canlı satış planı (kuşbakışı fotoğraf üzerinde numaralı villalar), malzemeler, "Gökçekoy'da bir gün", üç villa tipi, fotoğraf mozaiği |
 | [Proje](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/proje.html) | Villaların arasında yürüyen aile videosu, mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
-| [Villalar](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html) | Villanın içinden denize yürüyüş videosu, canlı açık artırma, her villa için 6 fotoğraflık kaydırmalı galeri, kodla çizilmiş kat planları, tıklanabilir satış planı, karşılaştırma tablosu |
+| [Villalar](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/villalar.html) | Villanın içinden denize yürüyüş videosu, canlı açık artırma, her villa için 6 fotoğraflık kaydırmalı galeri, mobilyalı 3B kat planları, tıklanabilir satış planı, karşılaştırma tablosu |
 | [Galeri](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/galeri.html) | 20 fotoğraf, kategori filtresi, büyük görünüm (klavye ve kaydırma destekli) |
 | [Konum](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/konum.html) | Kodla çizilmiş bölge haritası ve mesafeler |
 | [İletişim](https://yusufeerdem.github.io/Gokcekoy-Villa-Web-Sitesi/iletisim.html) | 64 saniyelik tanıtım filmi, taksit hesaplayıcı, görüşme formu |
@@ -70,7 +70,7 @@ Proje 8 adımda, her adım onaylandıktan sonra bir sonrakine geçilerek yapıld
 - **Canlı satış durumu:** Villaların satış durumu [Vaziyet Satış Paneli](https://yusufeerdem.github.io/vaziyet/)'nin veritabanından (Supabase) okunur ve canlı dinlenir. Panelde bir villa satıldı yapılınca bu site sayfa yenilenmeden güncellenir. Bağlantı kurulamazsa [`js/veri.js`](js/veri.js)'teki bilgiler kullanılır.
 - **Görüşme formu:** Gönderilen talepler panele düşer (portföy çalışmasıdır; gerçek bilgi girilmemesi formda belirtilir).
 - **Açık artırma:** Villalar sayfasında bir villa için canlı açık artırma var. En düşük tutar, en az artış, bitiş zamanı ve aynı anda gelen tekliflerin kontrolü veritabanında yapılır; teklif sahiplerinin adı ve telefonu yalnızca paneldeki yetkiliye görünür. Hızlı tutar düğmeleri yalnızca tutarı yazar, teklif "Teklif verin" ile gönderilir.
-- **Kat planları** SVG olarak kodla çizilir; sayfa, odaların toplamını villanın kapalı alanıyla karşılaştırarak kendini doğrular.
+- **Kat planları** yukarıdan bakılan, mobilyalı 3B çizimlerdir; ölçülerden kodla üretilir (Blender, `araclar/kat_plani.py`). Odaya ya da listeye dokununca yeri işaretlenir. Sayfa, odaların toplamını villanın kapalı alanıyla karşılaştırarak kendini doğrular.
 - **Sayfalar arası seçim:** `iletisim.html?villa=V09` adresi hesaplayıcıyı ve formu o villayla açar.
 - **Performans:** Listelerde 640 px, büyük görünümde 1600 px görsel; görseller tembel yüklenir; videonun ilk karesi görsel olarak hemen görünür, video arkasından gelir.
 - **Yazı tipleri** (metin için Plus Jakarta Sans, logo ve menü için Marcellus) sitenin kendi `fonts/` klasöründen yüklenir; dış sunucuya istek yoktur.
@@ -94,6 +94,8 @@ Ardından skill'deki satış durumu cümlesi de güncellenir (denetçi ajan ikis
 ├── js/                            # veri, ortak parçalar, villalar, kat planları, galeri, hesaplama, canlı plan, açık artırma
 ├── fonts/                         # Plus Jakarta Sans ve Marcellus (woff2)
 ├── img/buyuk, img/kucuk           # 20 görsel, iki boyutta
+├── img/planlar                   # beş katın 3B planı, iki boyutta
+├── araclar/                       # kat planı çizim kodu, video betikleri
 ├── video/                         # tanıtım filmi, giriş videoları, "bir gün" videosu
 ├── video-uretim/render.py         # tanıtım filmi montaj kodu
 ├── gorsel-plani.md                # 20 görselin istemleri

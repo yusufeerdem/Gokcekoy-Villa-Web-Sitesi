@@ -217,12 +217,33 @@ strong, b { font-weight: 500; }
 .kat-sekmeler { display: flex; gap: 28px; margin-bottom: 18px; border-bottom: var(--cizgi); }
 .kat-sekmeler button { font: 400 15px var(--govde); padding: 0 0 12px; background: none; border: 0; border-bottom: 1px solid transparent; margin-bottom: -1px; cursor: pointer; color: var(--gri); }
 .kat-sekmeler button[aria-selected="true"] { color: var(--murekkep); border-bottom-color: var(--murekkep); }
-.kat-cizim { overflow-x: auto; }
-.kat-cizim svg { max-width: 100%; height: auto; }
-.plan-oda { font: 400 19px var(--govde); fill: var(--murekkep); text-anchor: middle; }
-.plan-alan { font: 300 16px var(--govde); fill: var(--gri); text-anchor: middle; }
-.plan-dis { font: 300 17px var(--govde); fill: var(--murekkep); text-anchor: middle; opacity: .75; }
-.plan-olcek { font: 400 16px var(--govde); fill: var(--murekkep); }
+.kat-panel { display: grid; gap: 24px; }
+.kat-resim { position: relative; width: min(100%, 860px, 86svh * var(--oran)); aspect-ratio: var(--oran); margin-inline: auto; }
+.kat-resim img { display: block; width: 100%; height: 100%; }
+.kat-resim i { position: absolute; cursor: pointer; border: 2px solid transparent; transition: background .25s, border-color .25s; }
+.kat-resim i.secili { background: rgba(31, 78, 102, .2); border-color: var(--ege); }
+.kat-resim b { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--murekkep); color: var(--kirec); border: 1.5px solid var(--kirec);
+  display: grid; place-items: center; font: 500 13px/1 var(--govde); cursor: pointer; transition: background .25s, color .25s; }
+.kat-resim b.secili { background: var(--kirec); color: var(--murekkep); border-color: var(--murekkep); }
+.kat-odalar { list-style: none; margin: 0; padding: 0; border-top: var(--cizgi); font-size: 15px; }
+.kat-odalar button { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px; width: 100%; min-height: 44px; align-items: center; padding: 6px 0; background: none; border: 0; border-bottom: var(--cizgi); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.kat-odalar button > :first-child, .kat-odalar button.secili { font-weight: 500; }
+.kat-odalar button > :last-child { color: var(--gri); }
+.kat-odalar button:hover, .kat-odalar button.secili { color: var(--ege); border-bottom-color: var(--ege); }
+.kat-buyut { margin-top: 18px; min-height: 44px; padding: 0; background: none; border: 0; color: var(--ege); font: 500 15px var(--govde); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.plan-pencere { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--kirec); color: var(--murekkep); }
+.plan-pencere[open] { display: flex; flex-direction: column; }
+.plan-pencere-ust { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: var(--cizgi); font-size: 15px; }
+.dugme-kapat { min-height: 44px; padding: 0 18px; background: none; border: 1px solid var(--murekkep); color: inherit; font: 500 15px var(--govde); cursor: pointer; }
+.plan-pencere-ic { flex: 1; min-height: 0; overflow: auto; display: flex; padding: 20px; }
+.plan-pencere .kat-resim { flex: none; margin: auto; width: min(100vw - 40px, (100dvh - 110px) * var(--oran)); }
+.plan-pencere .kat-resim i { display: none; }
+@media (max-width: 1099px) { .plan-pencere .kat-resim { width: max(100vw - 40px, 76dvh * var(--oran)); } }
+@media (min-width: 1100px) {
+  .kat-panel { grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: center; }
+  .kat-odalar button { min-height: 40px; }
+}
+@media (max-width: 759px) { .kat-resim b { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 11px; border-width: 1px; } }
 .kat-toplam { margin-top: 14px; font-size: 15px; color: var(--gri); }
 
 /* ---------- Proje sayfası ---------- */
@@ -913,20 +934,10 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 /* Alt bilgideki büyük logo dar telefonda kenara dayanmasın */
 @media (max-width: 759px) { .alt-bilgi .logo-kiyi { font-size: clamp(26px, 8.5vw, 36px); letter-spacing: .26em; } }
 
-/* ---------- Telefonda planlar ve tablo ekrana sığar (yana kaydırma yok) ----------
-   Kat planında odalar numaralanır, adları ve alanları altta listelenir; satış planı dar yerleşimle çizilir (villalar.js);
+/* ---------- Telefonda satış planı ve tablo ekrana sığar (yana kaydırma yok) ----------
+   Satış planı dar yerleşimle çizilir (villalar.js);
    karşılaştırmada satır adı üstte, üç villanın değeri yan yanadır. */
-.plan-no { display: none; font: 500 32px var(--govde); fill: var(--murekkep); text-anchor: middle; }
-.kat-odalar { display: none; }
 @media (max-width: 760px) {
-  .kat-cizim { overflow: visible; }
-  .kat-cizim :is(.plan-oda, .plan-alan, .plan-dis) { display: none; }
-  .kat-cizim .plan-no { display: block; }
-  .kat-cizim .plan-olcek { font-size: 32px; }
-  .kat-odalar { display: block; margin-top: 18px; list-style: none; border-top: var(--cizgi); font-size: 15px; }
-  .kat-odalar li { display: grid; grid-template-columns: 28px 1fr auto; padding: 9px 0; border-bottom: var(--cizgi); }
-  .kat-odalar li > :first-child { font-weight: 500; }
-  .kat-odalar li > :last-child { color: var(--gri); }
   .parsel-dar text { font-size: 15px; }
   .tablo { min-width: 0; display: block; }
   .tablo :is(thead, tbody) { display: block; }

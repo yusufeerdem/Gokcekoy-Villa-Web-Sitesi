@@ -143,7 +143,7 @@
   });
   // Bölümlerdeki fotoğraflar perde gibi açılır (kendi hareketi olan alanlar hariç)
   document.querySelectorAll("main section img").forEach((img) => {
-    if (img.closest(".sayfa-basi, .sinema, .yatay, .gunluk, .mozaik, .malzeme, .film-karti, .villa-galeri, .kapanis, .isik-kutusu, .galeri-izgara, .plan-tuval, .plan-kart")) return;
+    if (img.closest(".sayfa-basi, .sinema, .yatay, .gunluk, .mozaik, .malzeme, .film-karti, .villa-galeri, .kapanis, .isik-kutusu, .galeri-izgara, .plan-tuval, .plan-kart, .kat-resim, .plan-pencere")) return;
     if (!img.hasAttribute("data-paralaks")) img.setAttribute("data-acilis", "");
   });
 
