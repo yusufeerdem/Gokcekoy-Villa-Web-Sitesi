@@ -17,3 +17,5 @@ ffmpeg -y -v error \
   -map "[v]" -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -movflags +faststart -an "$GECICI"
 mv "$GECICI" video/gunluk.mp4
 ffmpeg -y -v error -ss 1.2 -i video/gunluk.mp4 -frames:v 1 -q:v 4 img/gunluk-kapak.jpg
+# Telefon sürümü (js/hareket.js seçer)
+ffmpeg -y -v error -i video/gunluk.mp4 -vf scale=854:480 -c:v libx264 -preset veryfast -b:v 600k -maxrate 1000k -bufsize 1500k -pix_fmt yuv420p -movflags +faststart -an video/gunluk-mobil.mp4

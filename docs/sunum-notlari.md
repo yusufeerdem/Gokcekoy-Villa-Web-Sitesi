@@ -20,7 +20,7 @@ Görsel: `docs/ana-sayfa.jpg`
 - Ege kıyısında, bir koyun çevresindeki yamaca kurulu 24 villalık hayali bir proje
 - 3 villa tipi, 6 sayfalık tanıtım sitesi, 64 saniyelik tanıtım filmi
 - Canlı satış durumu, görüşme talepleri ve açık artırma tek bir veritabanından
-- Yaklaşık 3 günde, 48 kayıtlı adımda (git commit)
+- İlk sürüm 3 günde çıktı; 20–25 Aralık arasında toplam 60 kayıtlı adım (git commit)
 Görsel: `img/buyuk/dis-04.jpg`
 
 ## 3. Çalışma yöntemi: Claude'a kurallar vermek
@@ -126,8 +126,8 @@ Bu projede Claude'a verilen isteklerden bazıları (sade hâliyle):
 ## 16. Rakamlarla
 | | |
 |---|---|
-| Süre | Yaklaşık 3 gün |
-| Kayıtlı adım (commit) | 48 |
+| Süre | İlk sürüm 3 gün, iyileştirmelerle 6 gün (20–25 Aralık 2026) |
+| Kayıtlı adım (commit) | 60 |
 | Sayfa | 6 site + satış paneli |
 | Görsel | 20 fotoğraf + 3 giriş videosu + 64 sn film |
 | Higgsfield kredisi | Yaklaşık 300 (ilk sürüm) |

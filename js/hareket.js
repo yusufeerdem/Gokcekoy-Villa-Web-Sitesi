@@ -19,6 +19,7 @@
   const gunluk = document.getElementById("gunluk");
   if (gunluk) {
     const video = gunluk.querySelector(".gunluk-video");
+    if (matchMedia("(max-width: 759px)").matches) video.src = video.dataset.mobil;   // telefonda küçük dosya; ikisi de ancak ekrana gelince iner
     const saat = document.getElementById("gunlukSaat");
     const durDugme = document.getElementById("gunlukDur");
     const adimlar = [...gunluk.querySelectorAll(".gunluk-adimlar li")];

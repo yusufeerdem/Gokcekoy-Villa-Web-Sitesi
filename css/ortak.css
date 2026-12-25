@@ -879,7 +879,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 @media (max-width: 759px) {
   .plan-tuval { width: 100vw; margin-left: calc(50% - 50vw); }
   .plan-tuval { aspect-ratio: 3 / 2; }   /* fotoğrafın boş kenarları kırpılır, villalar büyür (canliplan.js: planYeri) */
-  .plan-isaret { min-width: 29px; height: 26px; line-height: 24px; padding: 0 3px; font-size: 13px;
+  .plan-isaret { min-width: 32px; height: 32px; line-height: 30px; padding: 0 3px; font-size: 13px;
     transform: translate(calc(-50% + var(--kx, 0px)), calc(-50% + var(--ky, 0px))); }
   .plan-isaret::after { display: none; }
   .plan-isaret:hover, .plan-isaret.secili, .plan-isaret:focus-visible { transform: translate(calc(-50% + var(--kx, 0px)), calc(-50% + var(--ky, 0px))) scale(1.15); }
@@ -949,3 +949,15 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .tablo tbody th { grid-column: 1 / -1; width: auto; font-size: 14px; margin-bottom: 2px; }
   .tablo td { font-size: 15px; line-height: 1.45; overflow-wrap: break-word; }
 }
+
+/* Dokunmatik ekranda parmakla rahat basılsın: süzgeç, kat sekmesi, villa seçimi ve alt menü en az 44 px */
+@media (max-width: 1099px), (pointer: coarse) {
+  .galeri-filtre button, .kat-sekmeler button { min-height: 44px; padding-top: 10px; }
+  .villa-cipleri button { min-height: 44px; min-width: 60px; }
+  .alt-bilgi nav { gap: 0; }
+  .alt-bilgi nav a { display: flex; align-items: center; min-height: 44px; }
+}
+/* Bulunamayan sayfa */
+.bulunamadi { min-height: 78svh; display: flex; align-items: flex-end; background: var(--murekkep); color: var(--kirec); padding: 160px 0 96px; }
+.bulunamadi h1 { max-width: 12ch; }
+.bulunamadi p { margin: 20px 0 32px; }

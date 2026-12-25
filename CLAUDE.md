@@ -13,6 +13,7 @@ Tüm içerik hayalidir. Marka, villa bilgileri ve görsel üslup için **her zam
 | `proje.html` | Proje | Giriş: villaların arasındaki taş yollarda yürüyen aile videosu (döngü); mimari yaklaşım, malzemeler, sürdürülebilirlik, rakamlarla proje |
 | `villalar.html` | Villalar | Giriş: villanın içinden terasa ve denize yürüyüş videosu (döngü); canlı açık artırma (`#acik-artirma`); karşılaştırma tablosu (`#karsilastir`); 3 villa tipi: 6'şar fotoğraflık kaydırmalı galeri (`VILLA_GORSELLERI`), kat planları, satış planı, fiyat |
 | `galeri.html` | Galeri | ~20 görsel, kategoriye göre filtre (dış cephe, iç mekân, havuz, sahil, gece) |
+| `404.html` | Bulunamadı | Yanlış adreste GitHub Pages bunu gösterir; `base` etiketi bağlantıları kök klasöre bağlar |
 | `konum.html` | Konum | Kodla çizilmiş bölge haritası (SVG), yakındaki yerler ve mesafeler |
 | `iletisim.html` | İletişim | Tanıtım videosu, iletişim formu, taksit hesaplayıcı |
 
